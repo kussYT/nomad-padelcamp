@@ -76,7 +76,7 @@ export const contenuEditorialParDefaut: Omit<SiteContent, 'coordonnees'> = {
   contact: {
     titre: 'Parlons de votre prochain séjour.',
     chapo:
-      'Le formulaire sera activé lorsque l’adresse professionnelle et le traitement des messages auront été validés.',
+      'Écrivez-nous par le formulaire pour un stage, un départ ou un projet sur mesure.',
   },
   pied: {
     mention: 'Site en préparation — informations à valider avec le client.',
