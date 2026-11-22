@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { emailValide } from '@/lib/contact-fields'
 import { getSiteContent } from '@/lib/site'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Confidentialité',
   description: 'Notice de confidentialité du formulaire de contact Nomad Padel Camp.',

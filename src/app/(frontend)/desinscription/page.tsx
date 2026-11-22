@@ -4,6 +4,8 @@ import { connection } from 'next/server'
 
 import { appliquerDesinscription } from '@/lib/mailing'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Désinscription',
   description: 'Retrait du consentement aux actualités Nomad Padel Camp.',

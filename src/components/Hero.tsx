@@ -9,6 +9,28 @@ type HeroProps = {
   libelleCta: string
 }
 
+function renduTitre(titre: string, accent: string) {
+  const fragment = accent.trim()
+  if (!fragment) return titre
+
+  const index = titre.indexOf(fragment)
+  if (index === -1) {
+    return (
+      <>
+        {titre} <em className="hero-accent">{fragment}</em>
+      </>
+    )
+  }
+
+  return (
+    <>
+      {titre.slice(0, index).trimEnd()}
+      <em className="hero-accent">{fragment}</em>
+      {titre.slice(index + fragment.length)}
+    </>
+  )
+}
+
 export function Hero({ surtitre, titre, accent, chapo, libelleCta }: HeroProps) {
   return (
     <section className="nomad-hero">
@@ -24,15 +46,7 @@ export function Hero({ surtitre, titre, accent, chapo, libelleCta }: HeroProps) 
       <div className="nomad-hero-veil" aria-hidden="true" />
       <div className="nomad-hero-copy">
         {surtitre ? <p className="eyebrow">{surtitre}</p> : null}
-        <h1>
-          {titre}
-          {accent ? (
-            <>
-              {' '}
-              <em className="hero-accent">{accent}</em>
-            </>
-          ) : null}
-        </h1>
+        <h1>{renduTitre(titre, accent)}</h1>
         {chapo ? <p className="chapo">{chapo}</p> : null}
         <Link className="button-primary" href="/programme">
           {libelleCta || 'Nos stages'}

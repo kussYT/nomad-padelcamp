@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { TeamList } from '@/components/TeamList'
 import { getPublishedTeam, getSiteContent } from '@/lib/site'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Le concept',
   description: 'Jouer, découvrir une destination et partager un séjour padel en groupe.',

@@ -6,6 +6,8 @@ import { SurMesure } from '@/components/SurMesure'
 import { getPublishedDestinations, getSiteContent } from '@/lib/site'
 import { getPublishedStages } from '@/lib/stages'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Nos stages',
   description: 'Découvrez les prochains stages et séjours Nomad Padel Camp.',

@@ -6,6 +6,8 @@ import { PillarList } from '@/components/PillarList'
 import { SurMesure } from '@/components/SurMesure'
 import { getPublishedDestinations, getSiteContent } from '@/lib/site'
 
+export const dynamic = 'force-dynamic'
+
 export default async function HomePage() {
   const [contenu, destinations] = await Promise.all([
     getSiteContent(),

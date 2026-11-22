@@ -5,6 +5,8 @@ import { ContactForm } from '@/components/ContactForm'
 import { isMotif } from '@/lib/contact-fields'
 import { getSiteContent } from '@/lib/site'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Nous contacter',
   description: 'Contactez Nomad Padel Camp pour préparer votre prochain séjour padel.',

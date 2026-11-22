@@ -171,6 +171,12 @@ h4 {
   text-decoration: none;
 }
 
+.nav-toggle:focus,
+.site-nav a:focus {
+  outline: 3px solid var(--encre);
+  outline-offset: 3px;
+}
+
 .site-nav a[aria-current='page'] {
   background: color-mix(in srgb, var(--coquillage), white 25%);
 }
