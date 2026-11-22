@@ -123,6 +123,7 @@ export const Site: GlobalConfig = {
             plural: 'Sections',
           },
           type: 'array',
+          defaultValue: textes.concept.sections.map((section) => ({ ...section })),
           fields: [
             {
               name: 'titre',

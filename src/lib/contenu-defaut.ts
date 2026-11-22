@@ -9,9 +9,9 @@ import type { SiteContent } from './site'
  * La page d’accueil actuelle coupe la phrase après « Padel » ; le titre stocké
  * reste la phrase entière, sans saut de ligne.
  *
- * `presentationTitre` et `presentationTexte` n’ont pas de copie sur les pages :
- * ils restent vides. Les trois cartes Jouer / Découvrir / Partager sont les piliers.
- * La page concept n’a pas d’autres sections que le titre, le chapô et l’équipe.
+ * L’accueil n’a pas de titre ni de paragraphe au-dessus des trois cartes.
+ * La présentation reprend donc le chapô du hero et la phrase de la page concept.
+ * Les sections concept découpent cette même phrase, complétée par le texte des cartes.
  */
 export const piliersParDefaut: SiteContent['accueil']['piliers'] = [
   {
@@ -35,17 +35,34 @@ export const contenuEditorialParDefaut: Omit<SiteContent, 'coordonnees'> = {
     accent: '& Aventure',
     chapo: 'Des évasions padel sous les palmiers.',
     libelleCta: 'Découvrir nos stages',
-    presentationTitre: '',
-    presentationTexte: '',
+    presentationTitre: 'Jouer, découvrir, partager',
+    presentationTexte:
+      'Des évasions padel sous les palmiers. Nomad Padel Camp réunit le plaisir de jouer, la découverte d’une destination et les bons moments partagés en groupe.',
     piliers: piliersParDefaut.map((pilier) => ({ ...pilier })),
   },
   concept: {
     titre: 'Du padel, du soleil et l’envie de partir.',
     chapo:
       'Nomad Padel Camp réunit le plaisir de jouer, la découverte d’une destination et les bons moments partagés en groupe.',
-    sections: [],
+    sections: [
+      {
+        titre: 'Le jeu',
+        texte:
+          'Le plaisir de jouer. Des sessions de padel encadrées dans un cadre dépaysant.',
+      },
+      {
+        titre: 'Le voyage',
+        texte:
+          'La découverte d’une destination, sa culture et des moments hors des terrains.',
+      },
+      {
+        titre: 'La convivialité',
+        texte:
+          'Les bons moments partagés en groupe. Une expérience conviviale pensée pour le groupe.',
+      },
+    ],
     equipeTitre: 'L’équipe Nomad',
-    equipeVide: 'Présentation à venir',
+    equipeVide: 'Présentation à venir.',
   },
   stages: {
     titre: 'Les prochains stages arrivent bientôt.',
