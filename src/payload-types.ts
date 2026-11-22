@@ -70,6 +70,10 @@ export interface Config {
     users: User;
     media: Media;
     stages: Stage;
+    destinations: Destination;
+    equipe: Equipe;
+    messages: Message;
+    inscriptions: Inscription;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -81,6 +85,10 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     stages: StagesSelect<false> | StagesSelect<true>;
+    destinations: DestinationsSelect<false> | DestinationsSelect<true>;
+    equipe: EquipeSelect<false> | EquipeSelect<true>;
+    messages: MessagesSelect<false> | MessagesSelect<true>;
+    inscriptions: InscriptionsSelect<false> | InscriptionsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -91,8 +99,14 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    site: Site;
+    coordonnees: Coordonnee;
+  };
+  globalsSelect: {
+    site: SiteSelect<false> | SiteSelect<true>;
+    coordonnees: CoordonneesSelect<false> | CoordonneesSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -224,6 +238,72 @@ export interface Stage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "destinations".
+ */
+export interface Destination {
+  id: number;
+  nom: string;
+  pays: string;
+  accroche: string;
+  image?: (number | null) | Media;
+  /**
+   * Les plus petits nombres s’affichent en premier.
+   */
+  ordre?: number | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "equipe".
+ */
+export interface Equipe {
+  id: number;
+  nom: string;
+  role: string;
+  biographie?: string | null;
+  photo?: (number | null) | Media;
+  /**
+   * Les plus petits nombres s’affichent en premier.
+   */
+  ordre?: number | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "messages".
+ */
+export interface Message {
+  id: number;
+  nom: string;
+  email: string;
+  motif: 'information' | 'stage' | 'sur-mesure' | 'autre';
+  message: string;
+  optInMailing?: boolean | null;
+  notificationStatut?: ('en_attente' | 'envoye' | 'echec') | null;
+  notificationErreur?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inscriptions".
+ */
+export interface Inscription {
+  id: number;
+  email: string;
+  statut: 'inscrit' | 'desinscrit';
+  dateConsentement: string;
+  source?: string | null;
+  dateDesinscription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -349,6 +429,22 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'stages';
         value: number | Stage;
+      } | null)
+    | ({
+        relationTo: 'destinations';
+        value: number | Destination;
+      } | null)
+    | ({
+        relationTo: 'equipe';
+        value: number | Equipe;
+      } | null)
+    | ({
+        relationTo: 'messages';
+        value: number | Message;
+      } | null)
+    | ({
+        relationTo: 'inscriptions';
+        value: number | Inscription;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -478,6 +574,62 @@ export interface StagesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "destinations_select".
+ */
+export interface DestinationsSelect<T extends boolean = true> {
+  nom?: T;
+  pays?: T;
+  accroche?: T;
+  image?: T;
+  ordre?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "equipe_select".
+ */
+export interface EquipeSelect<T extends boolean = true> {
+  nom?: T;
+  role?: T;
+  biographie?: T;
+  photo?: T;
+  ordre?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "messages_select".
+ */
+export interface MessagesSelect<T extends boolean = true> {
+  nom?: T;
+  email?: T;
+  motif?: T;
+  message?: T;
+  optInMailing?: T;
+  notificationStatut?: T;
+  notificationErreur?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inscriptions_select".
+ */
+export interface InscriptionsSelect<T extends boolean = true> {
+  email?: T;
+  statut?: T;
+  dateConsentement?: T;
+  source?: T;
+  dateDesinscription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -546,6 +698,168 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * La vitrine lit uniquement la version publiée.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site".
+ */
+export interface Site {
+  id: number;
+  accueil?: {
+    surtitre?: string | null;
+    /**
+     * Phrase complète. Le fragment « accent » est surligné s’il est contenu dans ce titre.
+     */
+    titre?: string | null;
+    accent?: string | null;
+    chapo?: string | null;
+    libelleCta?: string | null;
+    presentationTitre?: string | null;
+    presentationTexte?: string | null;
+    piliers?:
+      | {
+          titre: string;
+          texte: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  concept?: {
+    titre?: string | null;
+    chapo?: string | null;
+    sections?:
+      | {
+          titre: string;
+          texte: string;
+          id?: string | null;
+        }[]
+      | null;
+    equipeTitre?: string | null;
+    equipeVide?: string | null;
+  };
+  /**
+   * Textes de la page des stages. Distinct de la collection Stages.
+   */
+  stages?: {
+    titre?: string | null;
+    chapo?: string | null;
+    noteDepart?: string | null;
+    surMesureTitre?: string | null;
+    surMesureTexte?: string | null;
+    surMesureCta?: string | null;
+  };
+  contact?: {
+    titre?: string | null;
+    chapo?: string | null;
+  };
+  pied?: {
+    mention?: string | null;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Aucun numéro n’est prérempli. La vitrine lit la version publiée.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "coordonnees".
+ */
+export interface Coordonnee {
+  id: number;
+  emailPublic?: string | null;
+  /**
+   * Format international, chiffres seuls.
+   */
+  whatsapp?: string | null;
+  telephone?: string | null;
+  /**
+   * Laisser décoché tant que le numéro ne doit pas apparaître sur le site.
+   */
+  telephonePublie?: boolean | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site_select".
+ */
+export interface SiteSelect<T extends boolean = true> {
+  accueil?:
+    | T
+    | {
+        surtitre?: T;
+        titre?: T;
+        accent?: T;
+        chapo?: T;
+        libelleCta?: T;
+        presentationTitre?: T;
+        presentationTexte?: T;
+        piliers?:
+          | T
+          | {
+              titre?: T;
+              texte?: T;
+              id?: T;
+            };
+      };
+  concept?:
+    | T
+    | {
+        titre?: T;
+        chapo?: T;
+        sections?:
+          | T
+          | {
+              titre?: T;
+              texte?: T;
+              id?: T;
+            };
+        equipeTitre?: T;
+        equipeVide?: T;
+      };
+  stages?:
+    | T
+    | {
+        titre?: T;
+        chapo?: T;
+        noteDepart?: T;
+        surMesureTitre?: T;
+        surMesureTexte?: T;
+        surMesureCta?: T;
+      };
+  contact?:
+    | T
+    | {
+        titre?: T;
+        chapo?: T;
+      };
+  pied?:
+    | T
+    | {
+        mention?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "coordonnees_select".
+ */
+export interface CoordonneesSelect<T extends boolean = true> {
+  emailPublic?: T;
+  whatsapp?: T;
+  telephone?: T;
+  telephonePublie?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

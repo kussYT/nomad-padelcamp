@@ -1,0 +1,245 @@
+import configPromise from '@payload-config'
+import { getPayload } from 'payload'
+
+import { destinationsDeSecours, siteContentParDefaut } from './contenu-defaut'
+
+export type SiteContent = {
+  accueil: {
+    surtitre: string
+    titre: string
+    accent: string
+    chapo: string
+    libelleCta: string
+    presentationTitre: string
+    presentationTexte: string
+    piliers: { titre: string; texte: string }[]
+  }
+  concept: {
+    titre: string
+    chapo: string
+    sections: { titre: string; texte: string }[]
+    equipeTitre: string
+    equipeVide: string
+  }
+  stages: {
+    titre: string
+    chapo: string
+    noteDepart: string
+    surMesureTitre: string
+    surMesureTexte: string
+    surMesureCta: string
+  }
+  contact: { titre: string; chapo: string }
+  pied: { mention: string }
+  coordonnees: {
+    emailPublic: string
+    whatsapp: string
+    telephone: string
+    telephonePublie: boolean
+  }
+}
+
+export type DestinationPublique = { nom: string; pays: string; accroche: string }
+
+export type MembreEquipe = {
+  nom: string
+  role: string
+  biographie: string
+  photoUrl: string | null
+  photoAlt: string
+}
+
+type LigneTexte = { titre: string; texte: string }
+
+function estObjet(valeur: unknown): valeur is Record<string, unknown> {
+  return typeof valeur === 'object' && valeur !== null && !Array.isArray(valeur)
+}
+
+function texte(valeur: unknown, defaut: string): string {
+  if (typeof valeur !== 'string') return defaut
+  const propre = valeur.trim()
+  return propre.length > 0 ? propre : defaut
+}
+
+function chaine(valeur: unknown): string {
+  return typeof valeur === 'string' ? valeur.trim() : ''
+}
+
+function lignes(valeur: unknown, defaut: LigneTexte[]): LigneTexte[] {
+  if (!Array.isArray(valeur)) return defaut.map((ligne) => ({ ...ligne }))
+
+  return valeur.flatMap((ligne) => {
+    if (!estObjet(ligne)) return []
+    const titre = chaine(ligne.titre)
+    const corps = chaine(ligne.texte)
+    if (!titre && !corps) return []
+    return [{ titre, texte: corps }]
+  })
+}
+
+function fusionCoordonnees(doc: unknown): SiteContent['coordonnees'] {
+  const source = estObjet(doc) ? doc : {}
+  const emailPublic = chaine(source.emailPublic)
+  const whatsapp = chaine(source.whatsapp)
+
+  return {
+    emailPublic: emailPublic || chaine(process.env.NOMAD_CONTACT_EMAIL),
+    whatsapp: whatsapp || chaine(process.env.NOMAD_WHATSAPP_NUMBER),
+    telephone: chaine(source.telephone),
+    telephonePublie: source.telephonePublie === true,
+  }
+}
+
+function fusionSite(site: unknown, coordonnees: unknown): SiteContent {
+  const defaut = siteContentParDefaut()
+  const source = estObjet(site) ? site : {}
+  const accueil = estObjet(source.accueil) ? source.accueil : {}
+  const concept = estObjet(source.concept) ? source.concept : {}
+  const stages = estObjet(source.stages) ? source.stages : {}
+  const contact = estObjet(source.contact) ? source.contact : {}
+  const pied = estObjet(source.pied) ? source.pied : {}
+
+  return {
+    accueil: {
+      surtitre: texte(accueil.surtitre, defaut.accueil.surtitre),
+      titre: texte(accueil.titre, defaut.accueil.titre),
+      accent: texte(accueil.accent, defaut.accueil.accent),
+      chapo: texte(accueil.chapo, defaut.accueil.chapo),
+      libelleCta: texte(accueil.libelleCta, defaut.accueil.libelleCta),
+      presentationTitre: texte(accueil.presentationTitre, defaut.accueil.presentationTitre),
+      presentationTexte: texte(accueil.presentationTexte, defaut.accueil.presentationTexte),
+      piliers: lignes(accueil.piliers, defaut.accueil.piliers),
+    },
+    concept: {
+      titre: texte(concept.titre, defaut.concept.titre),
+      chapo: texte(concept.chapo, defaut.concept.chapo),
+      sections: lignes(concept.sections, defaut.concept.sections),
+      equipeTitre: texte(concept.equipeTitre, defaut.concept.equipeTitre),
+      equipeVide: texte(concept.equipeVide, defaut.concept.equipeVide),
+    },
+    stages: {
+      titre: texte(stages.titre, defaut.stages.titre),
+      chapo: texte(stages.chapo, defaut.stages.chapo),
+      noteDepart: texte(stages.noteDepart, defaut.stages.noteDepart),
+      surMesureTitre: texte(stages.surMesureTitre, defaut.stages.surMesureTitre),
+      surMesureTexte: texte(stages.surMesureTexte, defaut.stages.surMesureTexte),
+      surMesureCta: texte(stages.surMesureCta, defaut.stages.surMesureCta),
+    },
+    contact: {
+      titre: texte(contact.titre, defaut.contact.titre),
+      chapo: texte(contact.chapo, defaut.contact.chapo),
+    },
+    pied: {
+      mention: texte(pied.mention, defaut.pied.mention),
+    },
+    coordonnees: fusionCoordonnees(coordonnees),
+  }
+}
+
+function photoPublique(photo: unknown): { photoUrl: string | null; photoAlt: string } {
+  if (!estObjet(photo)) {
+    return { photoUrl: null, photoAlt: '' }
+  }
+
+  const url = photo.url
+  return {
+    photoUrl: typeof url === 'string' && url.length > 0 ? url : null,
+    photoAlt: typeof photo.alt === 'string' ? photo.alt : '',
+  }
+}
+
+async function payloadPublic() {
+  return getPayload({ config: configPromise })
+}
+
+/**
+ * Version publiée du global `site` fusionnée avec les textes par défaut,
+ * et coordonnées publiées (vides restent vides, hors repli e-mail / WhatsApp).
+ * Ne jette pas : en cas d’échec, textes par défaut et coordonnées d’environnement.
+ */
+export async function getSiteContent(): Promise<SiteContent> {
+  try {
+    const payload = await payloadPublic()
+    const [site, coordonnees] = await Promise.all([
+      payload.findGlobal({
+        slug: 'site',
+        depth: 1,
+        draft: false,
+        overrideAccess: false,
+      }),
+      payload.findGlobal({
+        slug: 'coordonnees',
+        depth: 0,
+        draft: false,
+        overrideAccess: false,
+      }),
+    ])
+
+    return fusionSite(site, coordonnees)
+  } catch {
+    return siteContentParDefaut()
+  }
+}
+
+export async function getPublishedDestinations(): Promise<DestinationPublique[]> {
+  try {
+    const payload = await payloadPublic()
+    const resultat = await payload.find({
+      collection: 'destinations',
+      depth: 1,
+      draft: false,
+      limit: 0,
+      overrideAccess: false,
+      pagination: false,
+      sort: 'ordre',
+      where: {
+        _status: {
+          equals: 'published',
+        },
+      },
+    })
+
+    const publiees = resultat.docs.map((destination) => ({
+      nom: destination.nom,
+      pays: destination.pays,
+      accroche: destination.accroche,
+    }))
+
+    return publiees.length > 0 ? publiees : destinationsDeSecours.map((destination) => ({ ...destination }))
+  } catch {
+    return destinationsDeSecours.map((destination) => ({ ...destination }))
+  }
+}
+
+export async function getPublishedTeam(): Promise<MembreEquipe[]> {
+  try {
+    const payload = await payloadPublic()
+    const resultat = await payload.find({
+      collection: 'equipe',
+      depth: 1,
+      draft: false,
+      limit: 0,
+      overrideAccess: false,
+      pagination: false,
+      sort: 'ordre',
+      where: {
+        _status: {
+          equals: 'published',
+        },
+      },
+    })
+
+    return resultat.docs.map((membre) => {
+      const photo = photoPublique(membre.photo)
+      return {
+        nom: membre.nom,
+        role: membre.role,
+        biographie: typeof membre.biographie === 'string' ? membre.biographie : '',
+        photoUrl: photo.photoUrl,
+        photoAlt: photo.photoAlt,
+      }
+    })
+  } catch {
+    return []
+  }
+}
