@@ -2,59 +2,65 @@
 
 Site vitrine et back-office du projet client Nomad Padel Camp, développé par VersaTech.
 
-## Périmètre de la V1
+## Périmètre
 
-- trois pages publiques : Accueil, Programme et Contact ;
-- back-office Payload pour les stages et les médias ;
-- aucune réservation, aucun paiement et aucun compte client ;
-- contenus, dates et tarifs publiés uniquement après validation du client.
+Quatre pages publiques :
+
+- `/` accueil ;
+- `/concept` ;
+- `/programme` ;
+- `/contact`.
+
+Le back-office Payload est servi sur `/admin`. Aucune réservation, aucun paiement et aucun
+compte visiteur. Les contenus, dates et tarifs ne sont publics qu’après validation.
+
+Sans base PostgreSQL joignable, le contenu public retombe sur les textes par défaut prévus par
+le chantier Payload. Ce repli concerne le comportement cible après fusion de ce chantier.
 
 ## Stack
 
-- Next.js App Router et TypeScript ;
+- Next.js 16 (App Router) et TypeScript ;
 - Tailwind CSS ;
-- Payload CMS intégré ;
+- Payload CMS 3.91.0 intégré ;
 - PostgreSQL ;
-- npm et Node.js `>=20.9 <25`.
+- npm et Node.js `>=20.9.0 <25` (`engines` de `package.json`).
 
-Payload est volontairement épinglé en `3.91.0` avec Next.js `16.4.6`. Ce couple est compatible
-avec la version de Node installée sur le poste au démarrage du projet. Une montée de version devra
-être testée dans une branche dédiée.
+La compilation de production utilise `output: 'standalone'` dans `next.config.ts`.
 
 ## Démarrage local
 
-1. Copier `.env.example` vers `.env`.
-2. Remplacer `PAYLOAD_SECRET` par une valeur longue et aléatoire.
-3. Démarrer PostgreSQL et créer la base `nomad_padelcamp`.
-4. Installer les dépendances avec `npm install`.
-5. Lancer `npm run dev`.
-6. Ouvrir `/admin` pour créer le premier compte administrateur.
+1. Copier `.env.example` vers `.env` et renseigner les valeurs sur la machine, jamais dans Git.
+2. Si Docker est disponible, démarrer PostgreSQL avec `docker compose up -d`.
+3. Installer les dépendances avec `npm install`.
+4. Lancer `npm run dev`.
+5. Ouvrir `/admin` pour créer le premier compte administrateur.
 
-Ne jamais versionner `.env`, les sauvegardes de base, les exports OVH ou une clé SSH.
+Le mot de passe PostgreSQL versionné dans `docker-compose.yml` ne sert qu’en local. Ne pas le
+réutiliser sur un serveur. Aucun secret n’est documenté ici.
 
 ## Commandes
 
-- `npm run dev` : développement local ;
-- `npm run lint` : contrôle du code ;
-- `npm run generate:types` : régénération des types Payload ;
+Scripts de `package.json` :
+
+- `npm run dev` : serveur de développement ;
+- `npm run lint` : ESLint ;
 - `npm run build` : compilation de production ;
-- `npm run start` : lancement de la compilation de production.
+- `npm run start` : lancement de cette compilation (`next start`, pas le `server.js` standalone) ;
+- `npm run test:int` : tests Vitest ;
+- `npm run test:e2e` : tests Playwright ;
+- `npm test` : enchaîne `test:int` puis `test:e2e` ;
+- `npm run payload` : CLI Payload (`npm run payload migrate` pour les migrations) ;
+- `npm run generate:types` et `npm run generate:importmap` : génération Payload.
 
-## Structure utile
+Il n’y a pas de script `typecheck`. Le contrôle de types utilisé pour cette livraison est
+`npx tsc --noEmit`.
 
-- `src/app/(frontend)` : site public ;
-- `src/app/(payload)` : routes techniques Payload ;
-- `src/collections` : modèles du back-office ;
-- `src/components` : composants partagés ;
-- `docs` : décisions, assets attendus et préparation de la préproduction.
+L’image Docker de production démarre avec `node server.js` dans la sortie standalone. Voir
+`docs/PREPRODUCTION.md`. Ce document ne met rien en ligne.
 
-## État des assets
+## Documentation
 
-Les cinq JPEG reçus par WhatsApp sont des références de logo sur fonds colorés. Ils ne sont pas
-utilisés comme assets définitifs. Attendre la charte officielle et les exports vectoriels ou PNG
-transparents avant l’intégration de production.
-
-## Déploiement
-
-La préproduction OVH/Caddy n’est pas activée. Le plan sans effet de bord se trouve dans
-`docs/PREPRODUCTION.md`. Aucun nom d’hôte, DNS ou service existant n’a été modifié.
+- `docs/RECETTE.md` : protocole à exécuter après fusion ;
+- `docs/NOTE-LOIC.md` : prise en main du back-office ;
+- `docs/PREPRODUCTION.md` : cadrage OVH/Caddy, non appliqué ;
+- `docs/ASSETS.md` : charte, typographies et fichiers présents.
