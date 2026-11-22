@@ -8,6 +8,6 @@ test.describe('Frontend', () => {
 
     const heading = page.locator('h1').first()
 
-    await expect(heading).toHaveText('Le padel vous emmène ailleurs.')
+    await expect(heading).toHaveText(/Soleil, Padel\s*& Aventure/)
   })
 })

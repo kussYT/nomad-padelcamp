@@ -1,5 +1,32 @@
 @import 'tailwindcss';
 
+.nomad-header {
+  background: linear-gradient(105deg, #a7e5f8, #80cce8);
+}
+
+.nomad-hero {
+  display: grid;
+  align-content: center;
+  min-height: min(690px, 83svh);
+  padding-block: 6rem;
+  background: linear-gradient(90deg, #06291bdc, #06291b62 47%, transparent 76%),
+    url('/nomad/hero.webp') center / cover #174e56;
+}
+
+.nomad-hero > div {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .nomad-hero {
+    align-content: end;
+    min-height: 650px;
+    padding-block: 3rem;
+    background-position: center, 73% center;
+    background-image: linear-gradient(0deg, #06291bf5, #06291b13 85%), url('/nomad/hero.webp');
+  }
+}
+
 @theme inline {
   --color-brand-green: var(--brand-green);
   --color-brand-yellow: var(--brand-yellow);

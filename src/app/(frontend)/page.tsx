@@ -4,21 +4,19 @@ import React from 'react'
 export default async function HomePage() {
   return (
     <>
-      <section className="bg-brand-sand px-6 py-24 sm:py-32">
+      <section className="nomad-hero px-6">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.22em] text-brand-green">
-            Padel · soleil · voyage
+          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.22em] text-white">
+            Nomad Padel Camp
           </p>
-          <h1 className="max-w-4xl text-5xl font-semibold leading-[0.95] text-brand-green sm:text-7xl">
-            Le padel vous emmène ailleurs.
+          <h1 className="max-w-4xl text-5xl font-bold leading-[0.95] text-white sm:text-7xl">
+            Soleil, Padel<br /><em className="text-brand-yellow">&amp; Aventure</em>
           </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-brand-green/80">
-            Des stages à l’étranger pensés comme de vraies expériences : jouer, progresser,
-            découvrir et partager.
+          <p className="mt-7 max-w-xl text-xl text-white">
+            Des évasions padel sous les palmiers.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
-            <Link className="button-primary" href="/programme">Découvrir le programme</Link>
-            <Link className="button-secondary" href="/contact">Contacter Nomad</Link>
+            <Link className="button-primary" href="/programme">Découvrir nos stages →</Link>
           </div>
         </div>
       </section>
@@ -41,8 +39,7 @@ export default async function HomePage() {
           <p className="text-sm font-semibold uppercase tracking-[0.22em] text-brand-green">Prochains séjours</p>
           <h2 className="mt-3 max-w-2xl text-4xl font-semibold text-brand-green">Les dates validées seront publiées ici.</h2>
           <p className="mt-5 max-w-2xl leading-7 text-brand-green/75">
-            Le back-office est prêt à accueillir les destinations, dates, programmes et tarifs
-            fournis par Nomad Padel Camp, sans utiliser de données fictives.
+            France, Maroc, Espagne et Sénégal. Les premiers départs sont prévus à partir de septembre 2027.
           </p>
         </div>
       </section>

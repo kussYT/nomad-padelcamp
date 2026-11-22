@@ -9,6 +9,7 @@ const dirname = path.dirname(__filename)
 const nextConfig: NextConfig = {
   images: {
     localPatterns: [
+      { pathname: '/nomad/**' },
       {
         pathname: '/api/media/file/**',
       },

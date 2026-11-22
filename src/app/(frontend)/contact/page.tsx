@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Contact',
+  title: 'Nous contacter',
   description: 'Contactez Nomad Padel Camp pour préparer votre prochain séjour padel.',
 }
 
 export default function ContactPage() {
+  const email = process.env.NOMAD_CONTACT_EMAIL
+  const whatsapp = process.env.NOMAD_WHATSAPP_NUMBER
   return (
     <section className="px-6 py-20 sm:py-28">
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.15fr]">
@@ -16,6 +18,12 @@ export default function ContactPage() {
             Le formulaire sera activé lorsque l’adresse professionnelle et le traitement des
             messages auront été validés.
           </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            {email && <a className="button-secondary" href={`mailto:${email}`}>Écrire par e-mail</a>}
+            {whatsapp && /^\d{8,15}$/.test(whatsapp) && (
+              <a className="button-secondary" href={`https://wa.me/${whatsapp}`}>Écrire sur WhatsApp</a>
+            )}
+          </div>
         </div>
         <form className="rounded-3xl bg-brand-sand p-7 sm:p-9" aria-label="Formulaire de contact">
           <fieldset disabled>
