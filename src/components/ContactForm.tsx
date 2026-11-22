@@ -1,0 +1,203 @@
+'use client'
+
+import Link from 'next/link'
+import { useActionState } from 'react'
+
+import { MOTIF_LABELS, MOTIFS, type Motif } from '@/lib/contact-fields'
+import { submitContactAction } from '@/lib/contact'
+
+const inputClass =
+  'min-h-12 w-full rounded-xl border border-brand-green/20 bg-white px-4 py-3 font-normal text-base text-brand-green'
+
+type FieldErrors = Partial<Record<'nom' | 'email' | 'motif' | 'message', string>>
+
+function ErreurChamp({ id, message }: { id: string; message?: string }) {
+  if (!message) return null
+  return (
+    <p id={id} className="text-sm font-semibold text-brand-green">
+      Erreur : {message}
+    </p>
+  )
+}
+
+function PotDeMiel() {
+  return (
+    <div
+      aria-hidden="true"
+      className="sr-only"
+      style={{
+        position: 'absolute',
+        left: '-10000px',
+        width: 1,
+        height: 1,
+        overflow: 'hidden',
+      }}
+    >
+      <label htmlFor="siteWeb">Site web</label>
+      <input
+        id="siteWeb"
+        name="siteWeb"
+        type="text"
+        tabIndex={-1}
+        autoComplete="off"
+        defaultValue=""
+      />
+    </div>
+  )
+}
+
+export function ContactForm({ defaultMotif }: { defaultMotif?: Motif }) {
+  const [state, formAction, pending] = useActionState(submitContactAction, null)
+  const fieldErrors: FieldErrors | undefined = state && !state.ok ? state.fieldErrors : undefined
+  const formError = state && !state.ok ? state.error : undefined
+
+  return (
+    <form
+      action={formAction}
+      className="relative rounded-3xl bg-brand-sand p-7 sm:p-9"
+      aria-label="Formulaire de contact"
+      noValidate
+      aria-busy={pending}
+    >
+      <PotDeMiel />
+      {state?.ok ? (
+        <p
+          role="status"
+          className="mb-5 rounded-xl border border-brand-green/20 bg-white px-4 py-3 font-semibold text-brand-green"
+        >
+          Votre message est bien pris en compte. Nous vous répondrons dès que possible.
+        </p>
+      ) : null}
+      {formError ? (
+        <p
+          role="alert"
+          className="mb-5 rounded-xl border border-brand-green/30 bg-white px-4 py-3 font-semibold text-brand-green"
+        >
+          {formError}
+        </p>
+      ) : null}
+      {pending ? (
+        <p role="status" className="mb-5 text-sm font-semibold text-brand-green">
+          Envoi en cours.
+        </p>
+      ) : null}
+
+      <div className="grid gap-5">
+        <div className="grid gap-2">
+          <label className="font-semibold text-brand-green" htmlFor="nom">
+            Nom
+          </label>
+          <input
+            id="nom"
+            name="nom"
+            type="text"
+            autoComplete="name"
+            required
+            aria-required="true"
+            minLength={2}
+            maxLength={80}
+            aria-invalid={fieldErrors?.nom ? true : undefined}
+            aria-describedby={fieldErrors?.nom ? 'nom-erreur' : undefined}
+            className={inputClass}
+          />
+          <ErreurChamp id="nom-erreur" message={fieldErrors?.nom} />
+        </div>
+
+        <div className="grid gap-2">
+          <label className="font-semibold text-brand-green" htmlFor="email">
+            E-mail
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            aria-required="true"
+            maxLength={254}
+            aria-invalid={fieldErrors?.email ? true : undefined}
+            aria-describedby={fieldErrors?.email ? 'email-erreur' : undefined}
+            className={inputClass}
+          />
+          <ErreurChamp id="email-erreur" message={fieldErrors?.email} />
+        </div>
+
+        <div className="grid gap-2">
+          <label className="font-semibold text-brand-green" htmlFor="motif">
+            Motif
+          </label>
+          <select
+            id="motif"
+            name="motif"
+            required
+            aria-required="true"
+            defaultValue={defaultMotif ?? ''}
+            aria-invalid={fieldErrors?.motif ? true : undefined}
+            aria-describedby={fieldErrors?.motif ? 'motif-erreur' : undefined}
+            className={inputClass}
+          >
+            <option value="">Choisir un motif</option>
+            {MOTIFS.map((motif) => (
+              <option key={motif} value={motif}>
+                {MOTIF_LABELS[motif]}
+              </option>
+            ))}
+          </select>
+          <ErreurChamp id="motif-erreur" message={fieldErrors?.motif} />
+        </div>
+
+        <div className="grid gap-2">
+          <label className="font-semibold text-brand-green" htmlFor="message">
+            Message
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            required
+            aria-required="true"
+            minLength={10}
+            maxLength={4000}
+            aria-invalid={fieldErrors?.message ? true : undefined}
+            aria-describedby={fieldErrors?.message ? 'message-erreur' : undefined}
+            className={`${inputClass} min-h-36`}
+          />
+          <ErreurChamp id="message-erreur" message={fieldErrors?.message} />
+        </div>
+
+        <div className="grid gap-2">
+          <label
+            className="flex min-h-12 items-start gap-3 py-1 font-semibold text-brand-green"
+            htmlFor="optInMailing"
+          >
+            <input
+              id="optInMailing"
+              name="optInMailing"
+              type="checkbox"
+              value="oui"
+              className="mt-1 size-6 shrink-0"
+              aria-describedby="optin-aide"
+            />
+            <span>Je souhaite recevoir les actualités des stages.</span>
+          </label>
+          <p id="optin-aide" className="text-sm leading-6 text-brand-green/80">
+            Facultatif. Cette case est indépendante de l’envoi de votre message.
+          </p>
+        </div>
+
+        <p className="text-sm leading-6 text-brand-green">
+          <Link className="font-semibold underline" href="/confidentialite">
+            Notice de confidentialité
+          </Link>
+        </p>
+
+        <button
+          className="button-primary w-full justify-center disabled:opacity-60"
+          type="submit"
+          disabled={pending}
+        >
+          {pending ? 'Envoi en cours' : 'Envoyer le message'}
+        </button>
+      </div>
+    </form>
+  )
+}
