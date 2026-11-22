@@ -7,6 +7,8 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
+  // Sortie autonome : `.next/standalone` + `server.js`, sans `node_modules` complet au runtime.
+  output: 'standalone',
   images: {
     localPatterns: [
       { pathname: '/nomad/**' },
