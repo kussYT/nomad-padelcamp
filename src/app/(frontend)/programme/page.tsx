@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 import { DestinationList } from '@/components/DestinationList'
 import { Hero } from '@/components/Hero'
 import { StageList } from '@/components/StageList'
 import { SurMesure } from '@/components/SurMesure'
 import { getPublishedDestinations, getSiteContent } from '@/lib/site'
-import { getPublishedStages } from '@/lib/stages'
+import { countryKey } from '@/lib/stage-presentation'
+import { getVisibleStages } from '@/lib/stages'
 import '../inner-page.css'
 import './programme.css'
 
@@ -16,13 +18,23 @@ export const metadata: Metadata = {
   description: 'Découvrez les prochains stages et séjours Nomad Padel Camp.',
 }
 
-export default async function ProgrammePage() {
-  const [contenu, destinations, stages] = await Promise.all([
+export default async function ProgrammePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ destination?: string | string[] }>
+}) {
+  const [contenu, destinations, { stages, isDemo }, query] = await Promise.all([
     getSiteContent(),
     getPublishedDestinations(),
-    getPublishedStages(),
+    getVisibleStages(),
+    searchParams,
   ])
   const textes = contenu.stages
+  const destination = typeof query.destination === 'string' ? countryKey(query.destination) : ''
+  const matchingStages = destination ? stages.filter((stage) => countryKey(stage.country) === destination) : []
+  const filteredCountry = matchingStages[0]?.country
+  const stagesAffiches = filteredCountry ? matchingStages : stages
+  const heading = isDemo ? 'Exemples de stages' : 'Prochains départs'
 
   return (
     <div className="nomad-inner-page nomad-stages">
@@ -37,16 +49,18 @@ export default async function ProgrammePage() {
       {destinations.length > 0 ? (
         <section className="inner-page-wrap stages-destinations" aria-labelledby="destinations">
           <h2 id="destinations">Nos destinations</h2>
-          <DestinationList destinations={destinations} />
+          <DestinationList destinations={destinations} stages={stages} />
         </section>
       ) : null}
       <section className="stages-departs" aria-labelledby="prochains-departs">
         <div className="inner-page-wrap">
           <div className="stages-departs-heading">
-            <h2 id="prochains-departs">Prochains départs</h2>
-            {textes.noteDepart ? <p>{textes.noteDepart}</p> : null}
+            <h2 id="prochains-departs">{filteredCountry ? `Stages · ${filteredCountry}` : heading}</h2>
+            {filteredCountry ? (
+              <Link className="text-link" href="/programme#prochains-departs">Tous les stages</Link>
+            ) : textes.noteDepart ? <p>{textes.noteDepart}</p> : null}
           </div>
-          {stages.length > 0 || !textes.noteDepart ? <StageList stages={stages} /> : null}
+          {stagesAffiches.length > 0 || !textes.noteDepart ? <StageList stages={stagesAffiches} /> : null}
         </div>
       </section>
       <SurMesure

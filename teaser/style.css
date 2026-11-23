@@ -1,0 +1,107 @@
+@font-face {
+  font-family: "Geist";
+  src: url("assets/geist-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --cream: #f7f0e5;
+  --sun: #ffcf00;
+  --ink: #102d23;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  font-family: "Geist", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+}
+
+.frame {
+  width: min(92rem, 100%);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.masthead .frame { padding-block: 0.7rem; }
+
+.masthead img {
+  display: block;
+  width: clamp(9.4rem, 16vw, 12.6rem);
+  height: auto;
+}
+
+.teaser {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: 32rem;
+  overflow: hidden;
+  background: var(--ink);
+  color: #fffaf0;
+}
+
+.teaser-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 74% center;
+}
+
+.teaser::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, #000d, #0008 38%, transparent 74%);
+}
+
+.teaser-copy {
+  padding-block: clamp(12rem, 35svh, 23rem) clamp(2.8rem, 8vw, 6rem);
+}
+
+.teaser h1 {
+  max-width: 10ch;
+  margin: 0;
+  font-size: clamp(3.2rem, 10.5vw, 9rem);
+  font-weight: 850;
+  line-height: 0.94;
+  letter-spacing: -0.06em;
+  text-shadow: 0 2px 18px #0006;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.teaser h1 span { display: block; color: var(--sun); }
+
+.teaser p {
+  max-width: 31ch;
+  margin: clamp(0.9rem, 2vw, 1.55rem) 0 0;
+  font-size: clamp(1.05rem, 2.1vw, 1.45rem);
+  line-height: 1.45;
+  text-shadow: 0 1px 8px #000a;
+  text-wrap: pretty;
+}
+
+@media (min-width: 850px) {
+  .teaser-photo { object-position: 61% center; }
+  .teaser::before {
+    background:
+      linear-gradient(90deg, #000b, #0005 40%, transparent 75%),
+      linear-gradient(to top, #0009, transparent 57%);
+  }
+}

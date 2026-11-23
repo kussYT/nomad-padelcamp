@@ -5,15 +5,17 @@ import { DestinationList } from '@/components/DestinationList'
 import { Hero } from '@/components/Hero'
 import { PillarList } from '@/components/PillarList'
 import { getPublishedDestinations, getSiteContent } from '@/lib/site'
+import { getVisibleStages } from '@/lib/stages'
 import { contenuEditorialParDefaut } from '@/lib/contenu-defaut'
 import './home.css'
 
 export const dynamic = 'force-dynamic'
 
 export default async function HomePage() {
-  const [contenu, destinations] = await Promise.all([
+  const [contenu, destinations, catalogue] = await Promise.all([
     getSiteContent(),
     getPublishedDestinations(),
+    getVisibleStages(),
   ])
   const { accueil, stages } = contenu
   const defaults = contenuEditorialParDefaut.stages
@@ -47,10 +49,10 @@ export default async function HomePage() {
               <h2 id="home-destinations-title">Nos prochaines<br />destinations<span>.</span></h2>
               <div>
                 {stages.noteDepart ? <p>{stages.noteDepart}</p> : null}
-                <Link className="text-link" href="/programme">Voir les stages</Link>
+                <Link className="text-link" href="/programme#prochains-departs">Voir les stages</Link>
               </div>
             </div>
-            <DestinationList destinations={destinations} feature />
+            <DestinationList destinations={destinations} stages={catalogue.stages} feature />
           </div>
         </section>
       ) : null}

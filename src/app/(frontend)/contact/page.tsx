@@ -4,6 +4,7 @@ import { ContactForm } from '@/components/ContactForm'
 import { Hero } from '@/components/Hero'
 import { isMotif } from '@/lib/contact-fields'
 import { getSiteContent } from '@/lib/site'
+import { getVisibleStages } from '@/lib/stages'
 import '../inner-page.css'
 import './contact.css'
 
@@ -33,11 +34,15 @@ function lienTelephone(value: string): string | null {
 export default async function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ motif?: string | string[] | undefined }>
+  searchParams: Promise<{ motif?: string | string[]; stage?: string | string[] }>
 }) {
   const query = await searchParams
   const rawMotif = Array.isArray(query.motif) ? query.motif[0] : query.motif
   const defaultMotif = rawMotif && isMotif(rawMotif) ? rawMotif : undefined
+  const stageSlug = typeof query.stage === 'string' ? query.stage : ''
+  const stage = defaultMotif === 'stage' && stageSlug
+    ? (await getVisibleStages()).stages.find((item) => item.slug === stageSlug)
+    : undefined
 
   const site = await getSiteContent()
   const titre = texte(site.contact?.titre) || 'Nous contacter'
@@ -63,7 +68,11 @@ export default async function ContactPage({
       <section className="inner-page-wrap contact-body" aria-labelledby="formulaire">
         <div className="contact-message">
           <h2 id="formulaire">Votre message</h2>
-          <ContactForm key={defaultMotif ?? 'libre'} defaultMotif={defaultMotif} />
+          <ContactForm
+            key={stage?.id ?? defaultMotif ?? 'libre'}
+            defaultMotif={defaultMotif}
+            defaultMessage={stage ? `Bonjour, je souhaite en savoir plus sur le stage « ${stage.title} ».` : undefined}
+          />
         </div>
         {mailto || whatsappLien || afficherTelephone ? (
           <aside className="contact-direct" aria-labelledby="contact-direct">

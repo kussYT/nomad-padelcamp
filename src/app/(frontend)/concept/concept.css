@@ -16,12 +16,6 @@
 
 .nomad-concept .nomad-hero-photo { object-position: 88% center; }
 
-.nomad-concept .nomad-hero-veil {
-  background:
-    linear-gradient(0deg, #071e17e8 0%, #071e1780 34%, transparent 74%),
-    linear-gradient(90deg, #071e176b, transparent 78%);
-}
-
 .nomad-concept .nomad-hero-copy {
   width: min(92rem, 100%);
   padding: clamp(13rem, 35svh, 20rem) var(--concept-gutter) clamp(2.4rem, 7vw, 6rem);
@@ -104,7 +98,6 @@
 
 .concept-team h2 { max-width: 15ch; }
 .concept-team h2 + p { margin: 0.85rem 0 0; }
-.concept-team-demo-note { max-width: 55ch; font-size: 0.92rem; }
 
 .concept-team .team-grid {
   display: grid;
@@ -137,12 +130,14 @@
   border-radius: 0;
 }
 
+.concept-team[data-demo] .team-photo { object-position: center 12%; }
+
 .concept-team .team-card:has(.team-photo)::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(0deg, #081d16 0%, #081d16dd 23%, #081d1600 66%);
+  background: linear-gradient(to top, #000e, #000b 24%, transparent 64%);
 }
 
 .concept-team .team-card-copy {
@@ -191,12 +186,6 @@
 
 @media (min-width: 900px) {
   .nomad-concept .nomad-hero-photo { object-position: center 48%; }
-
-  .nomad-concept .nomad-hero-veil {
-    background:
-      linear-gradient(90deg, #071e17d1, #071e1761 41%, transparent 75%),
-      linear-gradient(0deg, #071e17b8, transparent 55%);
-  }
 
   .concept-editorial { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
   .concept-team .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

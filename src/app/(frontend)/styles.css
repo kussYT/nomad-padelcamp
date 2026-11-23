@@ -240,13 +240,7 @@ h4 {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(
-    90deg,
-    rgba(10, 26, 22, 0.86) 0%,
-    rgba(10, 26, 22, 0.72) 34%,
-    rgba(10, 26, 22, 0.28) 58%,
-    rgba(10, 26, 22, 0.05) 78%
-  );
+  background: linear-gradient(to top, #000c, #0007 36%, transparent 72%);
 }
 
 .nomad-hero-copy {
@@ -256,6 +250,8 @@ h4 {
   margin: 0 auto;
   padding: 4.5rem 1.25rem;
 }
+
+.nomad-hero-copy :is(h1, p) { text-shadow: 0 2px 10px #000a; }
 
 .nomad-hero h1 {
   max-width: 11em;
@@ -294,18 +290,16 @@ h4 {
     object-position: 80% center;
   }
 
-  .nomad-hero-veil {
-    background: linear-gradient(
-      180deg,
-      rgba(10, 26, 22, 0) 0%,
-      rgba(10, 26, 22, 0.05) 36%,
-      rgba(10, 26, 22, 0.62) 64%,
-      rgba(10, 26, 22, 0.92) 100%
-    );
-  }
-
   .nomad-hero-copy {
     padding: 2rem 1.25rem 1.85rem;
+  }
+}
+
+@media (min-width: 850px) {
+  .nomad-hero-veil {
+    background:
+      linear-gradient(to right, #000a, #0005 42%, transparent 77%),
+      linear-gradient(to top, #0008, transparent 58%);
   }
 }
 
@@ -495,41 +489,6 @@ h4 {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-
-.stage-dates {
-  font-weight: 700;
-}
-
-.stage-block {
-  margin-top: 1rem;
-}
-
-.stage-block h4 {
-  margin: 0;
-  font-size: 0.95rem;
-}
-
-.stage-block ul {
-  margin: 0.45rem 0 0;
-  padding-left: 1.15rem;
-}
-
-.stage-price {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.35rem 0.8rem;
-  margin-top: 1rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid color-mix(in srgb, var(--encre), transparent 78%);
-  font-size: 1.35rem;
-  font-weight: 700;
-}
-
-.stage-price-note {
-  font-size: 0.95rem;
-  font-weight: 600;
 }
 
 .note-depart {
@@ -825,7 +784,7 @@ h4 {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(transparent 15%, #0a2618e8);
+  background: linear-gradient(to top, #000d, #0006 36%, transparent 72%);
 }
 .dest-card h3 { font-size: clamp(1.15rem, 3vw, 1.75rem); font-weight: 750; }
 .dest-card .dest-region { margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.3; }
@@ -838,6 +797,16 @@ h4 {
   font-size: 0.84rem;
   font-weight: 700;
 }
+
+.dest-card .dest-link {
+  margin-top: 0.7rem;
+  background: var(--soleil);
+  text-decoration: none;
+}
+
+.dest-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.dest-card:has(.dest-link:hover) .dest-link { background: #ffe58a; }
+.dest-link:focus-visible::after { box-shadow: inset 0 0 0 3px var(--soleil); }
 
 #destinations { scroll-margin-top: 6rem; }
 .band-paper .empty-state { background: transparent; border: 1px solid #d6cbb8; }
