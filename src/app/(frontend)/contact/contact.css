@@ -71,5 +71,6 @@
 
 @media (min-width: 900px) {
   .nomad-contact .nomad-hero-photo { object-position: center 31%; }
+  .nomad-contact .nomad-hero h1 { max-width: 9ch; }
   .contact-body:has(.contact-direct) { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); }
 }
