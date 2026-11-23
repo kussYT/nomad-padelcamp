@@ -40,7 +40,8 @@ const equipeDemo = [
 export default async function ConceptPage() {
   const [contenu, equipe] = await Promise.all([getSiteContent(), getPublishedTeam()])
   const { concept } = contenu
-  const showDemo = process.env.NODE_ENV === 'development' && equipe.length === 0
+  const apercuPrive = process.env.NOMAD_NOINDEX === 'true' && process.env.NOMAD_PREVIEW_DEMO_TEAM === 'true'
+  const showDemo = equipe.length === 0 && (process.env.NODE_ENV === 'development' || apercuPrive)
 
   return (
     <div className="nomad-concept">
