@@ -46,7 +46,13 @@ function PotDeMiel() {
   )
 }
 
-export function ContactForm({ defaultMotif }: { defaultMotif?: Motif }) {
+export function ContactForm({
+  defaultMotif,
+  defaultMessage,
+}: {
+  defaultMotif?: Motif
+  defaultMessage?: string
+}) {
   const [state, formAction, pending] = useActionState(submitContactAction, null)
   const fieldErrors: FieldErrors | undefined = state && !state.ok ? state.fieldErrors : undefined
   const formError = state && !state.ok ? state.error : undefined
@@ -155,6 +161,7 @@ export function ContactForm({ defaultMotif }: { defaultMotif?: Motif }) {
           <textarea
             id="message"
             name="message"
+            defaultValue={defaultMessage}
             required
             aria-required="true"
             minLength={10}

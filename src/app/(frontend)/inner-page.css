@@ -14,12 +14,6 @@
   background: var(--inner-green);
 }
 
-.nomad-inner-page .nomad-hero-veil {
-  background:
-    linear-gradient(0deg, #071e17ed, #071e1799 32%, transparent 74%),
-    linear-gradient(90deg, #071e1752, transparent 80%);
-}
-
 .nomad-inner-page .nomad-hero-copy {
   width: min(92rem, 100%);
   padding: clamp(11rem, 30svh, 19rem) var(--inner-gutter) clamp(2.5rem, 6vw, 5.5rem);
@@ -58,11 +52,3 @@
 
 .inner-page-wrap h2 { font-size: clamp(2.55rem, 6.3vw, 5.75rem); }
 .inner-page-wrap [id] { scroll-margin-top: 6rem; }
-
-@media (min-width: 850px) {
-  .nomad-inner-page .nomad-hero-veil {
-    background:
-      linear-gradient(90deg, #071e17d6, #071e1770 42%, transparent 76%),
-      linear-gradient(0deg, #071e17aa, transparent 60%);
-  }
-}

@@ -1,18 +1,17 @@
 import Image from 'next/image'
-import type { DestinationPublique } from '@/lib/site'
+import Link from 'next/link'
 
-const courts: Record<string, { file: string; region: string }> = {
-  france: { file: 'france-court-cassis', region: 'Provence' },
-  maroc: { file: 'maroc-court', region: 'Région de Marrakech' },
-  espagne: { file: 'espagne-court', region: 'Costa del Sol' },
-  senegal: { file: 'senegal-court-saly', region: 'Petite Côte' },
-}
+import type { DestinationPublique } from '@/lib/site'
+import { countryCourt, countryKey, stageLink } from '@/lib/stage-presentation'
+import type { StagePublic } from '@/lib/stages'
 
 export function DestinationList({
   destinations,
+  stages,
   feature = false,
 }: {
   destinations: DestinationPublique[]
+  stages: StagePublic[]
   feature?: boolean
 }) {
   if (destinations.length === 0) return null
@@ -20,12 +19,19 @@ export function DestinationList({
   return (
     <ul className={feature ? 'card-grid home-destination-grid' : 'card-grid card-grid-destinations'}>
       {destinations.map((destination, index) => {
-        const country = destination.pays.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '')
-        const court = courts[country]
+        const country = countryKey(destination.pays)
+        const court = countryCourt(destination.pays)
+        const matches = country ? stages.filter((stage) => countryKey(stage.country) === country) : []
+        const href = matches.length === 1
+          ? stageLink(matches[0].slug)
+          : matches.length > 1
+            ? `/programme?destination=${encodeURIComponent(country)}#prochains-departs`
+            : null
+        const label = matches.length > 1 ? `Voir les ${matches.length} stages` : 'Voir le stage'
         const photo = destination.photoUrl?.startsWith('/api/media/file/')
           ? destination.photoUrl
           : null
-        const src = photo ?? (court ? `/nomad/${court.file}.webp` : null)
+        const src = photo ?? court?.src
         const kicker =
           destination.pays && destination.pays !== destination.nom ? destination.pays : null
         return (
@@ -42,7 +48,11 @@ export function DestinationList({
               {kicker ? <p className="dest-kicker">{kicker}</p> : null}
               {destination.nom ? <h3>{destination.nom}</h3> : null}
               {!photo && court ? <p className="dest-region">{court.region}</p> : null}
-              {destination.accroche ? <p className="dest-status">{destination.accroche}</p> : null}
+              {href ? (
+                <Link className="dest-status dest-link" href={href} aria-label={`${label} · ${destination.nom || destination.pays}`}>
+                  {label}
+                </Link>
+              ) : <p className="dest-status">{destination.accroche || 'À venir'}</p>}
             </div>
           </li>
         )

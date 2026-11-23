@@ -1,5 +1,12 @@
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
+import { cache } from 'react'
+
+import type { Stage } from '@/payload-types'
+
+type StagePhoto = { src: string; alt: string }
+
+export type StageProgramme = { label: string; title: string; details: string }
 
 export type StagePublic = {
   id: string
@@ -10,29 +17,20 @@ export type StagePublic = {
   startDate: string | null
   endDate: string | null
   summary: string
-  programPreview: string
+  description: string
+  program: StageProgramme[]
   included: string[]
+  notIncluded?: string[]
+  photo?: StagePhoto
+  gallery?: StagePhoto[]
   price: number | null
   currency: string
   priceNote: string | null
 }
 
-const APERCU_MAX = 200
-
-function apercuProgramme(
-  program:
-    | {
-        title?: string | null
-      }[]
-    | null
-    | undefined,
-): string {
-  const titres = (program ?? [])
-    .map((etape) => (typeof etape?.title === 'string' ? etape.title.trim() : ''))
-    .filter((titre) => titre.length > 0)
-  const joint = titres.join(' · ')
-  if (joint.length <= APERCU_MAX) return joint
-  return `${joint.slice(0, APERCU_MAX - 1).trimEnd()}…`
+function photoPublique(media: Stage['heroImage']): StagePhoto | undefined {
+  if (!media || typeof media !== 'object' || !media.url?.startsWith('/api/media/file/')) return
+  return { src: media.url, alt: media.alt || '' }
 }
 
 function prestations(
@@ -83,8 +81,17 @@ export async function getPublishedStages(): Promise<StagePublic[]> {
       startDate: dateOuNull(stage.startDate),
       endDate: dateOuNull(stage.endDate),
       summary: stage.summary,
-      programPreview: apercuProgramme(stage.program),
+      description: stage.description || '',
+      program: (stage.program ?? []).flatMap((etape) =>
+        etape?.title ? [{ label: etape.label || '', title: etape.title, details: etape.details || '' }] : [],
+      ),
       included: prestations(stage.included),
+      notIncluded: prestations(stage.notIncluded),
+      photo: photoPublique(stage.heroImage),
+      gallery: (stage.gallery ?? []).flatMap((media) => {
+        const photo = photoPublique(media)
+        return photo ? [photo] : []
+      }),
       price: typeof stage.price === 'number' ? stage.price : null,
       currency: stage.currency || 'EUR',
       priceNote:
@@ -96,3 +103,16 @@ export async function getPublishedStages(): Promise<StagePublic[]> {
     return []
   }
 }
+
+export const getVisibleStages = cache(async () => {
+  const published = await getPublishedStages()
+  if (
+    process.env.NODE_ENV === 'development' &&
+    process.env.NOMAD_PREVIEW_DEMO_STAGES === 'true' &&
+    published.length === 0
+  ) {
+    const { stagesDemo } = await import('./stages-demo')
+    return { stages: stagesDemo, isDemo: true }
+  }
+  return { stages: published, isDemo: false }
+})

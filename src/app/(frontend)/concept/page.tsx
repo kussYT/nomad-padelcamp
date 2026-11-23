@@ -18,21 +18,21 @@ const equipeDemo = [
     nom: 'Rafael Nadal',
     role: 'Coaching sur le court',
     biographie: 'Travail des appuis, des déplacements et des enchaînements au filet.',
-    photoUrl: '/nomad/demo-nadal.webp',
+    photoUrl: '/nomad/demo-nadal-roland-garros.webp',
     photoAlt: '',
   },
   {
     nom: 'Roger Federer',
     role: 'Animation du séjour',
     biographie: 'Matchs en double et temps partagés avec le groupe après le jeu.',
-    photoUrl: '/nomad/demo-federer.webp',
+    photoUrl: '/nomad/demo-federer-roland-garros.webp',
     photoAlt: '',
   },
   {
     nom: 'Novak Djokovic',
     role: 'Préparation sportive',
     biographie: 'Échauffement avant les sessions, mobilité et récupération entre les matchs.',
-    photoUrl: '/nomad/demo-djokovic.webp',
+    photoUrl: '/nomad/demo-djokovic-roland-garros.webp',
     photoAlt: '',
   },
 ]
@@ -65,15 +65,12 @@ export default async function ConceptPage() {
         </section>
       ) : null}
       {(concept.equipeTitre || concept.equipeVide || equipe.length > 0 || showDemo) ? (
-        <section className="concept-team">
+        <section className="concept-team" data-demo={showDemo || undefined}>
           <div className="concept-team-inner">
             {concept.equipeTitre ? <h2>{concept.equipeTitre}</h2> : null}
-            {showDemo ? (
-              <>
-                <p className="concept-team-demo-note">Aperçu local · Équipe fictive, aucun lien avec Nomad Padel Camp.</p>
-                <TeamList membres={equipeDemo} />
-              </>
-            ) : equipe.length ? <TeamList membres={equipe} /> : <p>{concept.equipeVide}</p>}
+            {showDemo || equipe.length > 0
+              ? <TeamList membres={showDemo ? equipeDemo : equipe} />
+              : <p>{concept.equipeVide}</p>}
           </div>
         </section>
       ) : null}

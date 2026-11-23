@@ -19,12 +19,6 @@
 
 .nomad-home .nomad-hero-photo { object-position: 63% center; }
 
-.nomad-home .nomad-hero-veil {
-  background:
-    linear-gradient(0deg, #0c241ce8 0%, #0c241c45 43%, #0c241c00 75%),
-    linear-gradient(90deg, #0c241caa 0%, #0c241c12 72%);
-}
-
 .nomad-home .nomad-hero-copy {
   width: min(92rem, 100%);
   padding: 5rem var(--home-gutter) clamp(2.8rem, 7vh, 6rem);
@@ -135,10 +129,6 @@
   object-position: 50% 48%;
 }
 
-.home-destination-grid .dest-card:has(> img)::before {
-  background: linear-gradient(0deg, #0b221af5, #0b221a5c 60%, transparent 90%);
-}
-
 .home-destination-grid .dest-card h3 {
   font-size: clamp(1.35rem, 3.2vw, 2.4rem);
 }
@@ -153,7 +143,7 @@
   min-height: clamp(30rem, 57vw, 46rem);
   align-items: end;
   color: var(--home-light);
-  background: var(--home-deep);
+  background: #151515;
 }
 
 .home-experience-photo { position: absolute; inset: 0; z-index: -2; }
@@ -163,7 +153,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(0deg, #0c241cf5 0%, #0c241c7a 45%, transparent 76%);
+  background: linear-gradient(to top, #000d, #0006 42%, transparent 75%);
 }
 
 .home-experience-copy {
@@ -174,6 +164,7 @@
 
 .home-experience-copy h2 { max-width: 14ch; }
 .home-experience-copy p { max-width: 43ch; margin: 1rem 0 0; white-space: pre-line; }
+.home-experience-copy :is(h2, p) { text-shadow: 0 2px 10px #000a; }
 .home-experience-copy .text-link { color: var(--home-yellow); margin-top: 0.65rem; }
 .home-experience-copy a:focus-visible { outline-color: var(--home-light); }
 
@@ -258,8 +249,8 @@
   }
   .home-experience::before {
     background:
-      linear-gradient(90deg, var(--home-deep) 18%, #0c241cde 36%, #0c241c00 79%),
-      linear-gradient(0deg, #0c241cb0, transparent 55%);
+      linear-gradient(to right, #151515 21%, #151515aa 44%, transparent 79%),
+      linear-gradient(to top, #0008, transparent 55%);
   }
   .home-experience-copy { padding-top: 8rem; }
   .home-tailor { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

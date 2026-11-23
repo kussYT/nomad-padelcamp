@@ -50,11 +50,22 @@ Une image de destination publiée dans Payload prime sur la photo par défaut.
   Autorisation de publication à confirmer auprès de l’ayant droit.
 - `concept-duo.webp` : portrait de deux personnes sur un court, par [César O’neill, Unsplash](https://unsplash.com/photos/a-man-and-woman-posing-on-a-padel-court-dHDYCMVAsmU).
   Diffusée sous licence Unsplash.
+- `demo-stage-cassis.webp` : photo d’un court de Cassis publiée par [Univers Construction](https://www.universconstruction.com/details-installation%2Bd%2Bun%2Bcourt%2Bde%2Bpadel%2Ba%2Bcassis%2Bbouches%2Bdu%2Brhone-161).
+  Photo de référence pour le stage fictif de l’aperçu local.
 
 ### Portraits de l’équipe fictive
 
 Les cartes de démonstration sont affichées en développement lorsque l’équipe Payload est vide. Les
 photos Wikimedia Commons sont redimensionnées, converties en WebP et recadrées à l’écran.
+
+Les trois photos de Roland-Garros sont de Carine06, sous licence
+[CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+
+- `demo-nadal-roland-garros.webp` : [Rafael Nadal, Roland-Garros 2016](https://commons.wikimedia.org/wiki/File:Rafael_Nadal_at_the_2016_French_Open.jpg).
+- `demo-federer-roland-garros.webp` : [Roger Federer, Roland-Garros 2012](https://commons.wikimedia.org/wiki/File:Roger_Federer_RG2012.jpg).
+- `demo-djokovic-roland-garros.webp` : [Novak Djokovic, Roland-Garros 2011](https://commons.wikimedia.org/wiki/File:Flickr_-_Carine06_-_Novak_Djokovic_(1).jpg).
+
+Portraits précédents, conservés pour comparaison.
 
 - `demo-nadal.webp` : [Tourism Victoria](https://commons.wikimedia.org/wiki/File:Rafa_Nadal_(Spain).jpg),
   [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
