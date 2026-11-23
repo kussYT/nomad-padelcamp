@@ -1,42 +1,113 @@
 import type { Metadata } from 'next'
 
+import { ContactForm } from '@/components/ContactForm'
+import { Hero } from '@/components/Hero'
+import { isMotif } from '@/lib/contact-fields'
+import { getSiteContent } from '@/lib/site'
+import { getVisibleStages } from '@/lib/stages'
+import '../inner-page.css'
+import './contact.css'
+
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Nous contacter',
   description: 'Contactez Nomad Padel Camp pour préparer votre prochain séjour padel.',
 }
 
-export default function ContactPage() {
-  const email = process.env.NOMAD_CONTACT_EMAIL
-  const whatsapp = process.env.NOMAD_WHATSAPP_NUMBER
+function texte(value: unknown): string {
+  return typeof value === 'string' ? value.trim() : ''
+}
+
+function lienMailto(value: string): string | null {
+  if (!value || /[\s<>]/.test(value)) return null
+  return `mailto:${value}`
+}
+
+function lienTelephone(value: string): string | null {
+  if (!/^[0-9+().\s-]+$/.test(value)) return null
+  const compact = value.replace(/[^\d+]/g, '')
+  if (!/^\+?\d{6,15}$/.test(compact)) return null
+  return `tel:${compact}`
+}
+
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ motif?: string | string[]; stage?: string | string[] }>
+}) {
+  const query = await searchParams
+  const rawMotif = Array.isArray(query.motif) ? query.motif[0] : query.motif
+  const defaultMotif = rawMotif && isMotif(rawMotif) ? rawMotif : undefined
+  const stageSlug = typeof query.stage === 'string' ? query.stage : ''
+  const stage = defaultMotif === 'stage' && stageSlug
+    ? (await getVisibleStages()).stages.find((item) => item.slug === stageSlug)
+    : undefined
+
+  const site = await getSiteContent()
+  const titre = texte(site.contact?.titre) || 'Nous contacter'
+  const chapo = texte(site.contact?.chapo)
+  const emailPublic = texte(site.coordonnees?.emailPublic)
+  const whatsapp = texte(site.coordonnees?.whatsapp)
+  const telephone = texte(site.coordonnees?.telephone)
+  const telephonePublie = site.coordonnees?.telephonePublie === true
+  const mailto = lienMailto(emailPublic)
+  const whatsappLien = /^\d+$/.test(whatsapp) ? `https://wa.me/${whatsapp}` : null
+  const afficherTelephone = telephonePublie && telephone.length > 0
+  const telephoneLien = afficherTelephone ? lienTelephone(telephone) : null
+
   return (
-    <section className="px-6 py-20 sm:py-28">
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.15fr]">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-brand-green">Contact</p>
-          <h1 className="mt-4 text-5xl font-semibold text-brand-green sm:text-6xl">Parlons de votre prochain séjour.</h1>
-          <p className="mt-6 max-w-xl leading-8 text-brand-green/75">
-            Le formulaire sera activé lorsque l’adresse professionnelle et le traitement des
-            messages auront été validés.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            {email && <a className="button-secondary" href={`mailto:${email}`}>Écrire par e-mail</a>}
-            {whatsapp && /^\d{8,15}$/.test(whatsapp) && (
-              <a className="button-secondary" href={`https://wa.me/${whatsapp}`}>Écrire sur WhatsApp</a>
-            )}
-          </div>
+    <div className="nomad-inner-page nomad-contact">
+      <Hero
+        titre={titre}
+        chapo={chapo}
+        photo="/nomad/concept-duo.webp"
+        libelleCta="Écrire un message"
+        lienCta="#formulaire"
+      />
+      <section className="inner-page-wrap contact-body" aria-labelledby="formulaire">
+        <div className="contact-message">
+          <h2 id="formulaire">Votre message</h2>
+          <ContactForm
+            key={stage?.id ?? defaultMotif ?? 'libre'}
+            defaultMotif={defaultMotif}
+            defaultMessage={stage ? `Bonjour, je souhaite en savoir plus sur le stage « ${stage.title} ».` : undefined}
+          />
         </div>
-        <form className="rounded-3xl bg-brand-sand p-7 sm:p-9" aria-label="Formulaire de contact">
-          <fieldset disabled>
-            <legend className="sr-only">Coordonnées</legend>
-            <div className="grid gap-5">
-              <label className="grid gap-2 font-semibold text-brand-green">Nom<input className="rounded-xl border border-brand-green/20 bg-white px-4 py-3" /></label>
-              <label className="grid gap-2 font-semibold text-brand-green">E-mail<input className="rounded-xl border border-brand-green/20 bg-white px-4 py-3" type="email" /></label>
-              <label className="grid gap-2 font-semibold text-brand-green">Message<textarea className="min-h-36 rounded-xl border border-brand-green/20 bg-white px-4 py-3" /></label>
-              <button className="button-primary justify-center opacity-60" type="submit">Envoi bientôt disponible</button>
-            </div>
-          </fieldset>
-        </form>
-      </div>
-    </section>
+        {mailto || whatsappLien || afficherTelephone ? (
+          <aside className="contact-direct" aria-labelledby="contact-direct">
+            <h2 id="contact-direct">En direct</h2>
+            <ul>
+              {mailto ? (
+                <li>
+                  <a href={mailto}>
+                    <strong>E-mail</strong>
+                    <span>{emailPublic}</span>
+                  </a>
+                </li>
+              ) : null}
+              {whatsappLien ? (
+                <li>
+                  <a href={whatsappLien}>
+                    <strong>WhatsApp</strong>
+                    <span>Ouvrir la conversation</span>
+                  </a>
+                </li>
+              ) : null}
+              {afficherTelephone ? (
+                <li>
+                  {telephoneLien ? (
+                    <a href={telephoneLien}>
+                      <strong>Téléphone</strong>
+                      <span>{telephone}</span>
+                    </a>
+                  ) : <p>{telephone}</p>}
+                </li>
+              ) : null}
+            </ul>
+          </aside>
+        ) : null}
+      </section>
+    </div>
   )
 }

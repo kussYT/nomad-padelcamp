@@ -1,17 +1,83 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 
-export const metadata = { title: 'Le concept' }
+import { Hero } from '@/components/Hero'
+import { TeamList } from '@/components/TeamList'
+import { getPublishedTeam, getSiteContent } from '@/lib/site'
+import './concept.css'
 
-export default function ConceptPage() {
+export const dynamic = 'force-dynamic'
+
+export const metadata: Metadata = {
+  title: 'Le concept',
+  description: 'Jouer, découvrir une destination et partager un séjour padel en groupe.',
+}
+
+const equipeDemo = [
+  {
+    nom: 'Rafael Nadal',
+    role: 'Coaching sur le court',
+    biographie: 'Travail des appuis, des déplacements et des enchaînements au filet.',
+    photoUrl: '/nomad/demo-nadal-roland-garros.webp',
+    photoAlt: '',
+  },
+  {
+    nom: 'Roger Federer',
+    role: 'Animation du séjour',
+    biographie: 'Matchs en double et temps partagés avec le groupe après le jeu.',
+    photoUrl: '/nomad/demo-federer-roland-garros.webp',
+    photoAlt: '',
+  },
+  {
+    nom: 'Novak Djokovic',
+    role: 'Préparation sportive',
+    biographie: 'Échauffement avant les sessions, mobilité et récupération entre les matchs.',
+    photoUrl: '/nomad/demo-djokovic-roland-garros.webp',
+    photoAlt: '',
+  },
+]
+
+export default async function ConceptPage() {
+  const [contenu, equipe] = await Promise.all([getSiteContent(), getPublishedTeam()])
+  const { concept } = contenu
+  const showDemo = process.env.NODE_ENV === 'development' && equipe.length === 0
+
   return (
-    <section className="bg-brand-sand px-6 py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl">
-        <h1 className="max-w-3xl text-5xl font-bold sm:text-7xl">Du padel, du soleil et l’envie de partir.</h1>
-        <p className="mt-7 max-w-xl text-lg leading-8">Nomad Padel Camp réunit le plaisir de jouer, la découverte d’une destination et les bons moments partagés en groupe.</p>
-        <Link className="button-primary mt-8" href="/programme">Découvrir nos stages →</Link>
-        <h2 className="mt-16 text-3xl font-bold">L’équipe Nomad</h2>
-        <p className="mt-3">Présentation à venir.</p>
-      </div>
-    </section>
+    <div className="nomad-concept">
+      <Hero
+        titre={concept.titre}
+        chapo={concept.chapo}
+        photo="/nomad/padel-barceloneta.webp"
+        taillesPhoto="(max-width: 600px) 1050px, 100vw"
+        libelleCta="Découvrir nos stages"
+      />
+      {concept.sections.length > 0 ? (
+        <section className="concept-editorial" aria-labelledby="concept-esprit">
+          <h2 id="concept-esprit">L’esprit Nomad<span>.</span></h2>
+          <div className="concept-editorial-points">
+            {concept.sections.map((section, index) => (
+              <article key={`${section.titre}-${index}`}>
+                {section.titre ? <h3>{section.titre}</h3> : null}
+                {section.texte ? <p>{section.texte}</p> : null}
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
+      {(concept.equipeTitre || concept.equipeVide || equipe.length > 0 || showDemo) ? (
+        <section className="concept-team" data-demo={showDemo || undefined}>
+          <div className="concept-team-inner">
+            {concept.equipeTitre ? <h2>{concept.equipeTitre}</h2> : null}
+            {showDemo || equipe.length > 0
+              ? <TeamList membres={showDemo ? equipeDemo : equipe} />
+              : <p>{concept.equipeVide}</p>}
+          </div>
+        </section>
+      ) : null}
+      <section className="concept-next">
+        <h2>On joue où&nbsp;?</h2>
+        <Link className="button-primary" href="/programme">Voir les destinations</Link>
+      </section>
+    </div>
   )
 }

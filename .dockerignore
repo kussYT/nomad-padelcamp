@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.env
+.env.*
+!.env.example
+media
+coverage
+test-results
+playwright-report
+blob-report
+npm-debug.log*
+*.tsbuildinfo

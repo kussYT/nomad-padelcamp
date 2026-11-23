@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
+import { authentifie, publieOuAuthentifie } from '../access/editorial'
+
 export const Stages: CollectionConfig = {
   slug: 'stages',
   labels: {
@@ -9,9 +11,14 @@ export const Stages: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'destination', 'startDate', '_status'],
+    group: 'Contenu',
   },
   access: {
-    read: () => true,
+    create: authentifie,
+    delete: authentifie,
+    read: publieOuAuthentifie,
+    readVersions: authentifie,
+    update: authentifie,
   },
   versions: {
     drafts: {

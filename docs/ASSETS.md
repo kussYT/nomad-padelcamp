@@ -1,22 +1,95 @@
-# Assets attendus
+# Assets
 
-## Reçus
+## Charte couleur
 
-- cinq JPEG carrés envoyés par WhatsApp ;
-- variantes du symbole et du logotype sur fonds sauge, bleu, sable et jaune ;
-- palette provisoire : vert profond, jaune solaire, bleu ciel, sable et sauge.
+Référence de marque à respecter :
 
-Ces fichiers servent de référence visuelle. Ils ne remplacent pas les exports officiels.
+| Nom | Hex |
+| --- | --- |
+| Sable | `#F2DAC1` |
+| Coquillage | `#F6D19D` |
+| Océan | `#8FBDD8` |
+| Palmier | `#ADC29E` |
 
-## À demander au client
+## Typographies
 
-- logo principal et symbole en SVG, PDF vectoriel ou EPS ;
-- variantes horizontale, verticale, sombre et claire ;
-- PNG transparents pour les usages web ;
-- charte graphique avec couleurs exactes, typographies et règles d’espacement ;
-- licences ou autorisations pour les photos de destinations, terrains et participants ;
-- icônes de réseaux sociaux et liens officiels ;
-- contenu validé des premiers stages.
+Avenir Medium est la typographie de charte. Les fichiers TTF du dossier client sont des fontes
+Monotype dont la licence indique « you may not copy or distribute ». Il n’y a pas de licence web :
+ne pas les embarquer dans le site.
 
-Les fichiers clients originaux restent dans le dossier documentaire VersaTech et ne sont pas
-modifiés par ce dépôt.
+Expressa Serial n’a pas de licence de fonderie fiable. La piste présente dans les fichiers client
+renvoie vers une page FontPalace. Ne pas l’embarquer non plus.
+
+La vitrine utilise Geist Sans en WOFF2 local. La licence SIL OFL est incluse dans
+`public/nomad/geist-OFL.txt`. Les polices fournies avec la charte restent hors du dépôt.
+
+## Fichiers déjà dans le dépôt
+
+- `public/nomad/hero.webp` : visuel d’origine fourni par Loïc ;
+- `public/nomad/logo.webp` : logo du header.
+
+## Illustrations de la vitrine
+
+`public/nomad/experience-v2.webp` et `public/nomad/contact-v2.webp` sont les deux visuels
+générés utilisés dans les sections « L’expérience » et « Sur mesure » de l’accueil.
+Une image de destination publiée dans Payload prime sur la photo par défaut.
+
+## Maquettes
+
+### Photos éditoriales de la page Le concept
+
+- `padel-barceloneta.webp` : bannière de la page Le concept. Photo des courts du Club Natació
+  Atlètic-Barceloneta, repérés sur Pinterest. La version paysage provient de
+  [Weebora](https://weebora.com/destinations/barcelona/cnab/mobeon-padel-experience-in-barcelona-cnab-by-the-sea).
+  Utilisée pour l’aperçu local. Droits de réutilisation publique à confirmer.
+
+### Photos des pages Nos stages et Nous contacter
+
+- `stages-marbella.webp` : court du Real Club Padel Marbella, club repéré sur Pinterest.
+  Photo de référence pour l’aperçu local provenant de [Here We Go](https://www.herewego.se/padelresor/padelweekend/marbella/hotel-real-club).
+  Autorisation de publication à confirmer auprès de l’ayant droit.
+- `concept-duo.webp` : portrait de deux personnes sur un court, par [César O’neill, Unsplash](https://unsplash.com/photos/a-man-and-woman-posing-on-a-padel-court-dHDYCMVAsmU).
+  Diffusée sous licence Unsplash.
+- `demo-stage-cassis.webp` : photo d’un court de Cassis publiée par [Univers Construction](https://www.universconstruction.com/details-installation%2Bd%2Bun%2Bcourt%2Bde%2Bpadel%2Ba%2Bcassis%2Bbouches%2Bdu%2Brhone-161).
+  Photo de référence pour le stage fictif de l’aperçu local.
+
+### Portraits de l’équipe fictive
+
+Les cartes de démonstration sont affichées en développement lorsque l’équipe Payload est vide. Les
+photos Wikimedia Commons sont redimensionnées, converties en WebP et recadrées à l’écran.
+
+Les trois photos de Roland-Garros sont de Carine06, sous licence
+[CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+
+- `demo-nadal-roland-garros.webp` : [Rafael Nadal, Roland-Garros 2016](https://commons.wikimedia.org/wiki/File:Rafael_Nadal_at_the_2016_French_Open.jpg).
+- `demo-federer-roland-garros.webp` : [Roger Federer, Roland-Garros 2012](https://commons.wikimedia.org/wiki/File:Roger_Federer_RG2012.jpg).
+- `demo-djokovic-roland-garros.webp` : [Novak Djokovic, Roland-Garros 2011](https://commons.wikimedia.org/wiki/File:Flickr_-_Carine06_-_Novak_Djokovic_(1).jpg).
+
+Portraits précédents, conservés pour comparaison.
+
+- `demo-nadal.webp` : [Tourism Victoria](https://commons.wikimedia.org/wiki/File:Rafa_Nadal_(Spain).jpg),
+  [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+- `demo-federer.webp` : [si.robi](https://commons.wikimedia.org/wiki/File:Federer_2016_(cropped).jpg),
+  [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+- `demo-djokovic.webp` : [James Boyes](https://commons.wikimedia.org/wiki/File:Novak_Djokovic_Eastbourne_tennis_2017-12-2_(35456277672)_(cropped)_2.jpg),
+  [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+
+### Photos des destinations sur l’accueil et Nos stages
+
+Photographies de référence pour l’aperçu local, sans annonce de partenariat ou de lieu de stage.
+Autorisation de réutilisation publique à confirmer auprès des ayants droit avant mise en ligne.
+
+- `france-court-cassis.webp` : [Padel Club Cassis la Presqu’Île, Fullmotiv](https://www.fullmotiv.com/terrains-padel/padel-club-cassis-la-presquile).
+- `maroc-court.webp` : [Royal Palm Academy, Fairmont Marrakech](https://www.fairmont.com/en/hotels/marrakech/fairmont-royal-palm-marrakech/wellness/royal-palm-academy-tennis-padel.html).
+- `espagne-court.webp` : [Nueva Alcántara Club, Marbella](https://nuevaalcantaraclub.com/padel-club/).
+- `senegal-court-saly.webp` : [La Palmeraie Sporting Club, Saly, Racket Trip](https://racket-trip.com/fr/clubs/la-palmeraie-sporting-club-135).
+
+Les maquettes HD du dossier client sont des applications de marque. Ce ne sont pas des maquettes
+de pages web et elles ne décrivent pas le découpage des quatre pages.
+
+## Écart connu dans les styles
+
+Les variables CSS actuellement dans le dépôt (`--brand-sand` `#f3d7be`, `--brand-blue` `#91bdd4`,
+`--brand-sage` `#adc2a1`, plus un vert `#142e1f` et un jaune `#ffcf00`) ne reprennent pas les hex
+de la charte ci-dessus. Ce document ne modifie pas les styles : l’alignement visuel reste hors de
+ce chantier.

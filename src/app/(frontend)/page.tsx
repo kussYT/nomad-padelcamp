@@ -1,48 +1,86 @@
 import Link from 'next/link'
-import React from 'react'
+import Image from 'next/image'
+
+import { DestinationList } from '@/components/DestinationList'
+import { Hero } from '@/components/Hero'
+import { PillarList } from '@/components/PillarList'
+import { getPublishedDestinations, getSiteContent } from '@/lib/site'
+import { getVisibleStages } from '@/lib/stages'
+import { contenuEditorialParDefaut } from '@/lib/contenu-defaut'
+import './home.css'
+
+export const dynamic = 'force-dynamic'
 
 export default async function HomePage() {
+  const [contenu, destinations, catalogue] = await Promise.all([
+    getSiteContent(),
+    getPublishedDestinations(),
+    getVisibleStages(),
+  ])
+  const { accueil, stages } = contenu
+  const defaults = contenuEditorialParDefaut.stages
+  const tailorTitle = stages.surMesureTitre === defaults.surMesureTitre
+    ? 'Votre groupe. Votre terrain.'
+    : stages.surMesureTitre
+  const tailorText = stages.surMesureTexte === defaults.surMesureTexte
+    ? 'Entre amis, avec votre club ou votre entreprise, dites-nous combien vous êtes, quand vous voulez partir et ce que vous aimeriez jouer. On construit le séjour avec vous.'
+    : stages.surMesureTexte
+
   return (
-    <>
-      <section className="nomad-hero px-6">
-        <div className="mx-auto max-w-6xl">
-          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.22em] text-white">
-            Nomad Padel Camp
-          </p>
-          <h1 className="max-w-4xl text-5xl font-bold leading-[0.95] text-white sm:text-7xl">
-            Soleil, Padel<br /><em className="text-brand-yellow">&amp; Aventure</em>
-          </h1>
-          <p className="mt-7 max-w-xl text-xl text-white">
-            Des évasions padel sous les palmiers.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Link className="button-primary" href="/programme">Découvrir nos stages →</Link>
+    <div className="nomad-home">
+      <Hero
+        surtitre={accueil.surtitre}
+        titre={accueil.titre}
+        accent={accueil.accent}
+        chapo={accueil.chapo}
+        libelleCta={accueil.libelleCta}
+      />
+      {accueil.piliers.length > 0 ? (
+        <section className="band band-benefits" aria-label="Les atouts Nomad">
+          <div className="wrap">
+            <PillarList piliers={accueil.piliers} />
           </div>
+        </section>
+      ) : null}
+      {destinations.length > 0 ? (
+        <section className="home-destinations" id="destinations" aria-labelledby="home-destinations-title">
+          <div className="wrap">
+            <div className="home-destinations-heading">
+              <h2 id="home-destinations-title">Nos prochaines<br />destinations<span>.</span></h2>
+              <div>
+                {stages.noteDepart ? <p>{stages.noteDepart}</p> : null}
+                <Link className="text-link" href="/programme#prochains-departs">Voir les stages</Link>
+              </div>
+            </div>
+            <DestinationList destinations={destinations} stages={catalogue.stages} feature />
+          </div>
+        </section>
+      ) : null}
+      {accueil.presentationTitre || accueil.presentationTexte ? (
+        <section className="home-experience">
+          <div className="home-experience-photo">
+            <Image src="/nomad/experience-v2.webp" fill sizes="(min-width: 850px) 60vw, 100vw" alt="" />
+          </div>
+          <div className="home-experience-copy">
+            {accueil.presentationTitre ? <h2>{accueil.presentationTitre}</h2> : null}
+            {accueil.presentationTexte ? <p>{accueil.presentationTexte}</p> : null}
+            <Link className="text-link" href="/concept">Découvrir le concept</Link>
+          </div>
+        </section>
+      ) : null}
+      <section className="home-tailor" id="sur-mesure" aria-labelledby="home-tailor-title">
+        <div className="home-tailor-photo">
+          <Image src="/nomad/contact-v2.webp" fill sizes="(min-width: 850px) 50vw, 100vw" alt="" />
+        </div>
+        <div className="home-tailor-copy">
+          <p className="home-tailor-label">Stages sur mesure</p>
+          <h2 id="home-tailor-title">{tailorTitle}</h2>
+          {tailorText ? <p className="home-tailor-description">{tailorText}</p> : null}
+          <Link className="button-primary" href="/contact?motif=sur-mesure">
+            {stages.surMesureCta === defaults.surMesureCta ? 'Parlons de votre séjour' : stages.surMesureCta}
+          </Link>
         </div>
       </section>
-      <section className="px-6 py-20">
-        <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
-          {[
-            ['Jouer', 'Des sessions de padel encadrées dans un cadre dépaysant.'],
-            ['Découvrir', 'Une destination, sa culture et des moments hors des terrains.'],
-            ['Partager', 'Une expérience conviviale pensée pour le groupe.'],
-          ].map(([title, text]) => (
-            <article className="rounded-3xl bg-brand-sage/35 p-8" key={title}>
-              <h2 className="text-2xl font-semibold text-brand-green">{title}</h2>
-              <p className="mt-3 leading-7 text-brand-green/75">{text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section className="bg-brand-blue/35 px-6 py-20">
-        <div className="mx-auto max-w-6xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-brand-green">Prochains séjours</p>
-          <h2 className="mt-3 max-w-2xl text-4xl font-semibold text-brand-green">Les dates validées seront publiées ici.</h2>
-          <p className="mt-5 max-w-2xl leading-7 text-brand-green/75">
-            France, Maroc, Espagne et Sénégal. Les premiers départs sont prévus à partir de septembre 2027.
-          </p>
-        </div>
-      </section>
-    </>
+    </div>
   )
 }

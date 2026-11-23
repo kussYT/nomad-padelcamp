@@ -1,34 +1,73 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
+import { DestinationList } from '@/components/DestinationList'
+import { Hero } from '@/components/Hero'
+import { StageList } from '@/components/StageList'
+import { SurMesure } from '@/components/SurMesure'
+import { getPublishedDestinations, getSiteContent } from '@/lib/site'
+import { countryKey } from '@/lib/stage-presentation'
+import { getVisibleStages } from '@/lib/stages'
+import '../inner-page.css'
+import './programme.css'
+
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Nos stages',
   description: 'Découvrez les prochains stages et séjours Nomad Padel Camp.',
 }
 
-export default function ProgrammePage() {
+export default async function ProgrammePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ destination?: string | string[] }>
+}) {
+  const [contenu, destinations, { stages, isDemo }, query] = await Promise.all([
+    getSiteContent(),
+    getPublishedDestinations(),
+    getVisibleStages(),
+    searchParams,
+  ])
+  const textes = contenu.stages
+  const destination = typeof query.destination === 'string' ? countryKey(query.destination) : ''
+  const matchingStages = destination ? stages.filter((stage) => countryKey(stage.country) === destination) : []
+  const filteredCountry = matchingStages[0]?.country
+  const stagesAffiches = filteredCountry ? matchingStages : stages
+  const heading = isDemo ? 'Exemples de stages' : 'Prochains départs'
+
   return (
-    <section className="px-6 py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.22em] text-brand-green">Programme</p>
-        <h1 className="mt-4 max-w-3xl text-5xl font-semibold text-brand-green sm:text-6xl">Les prochains stages arrivent bientôt.</h1>
-        <p className="mt-6 max-w-2xl text-lg leading-8 text-brand-green/75">
-          Les destinations, dates, prestations et tarifs seront affichés ici dès leur validation
-          par Nomad Padel Camp.
-        </p>
-        <p className="mt-4 font-semibold">Premiers départs à partir de septembre 2027.</p>
-        <ul className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {['France', 'Maroc', 'Espagne', 'Sénégal'].map((destination) => (
-            <li key={destination} className="rounded-3xl bg-brand-sand p-6">
-              <h2 className="text-2xl font-bold">{destination}</h2>
-              <p className="mt-2">À venir</p>
-            </li>
-          ))}
-        </ul>
-        <h2 className="mt-12 text-3xl font-bold">Stages sur mesure</h2>
-        <p className="mt-3">Un projet de séjour en groupe ? Parlons de vos envies.</p>
-        <Link className="button-primary mt-6" href="/contact">Parler de mon projet →</Link>
-      </div>
-    </section>
+    <div className="nomad-inner-page nomad-stages">
+      <Hero
+        titre={textes.titre}
+        chapo={textes.chapo}
+        photo="/nomad/stages-marbella.webp"
+        taillesPhoto="(max-width: 640px) 900px, 100vw"
+        libelleCta={destinations.length > 0 ? 'Découvrir nos destinations' : 'Voir les départs'}
+        lienCta={destinations.length > 0 ? '#destinations' : '#prochains-departs'}
+      />
+      {destinations.length > 0 ? (
+        <section className="inner-page-wrap stages-destinations" aria-labelledby="destinations">
+          <h2 id="destinations">Nos destinations</h2>
+          <DestinationList destinations={destinations} stages={stages} />
+        </section>
+      ) : null}
+      <section className="stages-departs" aria-labelledby="prochains-departs">
+        <div className="inner-page-wrap">
+          <div className="stages-departs-heading">
+            <h2 id="prochains-departs">{filteredCountry ? `Stages · ${filteredCountry}` : heading}</h2>
+            {filteredCountry ? (
+              <Link className="text-link" href="/programme#prochains-departs">Tous les stages</Link>
+            ) : textes.noteDepart ? <p>{textes.noteDepart}</p> : null}
+          </div>
+          {stagesAffiches.length > 0 || !textes.noteDepart ? <StageList stages={stagesAffiches} /> : null}
+        </div>
+      </section>
+      <SurMesure
+        titre={textes.surMesureTitre}
+        texte={textes.surMesureTexte}
+        libelle={textes.surMesureCta}
+      />
+    </div>
   )
 }

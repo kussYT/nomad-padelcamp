@@ -1,0 +1,54 @@
+.nomad-inner-page {
+  --inner-green: #102d23;
+  --inner-cream: #fff9eb;
+  --inner-sun: #ffcf00;
+  --inner-gutter: clamp(1.25rem, 5vw, 5rem);
+  background: var(--inner-cream);
+  color: var(--inner-green);
+}
+
+.nomad-inner-page .nomad-hero {
+  min-height: clamp(31rem, 72svh, 48rem);
+  align-items: end;
+  isolation: isolate;
+  background: var(--inner-green);
+}
+
+.nomad-inner-page .nomad-hero-copy {
+  width: min(92rem, 100%);
+  padding: clamp(11rem, 30svh, 19rem) var(--inner-gutter) clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.nomad-inner-page .nomad-hero h1,
+.inner-page-wrap h2 {
+  margin: 0;
+  font-weight: 850;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.nomad-inner-page .nomad-hero h1 { font-size: clamp(3rem, 10vw, 8.25rem); }
+
+.nomad-inner-page .nomad-hero h1::after {
+  width: 1.04em;
+  height: 0.055em;
+  margin-top: 0.16em;
+}
+
+.nomad-inner-page .nomad-hero .chapo {
+  max-width: 36ch;
+  font-size: clamp(1rem, 2.15vw, 1.3rem);
+  white-space: pre-line;
+}
+
+.nomad-inner-page .nomad-hero a:focus-visible { outline-color: var(--inner-cream); }
+
+.inner-page-wrap {
+  width: min(92rem, 100%);
+  margin-inline: auto;
+  padding-inline: var(--inner-gutter);
+}
+
+.inner-page-wrap h2 { font-size: clamp(2.55rem, 6.3vw, 5.75rem); }
+.inner-page-wrap [id] { scroll-margin-top: 6rem; }
