@@ -7,7 +7,7 @@ import { MOTIF_LABELS, MOTIFS, type Motif } from '@/lib/contact-fields'
 import { submitContactAction } from '@/lib/contact'
 
 const inputClass =
-  'min-h-12 w-full rounded-xl border border-brand-green/20 bg-white px-4 py-3 font-normal text-base text-brand-green'
+  'contact-input min-h-12 w-full rounded-lg border bg-white px-4 py-3 font-normal text-base text-brand-green'
 
 type FieldErrors = Partial<Record<'nom' | 'email' | 'motif' | 'message', string>>
 
@@ -54,7 +54,7 @@ export function ContactForm({ defaultMotif }: { defaultMotif?: Motif }) {
   return (
     <form
       action={formAction}
-      className="relative rounded-3xl bg-brand-sand p-7 sm:p-9"
+      className="contact-form relative"
       aria-label="Formulaire de contact"
       noValidate
       aria-busy={pending}
@@ -83,44 +83,46 @@ export function ContactForm({ defaultMotif }: { defaultMotif?: Motif }) {
       ) : null}
 
       <div className="grid gap-5">
-        <div className="grid gap-2">
-          <label className="font-semibold text-brand-green" htmlFor="nom">
-            Nom
-          </label>
-          <input
-            id="nom"
-            name="nom"
-            type="text"
-            autoComplete="name"
-            required
-            aria-required="true"
-            minLength={2}
-            maxLength={80}
-            aria-invalid={fieldErrors?.nom ? true : undefined}
-            aria-describedby={fieldErrors?.nom ? 'nom-erreur' : undefined}
-            className={inputClass}
-          />
-          <ErreurChamp id="nom-erreur" message={fieldErrors?.nom} />
-        </div>
+        <div className="contact-identite">
+          <div className="grid gap-2">
+            <label className="font-semibold text-brand-green" htmlFor="nom">
+              Nom
+            </label>
+            <input
+              id="nom"
+              name="nom"
+              type="text"
+              autoComplete="name"
+              required
+              aria-required="true"
+              minLength={2}
+              maxLength={80}
+              aria-invalid={fieldErrors?.nom ? true : undefined}
+              aria-describedby={fieldErrors?.nom ? 'nom-erreur' : undefined}
+              className={inputClass}
+            />
+            <ErreurChamp id="nom-erreur" message={fieldErrors?.nom} />
+          </div>
 
-        <div className="grid gap-2">
-          <label className="font-semibold text-brand-green" htmlFor="email">
-            E-mail
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-            aria-required="true"
-            maxLength={254}
-            aria-invalid={fieldErrors?.email ? true : undefined}
-            aria-describedby={fieldErrors?.email ? 'email-erreur' : undefined}
-            className={inputClass}
-          />
-          <ErreurChamp id="email-erreur" message={fieldErrors?.email} />
-        </div>
+          <div className="grid gap-2">
+            <label className="font-semibold text-brand-green" htmlFor="email">
+              E-mail
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              aria-required="true"
+              maxLength={254}
+              aria-invalid={fieldErrors?.email ? true : undefined}
+              aria-describedby={fieldErrors?.email ? 'email-erreur' : undefined}
+              className={inputClass}
+            />
+            <ErreurChamp id="email-erreur" message={fieldErrors?.email} />
+          </div>
+          </div>
 
         <div className="grid gap-2">
           <label className="font-semibold text-brand-green" htmlFor="motif">
@@ -195,7 +197,7 @@ export function ContactForm({ defaultMotif }: { defaultMotif?: Motif }) {
           type="submit"
           disabled={pending}
         >
-          {pending ? 'Envoi en cours' : 'Envoyer le message'}
+          {pending ? 'Envoi en cours' : 'Envoyer mon message'}
         </button>
       </div>
     </form>

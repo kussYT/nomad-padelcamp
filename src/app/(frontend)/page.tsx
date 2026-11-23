@@ -1,10 +1,12 @@
 import Link from 'next/link'
+import Image from 'next/image'
 
 import { DestinationList } from '@/components/DestinationList'
 import { Hero } from '@/components/Hero'
 import { PillarList } from '@/components/PillarList'
-import { SurMesure } from '@/components/SurMesure'
 import { getPublishedDestinations, getSiteContent } from '@/lib/site'
+import { contenuEditorialParDefaut } from '@/lib/contenu-defaut'
+import './home.css'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,13 +16,16 @@ export default async function HomePage() {
     getPublishedDestinations(),
   ])
   const { accueil, stages } = contenu
-  const hasPresentation =
-    Boolean(accueil.presentationTitre) ||
-    Boolean(accueil.presentationTexte) ||
-    accueil.piliers.length > 0
+  const defaults = contenuEditorialParDefaut.stages
+  const tailorTitle = stages.surMesureTitre === defaults.surMesureTitre
+    ? 'Votre groupe. Votre terrain.'
+    : stages.surMesureTitre
+  const tailorText = stages.surMesureTexte === defaults.surMesureTexte
+    ? 'Entre amis, avec votre club ou votre entreprise, dites-nous combien vous êtes, quand vous voulez partir et ce que vous aimeriez jouer. On construit le séjour avec vous.'
+    : stages.surMesureTexte
 
   return (
-    <>
+    <div className="nomad-home">
       <Hero
         surtitre={accueil.surtitre}
         titre={accueil.titre}
@@ -28,33 +33,52 @@ export default async function HomePage() {
         chapo={accueil.chapo}
         libelleCta={accueil.libelleCta}
       />
-      {hasPresentation ? (
-        <section className="band band-paper">
+      {accueil.piliers.length > 0 ? (
+        <section className="band band-benefits" aria-label="Les atouts Nomad">
           <div className="wrap">
-            {accueil.presentationTitre ? <h2>{accueil.presentationTitre}</h2> : null}
-            {accueil.presentationTexte ? <p className="lede">{accueil.presentationTexte}</p> : null}
             <PillarList piliers={accueil.piliers} />
           </div>
         </section>
       ) : null}
       {destinations.length > 0 ? (
-        <section className="band band-ocean">
+        <section className="home-destinations" id="destinations" aria-labelledby="home-destinations-title">
           <div className="wrap">
-            <div className="section-heading">
-              <h2>Destinations</h2>
-              <Link className="text-link" href="/programme">
-                Voir les stages
-              </Link>
+            <div className="home-destinations-heading">
+              <h2 id="home-destinations-title">Nos prochaines<br />destinations<span>.</span></h2>
+              <div>
+                {stages.noteDepart ? <p>{stages.noteDepart}</p> : null}
+                <Link className="text-link" href="/programme">Voir les stages</Link>
+              </div>
             </div>
-            <DestinationList destinations={destinations} />
+            <DestinationList destinations={destinations} feature />
           </div>
         </section>
       ) : null}
-      <SurMesure
-        titre={stages.surMesureTitre}
-        texte={stages.surMesureTexte}
-        libelle={stages.surMesureCta}
-      />
-    </>
+      {accueil.presentationTitre || accueil.presentationTexte ? (
+        <section className="home-experience">
+          <div className="home-experience-photo">
+            <Image src="/nomad/experience-v2.webp" fill sizes="(min-width: 850px) 60vw, 100vw" alt="" />
+          </div>
+          <div className="home-experience-copy">
+            {accueil.presentationTitre ? <h2>{accueil.presentationTitre}</h2> : null}
+            {accueil.presentationTexte ? <p>{accueil.presentationTexte}</p> : null}
+            <Link className="text-link" href="/concept">Découvrir le concept</Link>
+          </div>
+        </section>
+      ) : null}
+      <section className="home-tailor" id="sur-mesure" aria-labelledby="home-tailor-title">
+        <div className="home-tailor-photo">
+          <Image src="/nomad/contact-v2.webp" fill sizes="(min-width: 850px) 50vw, 100vw" alt="" />
+        </div>
+        <div className="home-tailor-copy">
+          <p className="home-tailor-label">Stages sur mesure</p>
+          <h2 id="home-tailor-title">{tailorTitle}</h2>
+          {tailorText ? <p className="home-tailor-description">{tailorText}</p> : null}
+          <Link className="button-primary" href="/contact?motif=sur-mesure">
+            {stages.surMesureCta === defaults.surMesureCta ? 'Parlons de votre séjour' : stages.surMesureCta}
+          </Link>
+        </div>
+      </section>
+    </div>
   )
 }

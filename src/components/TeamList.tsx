@@ -34,14 +34,18 @@ export function TeamList({ membres }: { membres: MembreEquipe[] }) {
               <img
                 className="team-photo"
                 src={src}
-                alt={membre.photoAlt || membre.nom}
+                alt={membre.photoAlt || ''}
                 width={640}
                 height={640}
+                loading="lazy"
+                decoding="async"
               />
             ) : null}
-            {membre.nom ? <h3>{membre.nom}</h3> : null}
-            {membre.role ? <p>{membre.role}</p> : null}
-            {membre.biographie ? <p>{membre.biographie}</p> : null}
+            <div className="team-card-copy">
+              {membre.nom ? <h3>{membre.nom}</h3> : null}
+              {membre.role ? <p className="team-role">{membre.role}</p> : null}
+              {membre.biographie ? <p>{membre.biographie}</p> : null}
+            </div>
           </li>
         )
       })}

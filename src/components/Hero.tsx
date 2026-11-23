@@ -2,11 +2,14 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 type HeroProps = {
-  surtitre: string
+  surtitre?: string
   titre: string
-  accent: string
+  accent?: string
   chapo: string
   libelleCta: string
+  lienCta?: string
+  photo?: string
+  taillesPhoto?: string
 }
 
 function renduTitre(titre: string, accent: string) {
@@ -14,13 +17,7 @@ function renduTitre(titre: string, accent: string) {
   if (!fragment) return titre
 
   const index = titre.indexOf(fragment)
-  if (index === -1) {
-    return (
-      <>
-        {titre} <em className="hero-accent">{fragment}</em>
-      </>
-    )
-  }
+  if (index === -1) return titre
 
   return (
     <>
@@ -31,15 +28,24 @@ function renduTitre(titre: string, accent: string) {
   )
 }
 
-export function Hero({ surtitre, titre, accent, chapo, libelleCta }: HeroProps) {
+export function Hero({
+  surtitre,
+  titre,
+  accent = '',
+  chapo,
+  libelleCta,
+  lienCta = '/programme',
+  photo = '/nomad/hero.webp',
+  taillesPhoto = '(max-width: 560px) 1200px, 100vw',
+}: HeroProps) {
   return (
     <section className="nomad-hero">
       <Image
-        src="/nomad/hero.webp"
-        alt="Joueur de padel vu de dos, raquette à la main, sur un court ouvert vers la mer et les palmiers"
+        src={photo}
+        alt=""
         fill
         preload
-        sizes="100vw"
+        sizes={taillesPhoto}
         className="nomad-hero-photo"
         style={{ objectFit: 'cover' }}
       />
@@ -48,7 +54,7 @@ export function Hero({ surtitre, titre, accent, chapo, libelleCta }: HeroProps) 
         {surtitre ? <p className="eyebrow">{surtitre}</p> : null}
         <h1>{renduTitre(titre, accent)}</h1>
         {chapo ? <p className="chapo">{chapo}</p> : null}
-        <Link className="button-primary" href="/programme">
+        <Link className="button-primary" href={lienCta}>
           {libelleCta || 'Nos stages'}
         </Link>
       </div>

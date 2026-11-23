@@ -15,16 +15,16 @@ import type { SiteContent } from './site'
  */
 export const piliersParDefaut: SiteContent['accueil']['piliers'] = [
   {
-    titre: 'Jouer',
-    texte: 'Des sessions de padel encadrées dans un cadre dépaysant.',
+    titre: 'Stages encadrés',
+    texte: 'Progressez avec un encadrement sur le terrain.',
   },
   {
-    titre: 'Découvrir',
-    texte: 'Une destination, sa culture et des moments hors des terrains.',
+    titre: 'Destinations ensoleillées',
+    texte: 'Découvrez une destination entre deux matchs.',
   },
   {
-    titre: 'Partager',
-    texte: 'Une expérience conviviale pensée pour le groupe.',
+    titre: 'Convivialité',
+    texte: 'Jouez et partagez de bons moments en groupe.',
   },
 ]
 
@@ -35,51 +35,51 @@ export const contenuEditorialParDefaut: Omit<SiteContent, 'coordonnees'> = {
     accent: '& Aventure',
     chapo: 'Des évasions padel sous les palmiers.',
     libelleCta: 'Découvrir nos stages',
-    presentationTitre: 'Jouer, découvrir, partager',
+    presentationTitre: 'L’expérience Nomad Padel Camp',
     presentationTexte:
       'Des évasions padel sous les palmiers. Nomad Padel Camp réunit le plaisir de jouer, la découverte d’une destination et les bons moments partagés en groupe.',
     piliers: piliersParDefaut.map((pilier) => ({ ...pilier })),
   },
   concept: {
-    titre: 'Du padel, du soleil et l’envie de partir.',
+    titre: 'Le concept',
     chapo:
-      'Nomad Padel Camp réunit le plaisir de jouer, la découverte d’une destination et les bons moments partagés en groupe.',
+      'On part pour jouer au padel. On revient avec de nouveaux réflexes, une destination dans la tête et des gens avec qui on a envie de rejouer.',
     sections: [
       {
-        titre: 'Le jeu',
+        titre: 'Sur le court',
         texte:
-          'Le plaisir de jouer. Des sessions de padel encadrées dans un cadre dépaysant.',
+          'Des sessions encadrées pour prendre de meilleurs repères, essayer de nouveaux coups et les retrouver en match.',
       },
       {
-        titre: 'Le voyage',
+        titre: 'Entre deux matchs',
         texte:
-          'La découverte d’une destination, sa culture et des moments hors des terrains.',
+          'Du temps pour découvrir les environs et profiter du séjour une fois la raquette rangée.',
       },
       {
-        titre: 'La convivialité',
+        titre: 'En groupe',
         texte:
-          'Les bons moments partagés en groupe. Une expérience conviviale pensée pour le groupe.',
+          'On change de partenaire, on se retrouve après le jeu et on partage les bons moments du séjour.',
       },
     ],
     equipeTitre: 'L’équipe Nomad',
     equipeVide: 'Présentation à venir.',
   },
   stages: {
-    titre: 'Les prochains stages arrivent bientôt.',
+    titre: 'Nos stages',
     chapo:
-      'Les destinations, dates, prestations et tarifs seront affichés ici dès leur validation par Nomad Padel Camp.',
+      'Des stages de padel pour progresser, voyager et partager de bons moments sur le court.',
     noteDepart: 'Premiers départs à partir de septembre 2027.',
     surMesureTitre: 'Stages sur mesure',
     surMesureTexte: 'Un projet de séjour en groupe ? Parlons de vos envies.',
-    surMesureCta: 'Parler de mon projet',
+    surMesureCta: 'Demander un stage sur mesure',
   },
   contact: {
-    titre: 'Parlons de votre prochain séjour.',
+    titre: 'Nous contacter',
     chapo:
       'Écrivez-nous par le formulaire pour un stage, un départ ou un projet sur mesure.',
   },
   pied: {
-    mention: 'Site en préparation — informations à valider avec le client.',
+    mention: '',
   },
 }
 
