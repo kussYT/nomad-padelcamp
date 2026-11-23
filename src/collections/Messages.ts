@@ -11,7 +11,9 @@ export const Messages: CollectionConfig = {
   admin: {
     useAsTitle: 'nom',
     defaultColumns: ['nom', 'email', 'motif', 'notificationStatut', 'createdAt'],
-    group: 'Échanges',
+    group: 'Les contacts',
+    hideAPIURL: true,
+    description: 'Demandes transmises par le formulaire du site.',
   },
   defaultSort: '-createdAt',
   access: {

@@ -10,6 +10,15 @@ export type SiteContent = {
     accent: string
     chapo: string
     libelleCta: string
+    photo: string | null
+    presentationPhoto: string | null
+    destinationsTitre: string
+    destinationsCta: string
+    presentationCta: string
+    surMesurePhoto: string | null
+    surMesureTitre: string
+    surMesureTexte: string
+    surMesureCta: string
     presentationTitre: string
     presentationTexte: string
     piliers: { titre: string; texte: string }[]
@@ -17,6 +26,11 @@ export type SiteContent = {
   concept: {
     titre: string
     chapo: string
+    photo: string | null
+    libelleCta: string
+    espritTitre: string
+    destinationsTitre: string
+    destinationsCta: string
     sections: { titre: string; texte: string }[]
     equipeTitre: string
     equipeVide: string
@@ -24,12 +38,23 @@ export type SiteContent = {
   stages: {
     titre: string
     chapo: string
+    photo: string | null
+    libelleCta: string
+    destinationsTitre: string
+    departsTitre: string
     noteDepart: string
     surMesureTitre: string
     surMesureTexte: string
     surMesureCta: string
   }
-  contact: { titre: string; chapo: string }
+  contact: {
+    titre: string
+    chapo: string
+    photo: string | null
+    libelleCta: string
+    formulaireTitre: string
+    liensTitre: string
+  }
   pied: { mention: string }
   coordonnees: {
     emailPublic: string
@@ -39,7 +64,7 @@ export type SiteContent = {
   }
 }
 
-export type DestinationPublique = { nom: string; pays: string; accroche: string; photoUrl?: string | null }
+export type DestinationPublique = { nom: string; pays: string; accroche: string; region?: string | null; photoUrl?: string | null }
 
 export type MembreEquipe = {
   nom: string
@@ -106,6 +131,15 @@ function fusionSite(site: unknown, coordonnees: unknown): SiteContent {
       accent: texte(accueil.accent, defaut.accueil.accent),
       chapo: texte(accueil.chapo, defaut.accueil.chapo),
       libelleCta: texte(accueil.libelleCta, defaut.accueil.libelleCta),
+      photo: imageEditoriale(accueil.photo),
+      presentationPhoto: imageEditoriale(accueil.presentationPhoto),
+      destinationsTitre: texte(accueil.destinationsTitre, defaut.accueil.destinationsTitre),
+      destinationsCta: texte(accueil.destinationsCta, defaut.accueil.destinationsCta),
+      presentationCta: texte(accueil.presentationCta, defaut.accueil.presentationCta),
+      surMesurePhoto: imageEditoriale(accueil.surMesurePhoto),
+      surMesureTitre: chaine(accueil.surMesureTitre),
+      surMesureTexte: chaine(accueil.surMesureTexte),
+      surMesureCta: chaine(accueil.surMesureCta),
       presentationTitre: texte(accueil.presentationTitre, defaut.accueil.presentationTitre),
       presentationTexte: texte(accueil.presentationTexte, defaut.accueil.presentationTexte),
       piliers: lignes(accueil.piliers, defaut.accueil.piliers),
@@ -113,6 +147,11 @@ function fusionSite(site: unknown, coordonnees: unknown): SiteContent {
     concept: {
       titre: texte(concept.titre, defaut.concept.titre),
       chapo: texte(concept.chapo, defaut.concept.chapo),
+      photo: imageEditoriale(concept.photo),
+      libelleCta: texte(concept.libelleCta, defaut.concept.libelleCta),
+      espritTitre: texte(concept.espritTitre, defaut.concept.espritTitre),
+      destinationsTitre: texte(concept.destinationsTitre, defaut.concept.destinationsTitre),
+      destinationsCta: texte(concept.destinationsCta, defaut.concept.destinationsCta),
       sections: lignes(concept.sections, defaut.concept.sections),
       equipeTitre: texte(concept.equipeTitre, defaut.concept.equipeTitre),
       equipeVide: texte(concept.equipeVide, defaut.concept.equipeVide),
@@ -120,6 +159,10 @@ function fusionSite(site: unknown, coordonnees: unknown): SiteContent {
     stages: {
       titre: texte(stages.titre, defaut.stages.titre),
       chapo: texte(stages.chapo, defaut.stages.chapo),
+      photo: imageEditoriale(stages.photo),
+      libelleCta: texte(stages.libelleCta, defaut.stages.libelleCta),
+      destinationsTitre: texte(stages.destinationsTitre, defaut.stages.destinationsTitre),
+      departsTitre: texte(stages.departsTitre, defaut.stages.departsTitre),
       noteDepart: texte(stages.noteDepart, defaut.stages.noteDepart),
       surMesureTitre: texte(stages.surMesureTitre, defaut.stages.surMesureTitre),
       surMesureTexte: texte(stages.surMesureTexte, defaut.stages.surMesureTexte),
@@ -128,6 +171,10 @@ function fusionSite(site: unknown, coordonnees: unknown): SiteContent {
     contact: {
       titre: texte(contact.titre, defaut.contact.titre),
       chapo: texte(contact.chapo, defaut.contact.chapo),
+      photo: imageEditoriale(contact.photo),
+      libelleCta: texte(contact.libelleCta, defaut.contact.libelleCta),
+      formulaireTitre: texte(contact.formulaireTitre, defaut.contact.formulaireTitre),
+      liensTitre: texte(contact.liensTitre, defaut.contact.liensTitre),
     },
     pied: {
       mention: texte(pied.mention, defaut.pied.mention),
@@ -146,6 +193,11 @@ function photoPublique(photo: unknown): { photoUrl: string | null; photoAlt: str
     photoUrl: typeof url === 'string' && url.length > 0 ? url : null,
     photoAlt: typeof photo.alt === 'string' ? photo.alt : '',
   }
+}
+
+function imageEditoriale(photo: unknown): string | null {
+  const { photoUrl } = photoPublique(photo)
+  return photoUrl?.startsWith('/api/media/file/') ? photoUrl : null
 }
 
 async function payloadPublic() {
@@ -203,6 +255,7 @@ export async function getPublishedDestinations(): Promise<DestinationPublique[]>
       nom: destination.nom,
       pays: destination.pays,
       accroche: destination.accroche,
+      region: destination.region,
       photoUrl: photoPublique(destination.image).photoUrl,
     }))
 

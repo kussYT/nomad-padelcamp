@@ -34,21 +34,21 @@ export default async function ProgrammePage({
   const matchingStages = destination ? stages.filter((stage) => countryKey(stage.country) === destination) : []
   const filteredCountry = matchingStages[0]?.country
   const stagesAffiches = filteredCountry ? matchingStages : stages
-  const heading = isDemo ? 'Exemples de stages' : 'Prochains départs'
+  const heading = isDemo ? 'Exemples de stages' : textes.departsTitre
 
   return (
     <div className="nomad-inner-page nomad-stages">
       <Hero
         titre={textes.titre}
         chapo={textes.chapo}
-        photo="/nomad/stages-marbella.webp"
+        photo={textes.photo ?? '/nomad/stages-marbella.webp'}
         taillesPhoto="(max-width: 640px) 900px, 100vw"
-        libelleCta={destinations.length > 0 ? 'Découvrir nos destinations' : 'Voir les départs'}
+        libelleCta={destinations.length > 0 ? textes.libelleCta : 'Voir les départs'}
         lienCta={destinations.length > 0 ? '#destinations' : '#prochains-departs'}
       />
       {destinations.length > 0 ? (
         <section className="inner-page-wrap stages-destinations" aria-labelledby="destinations">
-          <h2 id="destinations">Nos destinations</h2>
+          <h2 id="destinations">{textes.destinationsTitre}</h2>
           <DestinationList destinations={destinations} stages={stages} />
         </section>
       ) : null}

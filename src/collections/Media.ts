@@ -9,7 +9,9 @@ export const Media: CollectionConfig = {
     plural: 'Médias',
   },
   admin: {
-    group: 'Contenu',
+    group: 'Le site',
+    hideAPIURL: true,
+    description: 'Photos à réutiliser sur les pages, les fiches de stage et les profils de l’équipe.',
   },
   access: {
     create: authentifie,
@@ -20,7 +22,8 @@ export const Media: CollectionConfig = {
   fields: [
     {
       name: 'alt',
-      label: 'Texte alternatif',
+      label: 'Description de la photo',
+      admin: { description: 'Décrivez brièvement ce qu’on voit. Cette description peut être lue à voix haute par les lecteurs d’écran.' },
       type: 'text',
       required: true,
     },

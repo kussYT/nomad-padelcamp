@@ -61,13 +61,13 @@ export default async function ContactPage({
       <Hero
         titre={titre}
         chapo={chapo}
-        photo="/nomad/concept-duo.webp"
-        libelleCta="Écrire un message"
+        photo={site.contact.photo ?? '/nomad/concept-duo.webp'}
+        libelleCta={site.contact.libelleCta}
         lienCta="#formulaire"
       />
       <section className="inner-page-wrap contact-body" aria-labelledby="formulaire">
         <div className="contact-message">
-          <h2 id="formulaire">Votre message</h2>
+          <h2 id="formulaire">{site.contact.formulaireTitre}</h2>
           <ContactForm
             key={stage?.id ?? defaultMotif ?? 'libre'}
             defaultMotif={defaultMotif}
@@ -76,7 +76,7 @@ export default async function ContactPage({
         </div>
         {mailto || whatsappLien || afficherTelephone ? (
           <aside className="contact-direct" aria-labelledby="contact-direct">
-            <h2 id="contact-direct">En direct</h2>
+            <h2 id="contact-direct">{site.contact.liensTitre}</h2>
             <ul>
               {mailto ? (
                 <li>

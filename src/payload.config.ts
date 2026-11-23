@@ -25,6 +25,17 @@ const email = adaptateurEmail()
 export default buildConfig({
   admin: {
     user: Users.slug,
+    theme: 'light',
+    meta: { titleSuffix: ' | Nomad Padel Camp' },
+    components: {
+      graphics: {
+        Logo: '/admin/NomadDashboard#NomadLogo',
+        Icon: '/admin/NomadDashboard#NomadIcon',
+      },
+      views: {
+        dashboard: { Component: '/admin/NomadDashboard#NomadDashboard' },
+      },
+    },
     importMap: {
       baseDir: path.resolve(dirname),
     },

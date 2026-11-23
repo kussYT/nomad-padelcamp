@@ -32,6 +32,7 @@ export function DestinationList({
           ? destination.photoUrl
           : null
         const src = photo ?? court?.src
+        const region = destination.region?.trim() || (!photo ? court?.region : null)
         const kicker =
           destination.pays && destination.pays !== destination.nom ? destination.pays : null
         return (
@@ -47,7 +48,7 @@ export function DestinationList({
             <div className="dest-copy">
               {kicker ? <p className="dest-kicker">{kicker}</p> : null}
               {destination.nom ? <h3>{destination.nom}</h3> : null}
-              {!photo && court ? <p className="dest-region">{court.region}</p> : null}
+              {region ? <p className="dest-region">{region}</p> : null}
               {href ? (
                 <Link className="dest-status dest-link" href={href} aria-label={`${label} · ${destination.nom || destination.pays}`}>
                   {label}
