@@ -1,10 +1,13 @@
 import type { Metadata } from 'next'
 
 import { DestinationList } from '@/components/DestinationList'
+import { Hero } from '@/components/Hero'
 import { StageList } from '@/components/StageList'
 import { SurMesure } from '@/components/SurMesure'
 import { getPublishedDestinations, getSiteContent } from '@/lib/site'
 import { getPublishedStages } from '@/lib/stages'
+import '../inner-page.css'
+import './programme.css'
 
 export const dynamic = 'force-dynamic'
 
@@ -22,22 +25,28 @@ export default async function ProgrammePage() {
   const textes = contenu.stages
 
   return (
-    <>
-      <section className="band band-paper">
-        <div className="wrap">
-          <h1>{textes.titre}</h1>
-          {textes.chapo ? <p className="lede">{textes.chapo}</p> : null}
-          {destinations.length > 0 ? (
-            <>
-              <h2 className="section-space">Destinations</h2>
-              <DestinationList destinations={destinations} />
-            </>
-          ) : null}
-          {textes.noteDepart ? <p className="note-depart">{textes.noteDepart}</p> : null}
-          <h2 className="section-space" id="titre-stages">
-            Stages publiés
-          </h2>
-          <StageList stages={stages} />
+    <div className="nomad-inner-page nomad-stages">
+      <Hero
+        titre={textes.titre}
+        chapo={textes.chapo}
+        photo="/nomad/stages-marbella.webp"
+        taillesPhoto="(max-width: 640px) 900px, 100vw"
+        libelleCta={destinations.length > 0 ? 'Découvrir nos destinations' : 'Voir les départs'}
+        lienCta={destinations.length > 0 ? '#destinations' : '#prochains-departs'}
+      />
+      {destinations.length > 0 ? (
+        <section className="inner-page-wrap stages-destinations" aria-labelledby="destinations">
+          <h2 id="destinations">Nos destinations</h2>
+          <DestinationList destinations={destinations} />
+        </section>
+      ) : null}
+      <section className="stages-departs" aria-labelledby="prochains-departs">
+        <div className="inner-page-wrap">
+          <div className="stages-departs-heading">
+            <h2 id="prochains-departs">Prochains départs</h2>
+            {textes.noteDepart ? <p>{textes.noteDepart}</p> : null}
+          </div>
+          {stages.length > 0 || !textes.noteDepart ? <StageList stages={stages} /> : null}
         </div>
       </section>
       <SurMesure
@@ -45,6 +54,6 @@ export default async function ProgrammePage() {
         texte={textes.surMesureTexte}
         libelle={textes.surMesureCta}
       />
-    </>
+    </div>
   )
 }

@@ -1,0 +1,101 @@
+.nomad-stages .nomad-hero-photo { object-position: 60% center; }
+
+.stages-destinations { padding-block: clamp(3.5rem, 8vw, 7rem); }
+
+.stages-destinations .card-grid-destinations {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.65rem, 2vw, 1.65rem);
+  margin: clamp(1.4rem, 4vw, 3rem) 0 0;
+}
+
+.stages-destinations .dest-card {
+  position: relative;
+  display: grid;
+  align-items: end;
+  isolation: isolate;
+  min-height: clamp(12.5rem, 31vw, 27rem);
+  padding: clamp(0.75rem, 2.8vw, 2.25rem);
+  overflow: hidden;
+  border-radius: 0.72rem;
+  color: var(--inner-cream);
+  background: var(--inner-green);
+}
+
+.stages-destinations .dest-card:has(> img)::before {
+  background: linear-gradient(0deg, #071e17f5, #071e177a 45%, transparent 83%);
+}
+
+.stages-destinations .dest-card > img { object-position: center 55%; }
+
+.stages-destinations .dest-card h3 {
+  font-size: clamp(1.4rem, 4.8vw, 4.5rem);
+  font-weight: 810;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.stages-destinations .dest-card .dest-status { border-radius: 0.24rem; }
+.stages-destinations .dest-card .dest-kicker { color: inherit; }
+
+.stages-departs {
+  padding-block: clamp(2.5rem, 6vw, 5.5rem);
+  border-block: 1px solid #d6c8ad;
+  background: #f2e8d6;
+}
+
+.stages-departs-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2.8rem;
+}
+
+.stages-departs-heading p {
+  max-width: 30ch;
+  margin: 0;
+  font-size: clamp(1.05rem, 2vw, 1.45rem);
+  font-weight: 650;
+}
+
+.stages-departs .stage-card {
+  border-radius: 0.75rem;
+  border-top: 0.25rem solid var(--inner-sun);
+  padding: clamp(1.2rem, 2.5vw, 2.15rem);
+  background: var(--inner-cream);
+}
+
+.nomad-stages .sur-mesure {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(3.75rem, 9vw, 8rem) 0;
+  color: var(--inner-cream);
+  background: var(--inner-green);
+}
+
+.nomad-stages .sur-mesure::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: clamp(-14rem, -8vw, -3rem);
+  width: clamp(18rem, 49vw, 40rem);
+  aspect-ratio: 2;
+  border: 2px solid #fff9eb31;
+  background:
+    linear-gradient(90deg, transparent 49.8%, #fff9eb31 49.8% 50.2%, transparent 50.2%),
+    linear-gradient(0deg, transparent 49.7%, #fff9eb24 49.7% 50.3%, transparent 50.3%)
+      center / 66% 100% no-repeat;
+  transform: translateY(-50%) rotate(-18deg);
+  pointer-events: none;
+}
+
+.nomad-stages .sur-mesure h2 { max-width: 14ch; }
+.nomad-stages .sur-mesure p { max-width: 46ch; margin-top: 1rem; color: inherit; }
+.nomad-stages .sur-mesure .button-primary { margin-top: 1.45rem; }
+.nomad-stages .sur-mesure a:focus-visible { outline-color: var(--inner-cream); }
+
+@media (max-width: 420px) {
+  .stages-destinations .dest-card .dest-region { font-size: 0.83rem; }
+}
