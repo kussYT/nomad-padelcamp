@@ -20,15 +20,58 @@ ne pas les embarquer dans le site.
 Expressa Serial n’a pas de licence de fonderie fiable. La piste présente dans les fichiers client
 renvoie vers une page FontPalace. Ne pas l’embarquer non plus.
 
-Tant qu’une webfont sous licence n’est pas fournie, le site reste sur une pile système. Le style
-public actuel déclare `Arial, Helvetica, sans-serif`.
+La vitrine utilise Geist Sans en WOFF2 local. La licence SIL OFL est incluse dans
+`public/nomad/geist-OFL.txt`. Les polices fournies avec la charte restent hors du dépôt.
 
 ## Fichiers déjà dans le dépôt
 
-- `public/nomad/hero.webp` : visuel du hero ;
+- `public/nomad/hero.webp` : visuel d’origine fourni par Loïc ;
 - `public/nomad/logo.webp` : logo du header.
 
+## Illustrations de la vitrine
+
+`public/nomad/experience-v2.webp` et `public/nomad/contact-v2.webp` sont les deux visuels
+générés utilisés dans les sections « L’expérience » et « Sur mesure » de l’accueil.
+Une image de destination publiée dans Payload prime sur la photo par défaut.
+
 ## Maquettes
+
+### Photos éditoriales de la page Le concept
+
+- `padel-barceloneta.webp` : bannière de la page Le concept. Photo des courts du Club Natació
+  Atlètic-Barceloneta, repérés sur Pinterest. La version paysage provient de
+  [Weebora](https://weebora.com/destinations/barcelona/cnab/mobeon-padel-experience-in-barcelona-cnab-by-the-sea).
+  Utilisée pour l’aperçu local. Droits de réutilisation publique à confirmer.
+
+### Photos des pages Nos stages et Nous contacter
+
+- `stages-marbella.webp` : court du Real Club Padel Marbella, club repéré sur Pinterest.
+  Photo de référence pour l’aperçu local provenant de [Here We Go](https://www.herewego.se/padelresor/padelweekend/marbella/hotel-real-club).
+  Autorisation de publication à confirmer auprès de l’ayant droit.
+- `concept-duo.webp` : portrait de deux personnes sur un court, par [César O’neill, Unsplash](https://unsplash.com/photos/a-man-and-woman-posing-on-a-padel-court-dHDYCMVAsmU).
+  Diffusée sous licence Unsplash.
+
+### Portraits de l’équipe fictive
+
+Les cartes de démonstration sont affichées en développement lorsque l’équipe Payload est vide. Les
+photos Wikimedia Commons sont redimensionnées, converties en WebP et recadrées à l’écran.
+
+- `demo-nadal.webp` : [Tourism Victoria](https://commons.wikimedia.org/wiki/File:Rafa_Nadal_(Spain).jpg),
+  [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+- `demo-federer.webp` : [si.robi](https://commons.wikimedia.org/wiki/File:Federer_2016_(cropped).jpg),
+  [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+- `demo-djokovic.webp` : [James Boyes](https://commons.wikimedia.org/wiki/File:Novak_Djokovic_Eastbourne_tennis_2017-12-2_(35456277672)_(cropped)_2.jpg),
+  [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+
+### Photos des destinations sur l’accueil et Nos stages
+
+Photographies de référence pour l’aperçu local, sans annonce de partenariat ou de lieu de stage.
+Autorisation de réutilisation publique à confirmer auprès des ayants droit avant mise en ligne.
+
+- `france-court-cassis.webp` : [Padel Club Cassis la Presqu’Île, Fullmotiv](https://www.fullmotiv.com/terrains-padel/padel-club-cassis-la-presquile).
+- `maroc-court.webp` : [Royal Palm Academy, Fairmont Marrakech](https://www.fairmont.com/en/hotels/marrakech/fairmont-royal-palm-marrakech/wellness/royal-palm-academy-tennis-padel.html).
+- `espagne-court.webp` : [Nueva Alcántara Club, Marbella](https://nuevaalcantaraclub.com/padel-club/).
+- `senegal-court-saly.webp` : [La Palmeraie Sporting Club, Saly, Racket Trip](https://racket-trip.com/fr/clubs/la-palmeraie-sporting-club-135).
 
 Les maquettes HD du dossier client sont des applications de marque. Ce ne sont pas des maquettes
 de pages web et elles ne décrivent pas le découpage des quatre pages.

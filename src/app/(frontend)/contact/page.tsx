@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 
 import { ContactForm } from '@/components/ContactForm'
+import { Hero } from '@/components/Hero'
 import { isMotif } from '@/lib/contact-fields'
 import { getSiteContent } from '@/lib/site'
+import '../inner-page.css'
+import './contact.css'
 
 export const dynamic = 'force-dynamic'
 
@@ -50,45 +52,53 @@ export default async function ContactPage({
   const telephoneLien = afficherTelephone ? lienTelephone(telephone) : null
 
   return (
-    <section className="px-6 py-20 sm:py-28">
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.15fr]">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-brand-green">
-            Contact
-          </p>
-          <h1 className="mt-4 text-5xl font-semibold text-brand-green sm:text-6xl">{titre}</h1>
-          {chapo ? <p className="mt-6 max-w-xl leading-8 text-brand-green/75">{chapo}</p> : null}
-          {mailto || whatsappLien || afficherTelephone ? (
-            <div className="mt-6 flex flex-wrap gap-3">
+    <div className="nomad-inner-page nomad-contact">
+      <Hero
+        titre={titre}
+        chapo={chapo}
+        photo="/nomad/concept-duo.webp"
+        libelleCta="Écrire un message"
+        lienCta="#formulaire"
+      />
+      <section className="inner-page-wrap contact-body" aria-labelledby="formulaire">
+        <div className="contact-message">
+          <h2 id="formulaire">Votre message</h2>
+          <ContactForm key={defaultMotif ?? 'libre'} defaultMotif={defaultMotif} />
+        </div>
+        {mailto || whatsappLien || afficherTelephone ? (
+          <aside className="contact-direct" aria-labelledby="contact-direct">
+            <h2 id="contact-direct">En direct</h2>
+            <ul>
               {mailto ? (
-                <a className="button-secondary" href={mailto}>
-                  Écrire par e-mail
-                </a>
+                <li>
+                  <a href={mailto}>
+                    <strong>E-mail</strong>
+                    <span>{emailPublic}</span>
+                  </a>
+                </li>
               ) : null}
               {whatsappLien ? (
-                <a className="button-secondary" href={whatsappLien}>
-                  Écrire sur WhatsApp
-                </a>
+                <li>
+                  <a href={whatsappLien}>
+                    <strong>WhatsApp</strong>
+                    <span>Ouvrir la conversation</span>
+                  </a>
+                </li>
               ) : null}
               {afficherTelephone ? (
-                telephoneLien ? (
-                  <a className="button-secondary" href={telephoneLien}>
-                    {telephone}
-                  </a>
-                ) : (
-                  <p className="self-center font-semibold text-brand-green">{telephone}</p>
-                )
+                <li>
+                  {telephoneLien ? (
+                    <a href={telephoneLien}>
+                      <strong>Téléphone</strong>
+                      <span>{telephone}</span>
+                    </a>
+                  ) : <p>{telephone}</p>}
+                </li>
               ) : null}
-            </div>
-          ) : null}
-          <p className="mt-6 text-sm leading-6 text-brand-green/80">
-            <Link className="font-semibold underline" href="/confidentialite">
-              Lire la notice de confidentialité
-            </Link>
-          </p>
-        </div>
-        <ContactForm key={defaultMotif ?? 'libre'} defaultMotif={defaultMotif} />
-      </div>
-    </section>
+            </ul>
+          </aside>
+        ) : null}
+      </section>
+    </div>
   )
 }
