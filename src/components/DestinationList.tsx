@@ -33,9 +33,7 @@ export function DestinationList({
             ? `/programme?destination=${encodeURIComponent(country)}#prochains-departs`
             : null
         const follow = !feature && (!href || isDemo) ? destinationOption(destination) : null
-        const label = isDemo
-          ? (matches.length > 1 ? 'Voir les exemples' : 'Voir l’exemple')
-          : (matches.length > 1 ? 'Voir les ' + matches.length + ' stages' : 'Voir le stage')
+        const label = matches.length > 1 ? 'Voir les ' + matches.length + ' stages' : 'Voir le stage'
         const photo = destination.photoUrl?.startsWith('/api/media/file/')
           ? destination.photoUrl
           : null

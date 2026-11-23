@@ -42,7 +42,7 @@ export default async function StagePage({ params }: PageProps) {
   return (
     <div className="nomad-inner-page stage-detail" id="fiche-stage" data-demo-stage={isDemo ? stage.slug : undefined}>
       <Hero
-        surtitre={isDemo ? `Exemple de stage · ${lieu}` : lieu}
+        surtitre={lieu}
         titre={stage.title}
         chapo={stage.summary}
         photo={photo.src}
