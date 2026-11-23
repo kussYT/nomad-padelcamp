@@ -41,6 +41,7 @@ export default async function ConfidentialitePage() {
         <h2 className="mt-10 text-2xl font-semibold">Finalités</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 leading-8 text-brand-green/80">
           <li>Répondre à la demande envoyée par le formulaire.</li>
+          <li>Prévenir par e-mail de l’annonce de dates pour la destination choisie, à la demande de la personne.</li>
           <li>
             Envoyer les actualités des stages uniquement si la case prévue à cet effet a été cochée.
             Elle est facultative et décochée par défaut.
@@ -49,7 +50,7 @@ export default async function ConfidentialitePage() {
 
         <h2 className="mt-10 text-2xl font-semibold">Données concernées</h2>
         <p className="mt-3 leading-8 text-brand-green/80">
-          Nom, adresse e-mail, motif, message, état du consentement aux actualités, date de ce
+          Nom, adresse e-mail, motif, message ou destination choisie, état du consentement aux actualités, date de ce
           consentement ou de son retrait, et source du consentement (formulaire de contact).
         </p>
 

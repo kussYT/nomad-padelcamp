@@ -37,9 +37,10 @@ export default async function StagePage({ params }: PageProps) {
   const tarif = stage.price == null ? 'Tarif à venir' : formatTarif(stage.price, stage.currency)
   const photo = stagePhoto(stage)
   const excluded = stage.notIncluded ?? []
+  const gallery = stage.gallery ?? []
 
   return (
-    <div className="nomad-inner-page stage-detail" id="fiche-stage">
+    <div className="nomad-inner-page stage-detail" id="fiche-stage" data-demo-stage={isDemo ? stage.slug : undefined}>
       <Hero
         surtitre={isDemo ? `Exemple de stage · ${lieu}` : lieu}
         titre={stage.title}
@@ -49,9 +50,11 @@ export default async function StagePage({ params }: PageProps) {
         lienCta="#sejour"
       />
 
-      <div className="inner-page-wrap stage-detail-nav">
-        <Link className="text-link" href="/programme#prochains-departs">Tous les stages</Link>
-      </div>
+      <nav className="stage-detail-nav" aria-label="Navigation des stages">
+        <div className="inner-page-wrap">
+          <Link href="/programme#prochains-departs"><span aria-hidden="true">←</span> Tous les stages</Link>
+        </div>
+      </nav>
 
       <div className="inner-page-wrap stage-detail-layout" id="sejour">
         <aside className="stage-detail-facts" aria-labelledby="titre-reperes">
@@ -62,7 +65,7 @@ export default async function StagePage({ params }: PageProps) {
             <div>
               <dt>Tarif indicatif</dt>
               <dd className="stage-detail-price">{tarif}</dd>
-              {stage.price != null && stage.priceNote ? <dd>{stage.priceNote}</dd> : null}
+              {stage.price != null && stage.priceNote ? <dd className="stage-detail-price-note">{stage.priceNote}</dd> : null}
             </div>
           </dl>
           <Link className="button-primary" href={`/contact?motif=stage&stage=${encodeURIComponent(stage.slug)}#formulaire`}>
@@ -71,10 +74,30 @@ export default async function StagePage({ params }: PageProps) {
         </aside>
 
         <div className="stage-detail-content">
-          <section aria-labelledby="titre-sejour">
+          <section className="stage-overview" aria-labelledby="titre-sejour">
             <h2 id="titre-sejour">Le séjour</h2>
             {stage.description ? <p className="stage-detail-description">{stage.description}</p> : null}
           </section>
+
+          {gallery.length > 0 ? (
+            <section aria-labelledby="titre-galerie">
+              <h2 id="titre-galerie">En images</h2>
+              <ul className="stage-gallery">
+                {gallery.map((image, index) => (
+                  <li key={image.src + '-' + index}>
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      fill
+                      sizes={gallery.length === 1 || (gallery.length > 2 && index === 0)
+                        ? '(min-width: 900px) 55vw, 92vw'
+                        : '(min-width: 900px) 28vw, (min-width: 600px) 45vw, 92vw'}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
 
           {stage.program.length > 0 ? (
             <section aria-labelledby="titre-programme">
@@ -110,19 +133,6 @@ export default async function StagePage({ params }: PageProps) {
                   </div>
                 ) : null}
               </div>
-            </section>
-          ) : null}
-
-          {stage.gallery?.length ? (
-            <section aria-labelledby="titre-galerie">
-              <h2 id="titre-galerie">En images</h2>
-              <ul className="stage-gallery">
-                {stage.gallery.map((image, index) => (
-                  <li key={`${image.src}-${index}`}>
-                    <Image src={image.src} alt={image.alt} fill sizes="(min-width: 900px) 30vw, 90vw" />
-                  </li>
-                ))}
-              </ul>
             </section>
           ) : null}
         </div>

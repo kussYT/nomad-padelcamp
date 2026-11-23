@@ -60,14 +60,14 @@ export default async function HomePage() {
                 <Link className="text-link" href="/programme#prochains-departs">{accueil.destinationsCta}</Link>
               </div>
             </div>
-            <DestinationList destinations={destinations} stages={catalogue.stages} feature />
+            <DestinationList destinations={destinations} stages={catalogue.stages} feature isDemo={catalogue.isDemo} />
           </div>
         </section>
       ) : null}
       {accueil.presentationTitre || accueil.presentationTexte ? (
         <section className="home-experience">
           <div className="home-experience-photo">
-            <Image src={accueil.presentationPhoto ?? '/nomad/experience-v2.webp'} fill sizes="(min-width: 850px) 60vw, 100vw" alt="" />
+            <Image src={accueil.presentationPhoto ?? '/nomad/experience-v2.webp'} fill sizes="100vw" alt="" />
           </div>
           <div className="home-experience-copy">
             {accueil.presentationTitre ? <h2>{accueil.presentationTitre}</h2> : null}

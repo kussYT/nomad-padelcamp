@@ -50,6 +50,8 @@ Contrôler `/`, `/concept`, `/programme` et `/contact` :
 - [ ] Envoi invalide : erreurs de validation, rien d’enregistré comme demande complète.
 - [ ] Opt-in coché : la valeur est enregistrée.
 - [ ] Opt-in décoché : la valeur est enregistrée comme refus.
+- [ ] Sur Nos stages, « Tenez-moi au courant » préremplit la destination depuis sa carte.
+- [ ] Une alerte validée apparaît dans Messages avec le motif « Alerte destination » et la destination choisie. La demande ne crée pas d’abonnement aux actualités.
 
 ## Échec SMTP
 

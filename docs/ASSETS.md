@@ -50,8 +50,26 @@ Une image de destination publiée dans Payload prime sur la photo par défaut.
   Autorisation de publication à confirmer auprès de l’ayant droit.
 - `concept-duo.webp` : portrait de deux personnes sur un court, par [César O’neill, Unsplash](https://unsplash.com/photos/a-man-and-woman-posing-on-a-padel-court-dHDYCMVAsmU).
   Diffusée sous licence Unsplash.
-- `demo-stage-cassis.webp` : photo d’un court de Cassis publiée par [Univers Construction](https://www.universconstruction.com/details-installation%2Bd%2Bun%2Bcourt%2Bde%2Bpadel%2Ba%2Bcassis%2Bbouches%2Bdu%2Brhone-161).
-  Photo de référence pour le stage fictif de l’aperçu local.
+
+### Photos des stages de démonstration
+
+Ces photos documentent des courts et des séances réels. Les stages de démonstration sont fictifs.
+Les clubs et joueurs photographiés ne sont pas présentés comme partenaires ou participants aux séjours Nomad.
+Ces fichiers WebP sont prévus pour la présentation privée. Confirmer les droits de réutilisation publique avec les ayants droit ou remplacer les fichiers avant une mise en ligne.
+
+| Fiche | Fichier | Source |
+| --- | --- | --- |
+| Cassis | `demo-stage-cassis-match.webp` | [Fullmotiv, Sporting Club Cassis](https://www.fullmotiv.com/terrains-padel/sporting-club-cassis-tennis-padel) |
+| Cassis | `demo-stage-cassis-terrains.webp` | [Sporting Club Cassis Tennis & Padel](https://sp-cassis-tennis-padel.com/installations/) |
+| Cassis | `demo-stage-cassis.webp` | [Univers Construction, installation à Cassis](https://www.universconstruction.com/details-installation%2Bd%2Bun%2Bcourt%2Bde%2Bpadel%2Ba%2Bcassis%2Bbouches%2Bdu%2Brhone-161) |
+| Marrakech | `demo-stage-marrakech.webp` | [Made in City, Fairmont Royal Palm Marrakech](https://www.madein.city/marrakech/fr/stories/fairmont-royal-palm-marrakech-ce-que-propose-le-resort-pour-lete-2026-sj5ffucyeqbeas5410w0dljg/) |
+| Marrakech | `demo-stage-marrakech-partage.webp` | [Atlas Tennis Padel Marrakech Academy](https://atlastennispadelmarrakech.com/en) |
+| Marbella | `demo-stage-marbella.webp` | [Padel Resorts Spain, San Pedro](https://padelreisenspanien.de/products/4-nights-san-pedro) |
+| Marbella | `demo-stage-marbella-double.webp` | [Beyond Padel Academy, cours à Marbella](https://www.beyondpadelacademy.com/lessons) |
+| Saly | `demo-stage-saly.webp` | [Racket Trip, galerie du club La Palmeraie](https://racket-trip.com/fr/clubs/la-palmeraie-sporting-club-135) |
+| Saly | `demo-stage-saly-entrainement.webp` | [Racket Trip, aperçu d’un stage à La Palmeraie](https://racket-trip.com/fr/courses-details/5ca2e407e8a26c1e) |
+
+Les galeries de Marrakech, Marbella et Saly réutilisent également les photos des destinations répertoriées ci-dessous.
 
 ### Portraits de l’équipe fictive
 

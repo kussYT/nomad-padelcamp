@@ -1,9 +1,13 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
+import Link from 'next/link'
 
 import { ContactForm } from '@/components/ContactForm'
 import { Hero } from '@/components/Hero'
 import { isMotif } from '@/lib/contact-fields'
-import { getSiteContent } from '@/lib/site'
+import { destinationOption, optionsDestinations } from '@/lib/destination-interest'
+import { getPublishedDestinations, getSiteContent } from '@/lib/site'
+import { countryCourt } from '@/lib/stage-presentation'
 import { getVisibleStages } from '@/lib/stages'
 import '../inner-page.css'
 import './contact.css'
@@ -34,11 +38,45 @@ function lienTelephone(value: string): string | null {
 export default async function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ motif?: string | string[]; stage?: string | string[] }>
+  searchParams: Promise<{ motif?: string | string[]; stage?: string | string[]; destination?: string | string[] }>
 }) {
   const query = await searchParams
   const rawMotif = Array.isArray(query.motif) ? query.motif[0] : query.motif
   const defaultMotif = rawMotif && isMotif(rawMotif) ? rawMotif : undefined
+  if (defaultMotif === 'destination') {
+    const cartes = await getPublishedDestinations()
+    const destinations = optionsDestinations(cartes)
+    const destination = destinations.find((option) => option.value === query.destination)
+    const carte = destination && cartes.find((item) => destinationOption(item).value === destination.value)
+    const photo = carte && (carte.photoUrl?.startsWith('/api/media/file/')
+      ? carte.photoUrl
+      : countryCourt(carte.pays)?.src)
+
+    return (
+      <div className="nomad-inner-page nomad-contact">
+        <section className="inner-page-wrap contact-alerte" id="formulaire" aria-labelledby="titre-alerte">
+          <div className="contact-alerte-copy">
+            <Link className="contact-alerte-retour" href="/programme#destinations">
+              <span aria-hidden="true">←</span> Toutes les destinations
+            </Link>
+            <h1 id="titre-alerte">Suivre une destination</h1>
+            <ContactForm
+              key={destination?.value}
+              defaultMotif="destination"
+              defaultDestination={destination?.value}
+              destinations={destinations}
+            />
+          </div>
+          {photo ? (
+            <div className="contact-alerte-photo" aria-hidden="true">
+              <Image src={photo} alt="" fill sizes="(min-width: 900px) 44vw, 0px" />
+            </div>
+          ) : null}
+        </section>
+      </div>
+    )
+  }
+
   const stageSlug = typeof query.stage === 'string' ? query.stage : ''
   const stage = defaultMotif === 'stage' && stageSlug
     ? (await getVisibleStages()).stages.find((item) => item.slug === stageSlug)

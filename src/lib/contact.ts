@@ -4,61 +4,32 @@ import config from '@payload-config'
 import { headers } from 'next/headers'
 import { getPayload, type Payload } from 'payload'
 
-import { emailValide, isMotif, MOTIF_LABELS, type Motif } from '@/lib/contact-fields'
+import { emailValide, isMotif, MOTIF_LABELS, type ContactFieldErrors, type Motif } from '@/lib/contact-fields'
+import { optionsDestinations } from '@/lib/destination-interest'
 import {
   creerJetonDesinscription,
   enregistrerInscriptionMailing,
   normaliserEmail,
 } from '@/lib/mailing'
+import { getPublishedDestinations } from '@/lib/site'
 
 export type ContactResult =
   | { ok: true; notification: 'envoyee' | 'echec' }
   | {
       ok: false
       error: string
-      fieldErrors?: Partial<Record<'nom' | 'email' | 'motif' | 'message', string>>
+      fieldErrors?: ContactFieldErrors
     }
 
-type FieldName = 'nom' | 'email' | 'motif' | 'message'
+const TEXTE_ALERTE = 'Souhaite être prévenu par e-mail lors de l’annonce des dates pour cette destination.'
 
 type ContactInput = {
   nom: string
   email: string
   motif: Motif
+  destination: string | null
   message: string
   optInMailing: boolean
-}
-
-type NotificationStatut = 'en_attente' | 'envoye' | 'echec'
-
-type MessageData = {
-  nom: string
-  email: string
-  motif: Motif
-  message: string
-  optInMailing: boolean
-  notificationStatut: NotificationStatut
-  notificationErreur?: string | null
-}
-
-type DocId = number | string
-
-/**
- * Collection `messages` livrée par un autre chantier.
- * Cast limité à create/update : le slug n’est pas encore dans payload-types.
- */
-type MessageStore = {
-  create: (args: {
-    collection: 'messages'
-    data: MessageData
-    overrideAccess: true
-  }) => Promise<{ id: DocId }>
-  update: (args: {
-    collection: 'messages'
-    id: DocId
-    data: Pick<MessageData, 'notificationStatut' | 'notificationErreur'>
-    overrideAccess: true
-  }) => Promise<unknown>
 }
 
 const RATE_WINDOW_MS = 10 * 60 * 1000
@@ -70,10 +41,6 @@ const RATE_MAX = 5
  * Clé : première adresse de x-forwarded-for, sinon « inconnu » (tous les appels sans en-tête partagent le même quota).
  */
 const soumissionsParIp = new Map<string, number[]>()
-
-function messages(payload: Payload): MessageStore {
-  return payload as unknown as MessageStore
-}
 
 function lireTexte(value: FormDataEntryValue | null): string {
   return typeof value === 'string' ? value.trim() : ''
@@ -132,22 +99,29 @@ function messageValide(message: string): boolean {
   return !/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(message)
 }
 
-function valider(
-  formData: FormData,
-):
+async function valider(formData: FormData): Promise<
   | { ok: true; data: ContactInput }
-  | { ok: false; error: string; fieldErrors: Partial<Record<FieldName, string>> } {
+  | { ok: false; error: string; fieldErrors: ContactFieldErrors }
+> {
   const nom = lireTexte(formData.get('nom'))
   const email = lireTexte(formData.get('email'))
   const motif = lireTexte(formData.get('motif'))
   const message = lireTexte(formData.get('message'))
-  const fieldErrors: Partial<Record<FieldName, string>> = {}
+  const valeurDestination = lireTexte(formData.get('destination'))
+  const fieldErrors: ContactFieldErrors = {}
 
   if (!nomValide(nom)) fieldErrors.nom = 'Indiquez un nom entre 2 et 80 caractères.'
   if (!emailValide(email)) fieldErrors.email = 'Indiquez une adresse e-mail valide.'
   if (!isMotif(motif)) fieldErrors.motif = 'Choisissez un motif dans la liste.'
-  if (!messageValide(message)) {
+  if (motif !== 'destination' && !messageValide(message)) {
     fieldErrors.message = 'Écrivez un message entre 10 et 4000 caractères.'
+  }
+
+  let destination: string | null = null
+  if (motif === 'destination') {
+    const options = valeurDestination ? optionsDestinations(await getPublishedDestinations()) : []
+    destination = options.find((option) => option.value === valeurDestination)?.label ?? null
+    if (!destination) fieldErrors.destination = 'Choisissez une destination dans la liste.'
   }
 
   if (!isMotif(motif) || Object.keys(fieldErrors).length > 0) {
@@ -164,8 +138,9 @@ function valider(
       nom,
       email,
       motif,
-      message,
-      optInMailing: lireOptIn(formData.get('optInMailing')),
+      destination,
+      message: destination ? TEXTE_ALERTE : message,
+      optInMailing: motif !== 'destination' && lireOptIn(formData.get('optInMailing')),
     },
   }
 }
@@ -226,13 +201,16 @@ function adaptateurEmailPret(payload: Payload): boolean {
 
 function corpsNotification(input: ContactInput, lien: string | null): string {
   const lines = [
-    'Nouveau message depuis le formulaire de contact Nomad Padel Camp.',
+    input.destination
+      ? 'Nouvelle demande d’alerte destination Nomad Padel Camp.'
+      : 'Nouveau message depuis le formulaire de contact Nomad Padel Camp.',
     '',
     `Nom : ${input.nom}`,
     `E-mail : ${input.email}`,
     `Motif : ${MOTIF_LABELS[input.motif]} (${input.motif})`,
     `Actualités des stages : ${input.optInMailing ? 'oui' : 'non'}`,
     '',
+    ...(input.destination ? ['Destination : ' + input.destination, ''] : []),
     'Message :',
     input.message,
   ]
@@ -295,7 +273,7 @@ export async function submitContact(formData: FormData): Promise<ContactResult> 
     }
   }
 
-  const parsed = valider(formData)
+  const parsed = await valider(formData)
   if (!parsed.ok) {
     return { ok: false, error: parsed.error, fieldErrors: parsed.fieldErrors }
   }
@@ -303,16 +281,17 @@ export async function submitContact(formData: FormData): Promise<ContactResult> 
   const input = parsed.data
 
   let payload: Payload
-  let messageId: DocId
+  let messageId: number
   try {
     payload = await getPayload({ config })
-    const created = await messages(payload).create({
+    const created = await payload.create({
       collection: 'messages',
       overrideAccess: true,
       data: {
         nom: input.nom,
         email: input.email,
         motif: input.motif,
+        destination: input.destination,
         message: input.message,
         optInMailing: input.optInMailing,
         notificationStatut: 'en_attente',
@@ -343,7 +322,7 @@ export async function submitContact(formData: FormData): Promise<ContactResult> 
   }
 
   try {
-    await messages(payload).update({
+    await payload.update({
       collection: 'messages',
       id: messageId,
       overrideAccess: true,

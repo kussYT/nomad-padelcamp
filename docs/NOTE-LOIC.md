@@ -18,5 +18,5 @@ Connectez-vous sur **/admin** avec votre compte. Sur le tableau de bord, **Voir 
 ## Répondre aux demandes
 
 - **Coordonnées** permet de publier l’adresse e-mail, le lien WhatsApp et, si vous cochez l’option, le numéro de téléphone. Pour WhatsApp, saisissez l’indicatif du pays suivi du numéro, sans espaces ni signe +.
-- **Messages** contient les demandes reçues depuis le formulaire.
+- **Messages** contient les demandes reçues depuis le formulaire. Pour prévenir les personnes intéressées par un prochain départ, filtrez par motif **Alerte destination**, puis par **Destination à suivre**. L’adresse de chaque personne figure dans sa demande.
 - **Inscriptions aux actualités** contient les personnes qui ont coché la case d’inscription séparée et le statut de leur inscription. Le compte admin peut exporter la liste via la fonction CSV existante.

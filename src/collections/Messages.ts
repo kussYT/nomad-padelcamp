@@ -10,10 +10,10 @@ export const Messages: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'nom',
-    defaultColumns: ['nom', 'email', 'motif', 'notificationStatut', 'createdAt'],
+    defaultColumns: ['nom', 'email', 'motif', 'destination', 'notificationStatut', 'createdAt'],
     group: 'Les contacts',
     hideAPIURL: true,
-    description: 'Demandes transmises par le formulaire du site.',
+    description: 'Demandes du site. Pour retrouver les personnes à prévenir, filtrez par motif « Alerte destination », puis par destination.',
   },
   defaultSort: '-createdAt',
   access: {
@@ -45,7 +45,15 @@ export const Messages: CollectionConfig = {
         { label: 'Stage', value: 'stage' },
         { label: 'Sur mesure', value: 'sur-mesure' },
         { label: 'Autre', value: 'autre' },
+        { label: 'Alerte destination', value: 'destination' },
       ],
+    },
+    {
+      name: 'destination',
+      type: 'text',
+      label: 'Destination à suivre',
+      index: true,
+      admin: { description: 'Destination choisie par la personne qui a demandé à recevoir l’alerte.' },
     },
     {
       name: 'message',

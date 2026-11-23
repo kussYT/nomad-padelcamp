@@ -294,7 +294,7 @@ export interface Equipe {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Demandes transmises par le formulaire du site.
+ * Demandes du site. Pour retrouver les personnes à prévenir, filtrez par motif « Alerte destination », puis par destination.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "messages".
@@ -303,7 +303,11 @@ export interface Message {
   id: number;
   nom: string;
   email: string;
-  motif: 'information' | 'stage' | 'sur-mesure' | 'autre';
+  motif: 'information' | 'stage' | 'sur-mesure' | 'autre' | 'destination';
+  /**
+   * Destination choisie par la personne qui a demandé à recevoir l’alerte.
+   */
+  destination?: string | null;
   message: string;
   optInMailing?: boolean | null;
   notificationStatut?: ('en_attente' | 'envoye' | 'echec') | null;
@@ -634,6 +638,7 @@ export interface MessagesSelect<T extends boolean = true> {
   nom?: T;
   email?: T;
   motif?: T;
+  destination?: T;
   message?: T;
   optInMailing?: T;
   notificationStatut?: T;

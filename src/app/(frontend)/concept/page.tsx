@@ -57,14 +57,14 @@ export default async function ConceptPage() {
             {concept.espritTitre}
             {/[.!?…]$/.test(concept.espritTitre) ? null : <span aria-hidden="true">.</span>}
           </h2>
-          <div className="concept-editorial-points">
+          <ul className="concept-editorial-points">
             {concept.sections.map((section, index) => (
-              <article key={`${section.titre}-${index}`}>
+              <li key={`${section.titre}-${index}`}>
                 {section.titre ? <h3>{section.titre}</h3> : null}
                 {section.texte ? <p>{section.texte}</p> : null}
-              </article>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       ) : null}
       {(concept.equipeTitre || concept.equipeVide || equipe.length > 0 || showDemo) ? (
