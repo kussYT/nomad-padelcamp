@@ -21,14 +21,23 @@ test.describe('Admin Panel', () => {
   test('can navigate to dashboard', async () => {
     await page.goto('http://localhost:3000/admin')
     await expect(page).toHaveURL('http://localhost:3000/admin')
-    const dashboardArtifact = page.locator('span[title="Dashboard"]').first()
+    const dashboardArtifact = page.locator('.nomad-admin').getByRole('link', { name: /^Pages du site/ })
     await expect(dashboardArtifact).toBeVisible()
+  })
+
+  test('can edit page content via the page tabs', async () => {
+    await page.locator('.nomad-admin').getByRole('link', { name: /^Pages du site/ }).click()
+    await page.getByRole('button', { name: 'Accueil', exact: true }).click()
+    await expect(page.getByText('Bannière d’accueil', { exact: true })).toBeVisible()
+    await page.getByRole('button', { name: 'Le concept', exact: true }).click()
+    await expect(page.getByText('Bannière du concept', { exact: true })).toBeVisible()
+    await expect(page.getByText('Photo de la bannière', { exact: true })).toBeVisible()
   })
 
   test('can navigate to list view', async () => {
     await page.goto('http://localhost:3000/admin/collections/users')
-    await expect(page).toHaveURL('http://localhost:3000/admin/collections/users')
-    const listViewArtifact = page.locator('h1', { hasText: 'Users' }).first()
+    await expect(page).toHaveURL(url => url.pathname === '/admin/collections/users')
+    const listViewArtifact = page.getByRole('heading', { name: 'Utilisateurs', exact: true })
     await expect(listViewArtifact).toBeVisible()
   })
 

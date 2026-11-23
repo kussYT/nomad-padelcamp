@@ -30,11 +30,13 @@ export function StageList({ stages }: { stages: StagePublic[] }) {
                 </div>
               </div>
               <div className="stage-teaser-details">
-                {dates ? <p className="stage-teaser-dates">{dates}</p> : null}
-                <div className="stage-teaser-action">
-                  <span>{stage.price == null ? 'Tarif à venir' : formatTarif(stage.price, stage.currency)}</span>
-                  <span className="stage-teaser-link">Voir le séjour</span>
+                <div className="stage-teaser-meta">
+                  {dates ? <p className="stage-teaser-dates">{dates}</p> : null}
+                  <p className="stage-teaser-price">
+                    {stage.price == null ? 'Tarif à venir' : formatTarif(stage.price, stage.currency)}
+                  </p>
                 </div>
+                <span className="stage-teaser-link">Voir le séjour <span aria-hidden="true">↗</span></span>
               </div>
             </Link>
           </li>

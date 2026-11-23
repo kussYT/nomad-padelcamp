@@ -6,12 +6,14 @@ export const Inscriptions: CollectionConfig = {
   slug: 'inscriptions',
   labels: {
     singular: 'Inscription',
-    plural: 'Inscriptions',
+    plural: 'Inscriptions aux actualités',
   },
   admin: {
     useAsTitle: 'email',
     defaultColumns: ['email', 'statut', 'dateConsentement', 'source'],
-    group: 'Échanges',
+    group: 'Les contacts',
+    hideAPIURL: true,
+    description: 'Personnes ayant demandé à recevoir les actualités de Nomad Padel Camp.',
   },
   defaultSort: 'email',
   access: {

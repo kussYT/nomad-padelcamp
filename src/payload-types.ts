@@ -168,11 +168,16 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Photos à réutiliser sur les pages, les fiches de stage et les profils de l’équipe.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
   id: number;
+  /**
+   * Décrivez brièvement ce qu’on voit. Cette description peut être lue à voix haute par les lecteurs d’écran.
+   */
   alt: string;
   updatedAt: string;
   createdAt: string;
@@ -187,6 +192,8 @@ export interface Media {
   focalY?: number | null;
 }
 /**
+ * Préparez les dates, le programme et les photos de chaque séjour. Publiez quand la fiche peut être visible sur le site.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "stages".
  */
@@ -194,10 +201,13 @@ export interface Stage {
   id: number;
   title: string;
   /**
-   * Exemple : marrakech-printemps. À valider avant publication.
+   * Utilisez des minuscules, sans accents ni espaces, séparées par des tirets. Exemple : marrakech-septembre-2027.
    */
   slug: string;
   destination: string;
+  /**
+   * Reprenez le pays de la carte Destination pour que le lien se crée automatiquement.
+   */
   country: string;
   startDate: string;
   endDate: string;
@@ -237,6 +247,8 @@ export interface Stage {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Cartes affichées sur l’accueil et sur Nos stages. Un stage publié dans le même pays crée automatiquement un lien depuis la carte.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "destinations".
  */
@@ -244,7 +256,14 @@ export interface Destination {
   id: number;
   nom: string;
   pays: string;
+  /**
+   * Par exemple « À venir ». Le lien vers les stages le remplace dès qu’un départ est publié dans ce pays.
+   */
   accroche: string;
+  /**
+   * Par exemple « Costa del Sol ». Ce texte s’affiche sous le nom de la destination.
+   */
+  region?: string | null;
   image?: (number | null) | Media;
   /**
    * Les plus petits nombres s’affichent en premier.
@@ -255,6 +274,8 @@ export interface Destination {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Les profils publiés s’affichent sur la page Le concept, dans l’ordre choisi.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "equipe".
  */
@@ -273,6 +294,8 @@ export interface Equipe {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Demandes du site. Pour retrouver les personnes à prévenir, filtrez par motif « Alerte destination », puis par destination.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "messages".
  */
@@ -280,7 +303,11 @@ export interface Message {
   id: number;
   nom: string;
   email: string;
-  motif: 'information' | 'stage' | 'sur-mesure' | 'autre';
+  motif: 'information' | 'stage' | 'sur-mesure' | 'autre' | 'destination';
+  /**
+   * Destination choisie par la personne qui a demandé à recevoir l’alerte.
+   */
+  destination?: string | null;
   message: string;
   optInMailing?: boolean | null;
   notificationStatut?: ('en_attente' | 'envoye' | 'echec') | null;
@@ -289,6 +316,8 @@ export interface Message {
   createdAt: string;
 }
 /**
+ * Personnes ayant demandé à recevoir les actualités de Nomad Padel Camp.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "inscriptions".
  */
@@ -580,6 +609,7 @@ export interface DestinationsSelect<T extends boolean = true> {
   nom?: T;
   pays?: T;
   accroche?: T;
+  region?: T;
   image?: T;
   ordre?: T;
   updatedAt?: T;
@@ -608,6 +638,7 @@ export interface MessagesSelect<T extends boolean = true> {
   nom?: T;
   email?: T;
   motif?: T;
+  destination?: T;
   message?: T;
   optInMailing?: T;
   notificationStatut?: T;
@@ -700,7 +731,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * La vitrine lit uniquement la version publiée.
+ * Choisissez une page ci-dessous. Enregistrez en brouillon pour reprendre plus tard, ou publiez pour mettre les changements en ligne.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site".
@@ -709,15 +740,20 @@ export interface Site {
   id: number;
   accueil?: {
     surtitre?: string | null;
-    /**
-     * Phrase complète. Le fragment « accent » est surligné s’il est contenu dans ce titre.
-     */
     titre?: string | null;
+    /**
+     * Recopiez les mots tels qu’ils apparaissent dans le titre principal.
+     */
     accent?: string | null;
     chapo?: string | null;
+    /**
+     * Ouvre la page Nos stages.
+     */
     libelleCta?: string | null;
-    presentationTitre?: string | null;
-    presentationTexte?: string | null;
+    /**
+     * Privilégiez une photo horizontale. Sans sélection, la photo d’origine est utilisée.
+     */
+    photo?: (number | null) | Media;
     piliers?:
       | {
           titre: string;
@@ -725,10 +761,47 @@ export interface Site {
           id?: string | null;
         }[]
       | null;
+    destinationsTitre?: string | null;
+    /**
+     * Pour modifier les cartes, ouvrez Destinations dans le menu.
+     */
+    destinationsCta?: string | null;
+    presentationTitre?: string | null;
+    presentationTexte?: string | null;
+    presentationCta?: string | null;
+    /**
+     * Privilégiez une photo horizontale. Sans sélection, la photo d’origine est utilisée.
+     */
+    presentationPhoto?: (number | null) | Media;
+    /**
+     * Laissez vide pour reprendre la version de la page Nos stages ou le texte d’origine.
+     */
+    surMesureTitre?: string | null;
+    /**
+     * Laissez vide pour reprendre la version de la page Nos stages ou le texte d’origine.
+     */
+    surMesureTexte?: string | null;
+    /**
+     * Laissez vide pour reprendre la version de la page Nos stages ou le texte d’origine.
+     */
+    surMesureCta?: string | null;
+    /**
+     * Privilégiez une photo horizontale. Sans sélection, la photo d’origine est utilisée.
+     */
+    surMesurePhoto?: (number | null) | Media;
   };
   concept?: {
     titre?: string | null;
     chapo?: string | null;
+    /**
+     * Ouvre la page Nos stages.
+     */
+    libelleCta?: string | null;
+    /**
+     * Privilégiez une photo horizontale. Sans sélection, la photo d’origine est utilisée.
+     */
+    photo?: (number | null) | Media;
+    espritTitre?: string | null;
     sections?:
       | {
           titre: string;
@@ -736,25 +809,62 @@ export interface Site {
           id?: string | null;
         }[]
       | null;
+    /**
+     * Pour ajouter ou modifier un profil, ouvrez Équipe dans le menu.
+     */
     equipeTitre?: string | null;
     equipeVide?: string | null;
+    destinationsTitre?: string | null;
+    destinationsCta?: string | null;
   };
-  /**
-   * Textes de la page des stages. Distinct de la collection Stages.
-   */
   stages?: {
     titre?: string | null;
     chapo?: string | null;
+    /**
+     * Fait défiler la page jusqu’aux destinations.
+     */
+    libelleCta?: string | null;
+    /**
+     * Privilégiez une photo horizontale. Sans sélection, la photo d’origine est utilisée.
+     */
+    photo?: (number | null) | Media;
+    destinationsTitre?: string | null;
+    /**
+     * Les fiches et les dates se gèrent dans Stages, dans le menu.
+     */
+    departsTitre?: string | null;
+    /**
+     * Cette phrase s’affiche aussi sur l’accueil.
+     */
     noteDepart?: string | null;
     surMesureTitre?: string | null;
     surMesureTexte?: string | null;
+    /**
+     * Ouvre le formulaire avec le motif Sur mesure.
+     */
     surMesureCta?: string | null;
   };
   contact?: {
     titre?: string | null;
     chapo?: string | null;
+    /**
+     * Fait défiler la page jusqu’au formulaire.
+     */
+    libelleCta?: string | null;
+    /**
+     * Privilégiez une photo horizontale. Sans sélection, la photo d’origine est utilisée.
+     */
+    photo?: (number | null) | Media;
+    formulaireTitre?: string | null;
+    /**
+     * L’adresse e-mail et le WhatsApp se règlent dans Coordonnées.
+     */
+    liensTitre?: string | null;
   };
   pied?: {
+    /**
+     * Laissez vide pour ne rien afficher. Cette mention apparaît sur toutes les pages.
+     */
     mention?: string | null;
   };
   _status?: ('draft' | 'published') | null;
@@ -762,7 +872,7 @@ export interface Site {
   createdAt?: string | null;
 }
 /**
- * Aucun numéro n’est prérempli. La vitrine lit la version publiée.
+ * Ces coordonnées s’affichent sur la page Contact et dans le pied de page après publication.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "coordonnees".
@@ -771,7 +881,7 @@ export interface Coordonnee {
   id: number;
   emailPublic?: string | null;
   /**
-   * Format international, chiffres seuls.
+   * Indicatif du pays suivi du numéro, sans +, espaces ni 0 initial pour un numéro français.
    */
   whatsapp?: string | null;
   telephone?: string | null;
@@ -796,8 +906,7 @@ export interface SiteSelect<T extends boolean = true> {
         accent?: T;
         chapo?: T;
         libelleCta?: T;
-        presentationTitre?: T;
-        presentationTexte?: T;
+        photo?: T;
         piliers?:
           | T
           | {
@@ -805,12 +914,25 @@ export interface SiteSelect<T extends boolean = true> {
               texte?: T;
               id?: T;
             };
+        destinationsTitre?: T;
+        destinationsCta?: T;
+        presentationTitre?: T;
+        presentationTexte?: T;
+        presentationCta?: T;
+        presentationPhoto?: T;
+        surMesureTitre?: T;
+        surMesureTexte?: T;
+        surMesureCta?: T;
+        surMesurePhoto?: T;
       };
   concept?:
     | T
     | {
         titre?: T;
         chapo?: T;
+        libelleCta?: T;
+        photo?: T;
+        espritTitre?: T;
         sections?:
           | T
           | {
@@ -820,12 +942,18 @@ export interface SiteSelect<T extends boolean = true> {
             };
         equipeTitre?: T;
         equipeVide?: T;
+        destinationsTitre?: T;
+        destinationsCta?: T;
       };
   stages?:
     | T
     | {
         titre?: T;
         chapo?: T;
+        libelleCta?: T;
+        photo?: T;
+        destinationsTitre?: T;
+        departsTitre?: T;
         noteDepart?: T;
         surMesureTitre?: T;
         surMesureTexte?: T;
@@ -836,6 +964,10 @@ export interface SiteSelect<T extends boolean = true> {
     | {
         titre?: T;
         chapo?: T;
+        libelleCta?: T;
+        photo?: T;
+        formulaireTitre?: T;
+        liensTitre?: T;
       };
   pied?:
     | T

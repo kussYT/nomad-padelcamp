@@ -18,7 +18,14 @@ export const stagesDemo: StagePublic[] = [
     ],
     included: ['4 séances de padel', 'Accès aux courts', 'Bilan individuel'],
     notIncluded: ['Transport', 'Hébergement'],
-    photo: { src: '/nomad/demo-stage-cassis.webp', alt: 'Court de padel extérieur à Cassis' },
+    photo: {
+      src: '/nomad/demo-stage-cassis-match.webp',
+      alt: 'Deux joueurs disputent un échange sur un court de padel ensoleillé à Cassis',
+    },
+    gallery: [
+      { src: '/nomad/demo-stage-cassis-terrains.webp', alt: 'Courts de padel bleus du Sporting Club de Cassis' },
+      { src: '/nomad/demo-stage-cassis.webp', alt: 'Court de padel vitré à Cassis, vu de dessus' },
+    ],
     price: 290,
     currency: 'EUR',
     priceNote: 'par personne',
@@ -40,6 +47,14 @@ export const stagesDemo: StagePublic[] = [
     ],
     included: ['8 heures d’entraînement', '4 nuits avec petit-déjeuner', 'Tournoi de clôture'],
     notIncluded: ['Vols', 'Déjeuners et dîners'],
+    photo: {
+      src: '/nomad/demo-stage-marrakech.webp',
+      alt: 'Échange de padel sur un court entouré de palmiers près de Marrakech',
+    },
+    gallery: [
+      { src: '/nomad/demo-stage-marrakech-partage.webp', alt: 'Deux joueurs se tapent dans la main après un point à Marrakech' },
+      { src: '/nomad/maroc-court.webp', alt: 'Vue aérienne des installations sportives du Royal Palm à Marrakech' },
+    ],
     price: 690,
     currency: 'EUR',
     priceNote: 'par personne en chambre double',
@@ -60,6 +75,14 @@ export const stagesDemo: StagePublic[] = [
       { label: 'Jour 4', title: 'Retour vidéo', details: 'Analyse de séquences de jeu et conseils à retravailler en club.' },
     ],
     included: ['6 séances encadrées', 'Accès aux courts', 'Retour vidéo personnalisé'],
+    photo: {
+      src: '/nomad/demo-stage-marbella.webp',
+      alt: 'Deux joueuses de padel prêtes à reprendre la balle sur un court de la Costa del Sol',
+    },
+    gallery: [
+      { src: '/nomad/demo-stage-marbella-double.webp', alt: 'Une partie de padel en double près des palmiers à Marbella' },
+      { src: '/nomad/espagne-court.webp', alt: 'Vue aérienne des terrains de padel de Nueva Alcántara' },
+    ],
     price: 540,
     currency: 'EUR',
     priceNote: 'par personne',
@@ -80,6 +103,14 @@ export const stagesDemo: StagePublic[] = [
       { label: 'Dernière séance', title: 'Bilan sur le court', details: 'Un retour sur les progrès et des pistes pour continuer à s’entraîner.' },
     ],
     included: ['5 séances encadrées', 'Matchs en double', 'Prêt de matériel'],
+    photo: {
+      src: '/nomad/demo-stage-saly.webp',
+      alt: 'Trois joueurs souriants avec leurs raquettes sur un court de padel extérieur à Saly',
+    },
+    gallery: [
+      { src: '/nomad/demo-stage-saly-entrainement.webp', alt: 'Exercice de padel avec un panier de balles à Saly' },
+      { src: '/nomad/senegal-court-saly.webp', alt: 'Court de padel éclairé au coucher du soleil à Saly' },
+    ],
     price: null,
     currency: 'EUR',
     priceNote: null,

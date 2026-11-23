@@ -11,7 +11,9 @@ export const Equipe: CollectionConfig = {
   admin: {
     useAsTitle: 'nom',
     defaultColumns: ['nom', 'role', 'ordre', '_status'],
-    group: 'Contenu',
+    group: 'Le site',
+    hideAPIURL: true,
+    description: 'Les profils publiés s’affichent sur la page Le concept, dans l’ordre choisi.',
   },
   defaultSort: 'ordre',
   access: {

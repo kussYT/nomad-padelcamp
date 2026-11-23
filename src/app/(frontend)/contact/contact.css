@@ -74,3 +74,88 @@
   .nomad-contact .nomad-hero h1 { max-width: 9ch; }
   .contact-body:has(.contact-direct) { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); }
 }
+
+#formulaire {
+  scroll-margin-top: 6rem;
+}
+
+.contact-confirmation {
+  color: var(--inner-green);
+  line-height: 1.55;
+}
+
+.contact-confirmation strong {
+  font-size: 1.22rem;
+}
+
+.contact-confirmation p {
+  margin: 0.35rem 0 1rem;
+}
+
+.contact-alerte {
+  display: grid;
+  align-items: start;
+  gap: clamp(2rem, 7vw, 6rem);
+  min-height: min(45rem, 76svh);
+  padding-block: clamp(1.6rem, 5vw, 4.75rem);
+}
+
+.contact-alerte-copy { width: min(100%, 50rem); margin-inline: auto; }
+
+.contact-alerte-retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.contact-alerte-retour:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+.contact-alerte h1 {
+  max-width: 13ch;
+  margin: 0.65rem 0 0;
+  font-size: clamp(2.5rem, 6.8vw, 6.5rem);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 0.97;
+  text-wrap: balance;
+}
+
+.contact-alerte h1::after {
+  display: block;
+  width: 1.25em;
+  height: 0.06em;
+  margin-top: 0.22em;
+  background: var(--inner-sun);
+  content: '';
+}
+
+.contact-alerte .contact-form { background: #fffdf6; }
+
+.contact-alerte-photo { display: none; }
+
+@media (min-width: 900px) {
+  .contact-alerte:has(.contact-alerte-photo) { grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); }
+  .contact-alerte-photo {
+    position: relative;
+    display: block;
+    align-self: stretch;
+    isolation: isolate;
+    min-height: 29rem;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 1rem;
+    color: var(--inner-cream);
+    background: var(--inner-green);
+  }
+  .contact-alerte-photo img { z-index: -2; object-fit: cover; }
+  .contact-alerte-photo::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, #000c, transparent 50%);
+    content: '';
+  }
+}

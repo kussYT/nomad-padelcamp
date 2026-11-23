@@ -11,7 +11,9 @@ export const Destinations: CollectionConfig = {
   admin: {
     useAsTitle: 'nom',
     defaultColumns: ['nom', 'pays', 'ordre', '_status'],
-    group: 'Contenu',
+    group: 'Les séjours',
+    hideAPIURL: true,
+    description: 'Cartes affichées sur l’accueil et sur Nos stages. Un stage publié dans le même pays crée automatiquement un lien depuis la carte.',
   },
   defaultSort: 'ordre',
   access: {
@@ -37,9 +39,16 @@ export const Destinations: CollectionConfig = {
     },
     {
       name: 'accroche',
-      label: 'Accroche',
+      label: 'Texte avant l’annonce des dates',
+      admin: { description: 'Par exemple « À venir ». Le lien vers les stages le remplace dès qu’un départ est publié dans ce pays.' },
       type: 'textarea',
       required: true,
+    },
+    {
+      name: 'region',
+      label: 'Région affichée',
+      type: 'text',
+      admin: { description: 'Par exemple « Costa del Sol ». Ce texte s’affiche sous le nom de la destination.' },
     },
     {
       name: 'image',

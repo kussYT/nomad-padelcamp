@@ -35,6 +35,15 @@ export const contenuEditorialParDefaut: Omit<SiteContent, 'coordonnees'> = {
     accent: '& Aventure',
     chapo: 'Des évasions padel sous les palmiers.',
     libelleCta: 'Découvrir nos stages',
+    photo: null,
+    presentationPhoto: null,
+    destinationsTitre: 'Nos prochaines destinations',
+    destinationsCta: 'Voir les stages',
+    presentationCta: 'Découvrir le concept',
+    surMesurePhoto: null,
+    surMesureTitre: '',
+    surMesureTexte: '',
+    surMesureCta: '',
     presentationTitre: 'L’expérience Nomad Padel Camp',
     presentationTexte:
       'Des évasions padel sous les palmiers. Nomad Padel Camp réunit le plaisir de jouer, la découverte d’une destination et les bons moments partagés en groupe.',
@@ -44,6 +53,11 @@ export const contenuEditorialParDefaut: Omit<SiteContent, 'coordonnees'> = {
     titre: 'Le concept',
     chapo:
       'On part pour jouer au padel. On revient avec de nouveaux réflexes, une destination dans la tête et des gens avec qui on a envie de rejouer.',
+    photo: null,
+    libelleCta: 'Découvrir nos stages',
+    espritTitre: 'L’esprit Nomad',
+    destinationsTitre: 'On joue où ?',
+    destinationsCta: 'Voir les destinations',
     sections: [
       {
         titre: 'Sur le court',
@@ -68,6 +82,10 @@ export const contenuEditorialParDefaut: Omit<SiteContent, 'coordonnees'> = {
     titre: 'Nos stages',
     chapo:
       'Des stages de padel pour progresser, voyager et partager de bons moments sur le court.',
+    photo: null,
+    libelleCta: 'Découvrir nos destinations',
+    destinationsTitre: 'Nos destinations',
+    departsTitre: 'Prochains départs',
     noteDepart: 'Premiers départs à partir de septembre 2027.',
     surMesureTitre: 'Stages sur mesure',
     surMesureTexte: 'Un projet de séjour en groupe ? Parlons de vos envies.',
@@ -77,6 +95,10 @@ export const contenuEditorialParDefaut: Omit<SiteContent, 'coordonnees'> = {
     titre: 'Nous contacter',
     chapo:
       'Écrivez-nous par le formulaire pour un stage, un départ ou un projet sur mesure.',
+    photo: null,
+    libelleCta: 'Écrire un message',
+    formulaireTitre: 'Votre message',
+    liensTitre: 'En direct',
   },
   pied: {
     mention: '',

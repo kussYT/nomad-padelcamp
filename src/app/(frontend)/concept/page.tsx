@@ -47,21 +47,24 @@ export default async function ConceptPage() {
       <Hero
         titre={concept.titre}
         chapo={concept.chapo}
-        photo="/nomad/padel-barceloneta.webp"
+        photo={concept.photo ?? '/nomad/padel-barceloneta.webp'}
         taillesPhoto="(max-width: 600px) 1050px, 100vw"
-        libelleCta="Découvrir nos stages"
+        libelleCta={concept.libelleCta}
       />
       {concept.sections.length > 0 ? (
         <section className="concept-editorial" aria-labelledby="concept-esprit">
-          <h2 id="concept-esprit">L’esprit Nomad<span>.</span></h2>
-          <div className="concept-editorial-points">
+          <h2 id="concept-esprit">
+            {concept.espritTitre}
+            {/[.!?…]$/.test(concept.espritTitre) ? null : <span aria-hidden="true">.</span>}
+          </h2>
+          <ul className="concept-editorial-points">
             {concept.sections.map((section, index) => (
-              <article key={`${section.titre}-${index}`}>
+              <li key={`${section.titre}-${index}`}>
                 {section.titre ? <h3>{section.titre}</h3> : null}
                 {section.texte ? <p>{section.texte}</p> : null}
-              </article>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       ) : null}
       {(concept.equipeTitre || concept.equipeVide || equipe.length > 0 || showDemo) ? (
@@ -75,8 +78,8 @@ export default async function ConceptPage() {
         </section>
       ) : null}
       <section className="concept-next">
-        <h2>On joue où&nbsp;?</h2>
-        <Link className="button-primary" href="/programme">Voir les destinations</Link>
+        <h2>{concept.destinationsTitre}</h2>
+        <Link className="button-primary" href="/programme">{concept.destinationsCta}</Link>
       </section>
     </div>
   )

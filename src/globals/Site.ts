@@ -1,16 +1,55 @@
-import type { GlobalConfig } from 'payload'
+import type { Field, GlobalConfig } from 'payload'
 
 import { authentifie, publieOuAuthentifie, versionsGlobalEditoriale } from '../access/editorial'
 import { contenuEditorialParDefaut, piliersParDefaut } from '../lib/contenu-defaut'
 
 const textes = contenuEditorialParDefaut
 
+function texte(
+  name: string,
+  label: string,
+  defaultValue: string,
+  description?: string,
+): Field {
+  return { name, label, type: 'text', defaultValue, admin: { description } }
+}
+
+function paragraphe(
+  name: string,
+  label: string,
+  defaultValue: string,
+  description?: string,
+): Field {
+  return { name, label, type: 'textarea', defaultValue, admin: { description } }
+}
+
+function photo(name: string, label: string): Field {
+  return {
+    name,
+    label,
+    type: 'upload',
+    relationTo: 'media',
+    admin: { description: 'Privilégiez une photo horizontale. Sans sélection, la photo d’origine est utilisée.' },
+  }
+}
+
+function bloc(label: string, fields: Field[], collapsed = false): Field {
+  return { label, fields, type: 'collapsible', admin: { initCollapsed: collapsed } }
+}
+
+function bouton(defaultValue: string, destination: string): Field {
+  return texte('libelleCta', 'Texte du bouton', defaultValue, destination)
+}
+
+const repliSurMesure = 'Laissez vide pour reprendre la version de la page Nos stages ou le texte d’origine.'
+
 export const Site: GlobalConfig = {
   slug: 'site',
-  label: 'Textes du site',
+  label: 'Pages du site',
   admin: {
-    group: 'Site',
-    description: 'La vitrine lit uniquement la version publiée.',
+    group: 'Le site',
+    hideAPIURL: true,
+    description: 'Choisissez une page ci-dessous. Enregistrez en brouillon pour reprendre plus tard, ou publiez pour mettre les changements en ligne.',
   },
   access: {
     read: publieOuAuthentifie,
@@ -20,214 +59,169 @@ export const Site: GlobalConfig = {
   versions: versionsGlobalEditoriale,
   fields: [
     {
-      name: 'accueil',
-      label: 'Accueil',
-      type: 'group',
-      fields: [
+      type: 'tabs',
+      tabs: [
         {
-          name: 'surtitre',
-          label: 'Surtitre',
-          type: 'text',
-          defaultValue: textes.accueil.surtitre,
-        },
-        {
-          name: 'titre',
-          label: 'Titre',
-          type: 'text',
-          defaultValue: textes.accueil.titre,
-          admin: {
-            description:
-              'Phrase complète. Le fragment « accent » est surligné s’il est contenu dans ce titre.',
-          },
-        },
-        {
-          name: 'accent',
-          label: 'Accent',
-          type: 'text',
-          defaultValue: textes.accueil.accent,
-        },
-        {
-          name: 'chapo',
-          label: 'Chapô',
-          type: 'textarea',
-          defaultValue: textes.accueil.chapo,
-        },
-        {
-          name: 'libelleCta',
-          label: 'Libellé du bouton',
-          type: 'text',
-          defaultValue: textes.accueil.libelleCta,
-        },
-        {
-          name: 'presentationTitre',
-          label: 'Titre de présentation',
-          type: 'text',
-          defaultValue: textes.accueil.presentationTitre,
-        },
-        {
-          name: 'presentationTexte',
-          label: 'Texte de présentation',
-          type: 'textarea',
-          defaultValue: textes.accueil.presentationTexte,
-        },
-        {
-          name: 'piliers',
-          label: 'Piliers',
-          labels: {
-            singular: 'Pilier',
-            plural: 'Piliers',
-          },
-          type: 'array',
-          minRows: 0,
-          maxRows: 6,
-          defaultValue: piliersParDefaut.map((pilier) => ({ ...pilier })),
+          label: 'Accueil',
           fields: [
             {
-              name: 'titre',
-              label: 'Titre',
-              type: 'text',
-              required: true,
-            },
-            {
-              name: 'texte',
-              label: 'Texte',
-              type: 'textarea',
-              required: true,
-            },
-          ],
-        },
-      ],
-    },
-    {
-      name: 'concept',
-      label: 'Concept',
-      type: 'group',
-      fields: [
-        {
-          name: 'titre',
-          label: 'Titre',
-          type: 'text',
-          defaultValue: textes.concept.titre,
-        },
-        {
-          name: 'chapo',
-          label: 'Chapô',
-          type: 'textarea',
-          defaultValue: textes.concept.chapo,
-        },
-        {
-          name: 'sections',
-          label: 'Sections',
-          labels: {
-            singular: 'Section',
-            plural: 'Sections',
-          },
-          type: 'array',
-          defaultValue: textes.concept.sections.map((section) => ({ ...section })),
-          fields: [
-            {
-              name: 'titre',
-              label: 'Titre',
-              type: 'text',
-              required: true,
-            },
-            {
-              name: 'texte',
-              label: 'Texte',
-              type: 'textarea',
-              required: true,
+              name: 'accueil',
+              type: 'group',
+              label: false,
+              fields: [
+                bloc('Bannière d’accueil', [
+                  texte('surtitre', 'Petit texte au-dessus du titre', textes.accueil.surtitre),
+                  texte('titre', 'Titre principal', textes.accueil.titre),
+                  texte('accent', 'Mots à mettre en couleur', textes.accueil.accent,
+                    'Recopiez les mots tels qu’ils apparaissent dans le titre principal.'),
+                  paragraphe('chapo', 'Introduction', textes.accueil.chapo),
+                  bouton(textes.accueil.libelleCta, 'Ouvre la page Nos stages.'),
+                  photo('photo', 'Photo de la bannière'),
+                ]),
+                bloc('Les atouts Nomad', [
+                  {
+                    name: 'piliers',
+                    label: 'Atouts',
+                    labels: { singular: 'Atout', plural: 'Atouts' },
+                    type: 'array',
+                    minRows: 0,
+                    maxRows: 6,
+                    defaultValue: piliersParDefaut.map((pilier) => ({ ...pilier })),
+                    fields: [
+                      { name: 'titre', label: 'Titre', type: 'text', required: true },
+                      { name: 'texte', label: 'Texte', type: 'textarea', required: true },
+                    ],
+                  },
+                ], true),
+                bloc('Les destinations', [
+                  texte('destinationsTitre', 'Titre de la section', textes.accueil.destinationsTitre),
+                  texte('destinationsCta', 'Texte du lien', textes.accueil.destinationsCta,
+                    'Pour modifier les cartes, ouvrez Destinations dans le menu.'),
+                ], true),
+                bloc('L’expérience Nomad', [
+                  texte('presentationTitre', 'Titre de la section', textes.accueil.presentationTitre),
+                  paragraphe('presentationTexte', 'Texte de présentation', textes.accueil.presentationTexte),
+                  texte('presentationCta', 'Texte du lien vers Le concept', textes.accueil.presentationCta),
+                  photo('presentationPhoto', 'Photo de la section'),
+                ], true),
+                bloc('Le sur-mesure', [
+                  texte('surMesureTitre', 'Titre de la section', textes.accueil.surMesureTitre, repliSurMesure),
+                  paragraphe('surMesureTexte', 'Texte de présentation', textes.accueil.surMesureTexte, repliSurMesure),
+                  texte('surMesureCta', 'Texte du bouton', textes.accueil.surMesureCta, repliSurMesure),
+                  photo('surMesurePhoto', 'Photo de la section'),
+                ], true),
+              ],
             },
           ],
         },
         {
-          name: 'equipeTitre',
-          label: 'Titre de l’équipe',
-          type: 'text',
-          defaultValue: textes.concept.equipeTitre,
+          label: 'Le concept',
+          fields: [
+            {
+              name: 'concept',
+              type: 'group',
+              label: false,
+              fields: [
+                bloc('Bannière du concept', [
+                  texte('titre', 'Titre principal', textes.concept.titre),
+                  paragraphe('chapo', 'Introduction', textes.concept.chapo),
+                  bouton(textes.concept.libelleCta, 'Ouvre la page Nos stages.'),
+                  photo('photo', 'Photo de la bannière'),
+                ]),
+                bloc('L’esprit Nomad', [
+                  texte('espritTitre', 'Titre de la section', textes.concept.espritTitre),
+                  {
+                    name: 'sections',
+                    label: 'Paragraphes',
+                    labels: { singular: 'Paragraphe', plural: 'Paragraphes' },
+                    type: 'array',
+                    defaultValue: textes.concept.sections.map((section) => ({ ...section })),
+                    fields: [
+                      { name: 'titre', label: 'Titre', type: 'text', required: true },
+                      { name: 'texte', label: 'Texte', type: 'textarea', required: true },
+                    ],
+                  },
+                ], true),
+                bloc('L’équipe', [
+                  texte('equipeTitre', 'Titre de la section', textes.concept.equipeTitre,
+                    'Pour ajouter ou modifier un profil, ouvrez Équipe dans le menu.'),
+                  texte('equipeVide', 'Texte avant la présentation de l’équipe', textes.concept.equipeVide),
+                ], true),
+                bloc('Lien vers les destinations', [
+                  texte('destinationsTitre', 'Titre de la section', textes.concept.destinationsTitre),
+                  texte('destinationsCta', 'Texte du bouton', textes.concept.destinationsCta),
+                ], true),
+              ],
+            },
+          ],
         },
         {
-          name: 'equipeVide',
-          label: 'Texte si l’équipe est vide',
-          type: 'text',
-          defaultValue: textes.concept.equipeVide,
-        },
-      ],
-    },
-    {
-      name: 'stages',
-      label: 'Page des stages',
-      type: 'group',
-      admin: {
-        description: 'Textes de la page des stages. Distinct de la collection Stages.',
-      },
-      fields: [
-        {
-          name: 'titre',
-          label: 'Titre',
-          type: 'text',
-          defaultValue: textes.stages.titre,
-        },
-        {
-          name: 'chapo',
-          label: 'Chapô',
-          type: 'textarea',
-          defaultValue: textes.stages.chapo,
-        },
-        {
-          name: 'noteDepart',
-          label: 'Note de départ',
-          type: 'text',
-          defaultValue: textes.stages.noteDepart,
+          label: 'Nos stages',
+          fields: [
+            {
+              name: 'stages',
+              type: 'group',
+              label: false,
+              fields: [
+                bloc('Bannière des stages', [
+                  texte('titre', 'Titre principal', textes.stages.titre),
+                  paragraphe('chapo', 'Introduction', textes.stages.chapo),
+                  bouton(textes.stages.libelleCta, 'Fait défiler la page jusqu’aux destinations.'),
+                  photo('photo', 'Photo de la bannière'),
+                ]),
+                bloc('Destinations et départs', [
+                  texte('destinationsTitre', 'Titre au-dessus des destinations', textes.stages.destinationsTitre),
+                  texte('departsTitre', 'Titre au-dessus des départs', textes.stages.departsTitre,
+                    'Les fiches et les dates se gèrent dans Stages, dans le menu.'),
+                  texte('noteDepart', 'Phrase d’annonce des départs', textes.stages.noteDepart,
+                    'Cette phrase s’affiche aussi sur l’accueil.'),
+                ], true),
+                bloc('Sur mesure', [
+                  texte('surMesureTitre', 'Titre de la section', textes.stages.surMesureTitre),
+                  paragraphe('surMesureTexte', 'Texte de présentation', textes.stages.surMesureTexte),
+                  texte('surMesureCta', 'Texte du bouton', textes.stages.surMesureCta,
+                    'Ouvre le formulaire avec le motif Sur mesure.'),
+                ], true),
+              ],
+            },
+          ],
         },
         {
-          name: 'surMesureTitre',
-          label: 'Titre sur mesure',
-          type: 'text',
-          defaultValue: textes.stages.surMesureTitre,
+          label: 'Contact',
+          fields: [
+            {
+              name: 'contact',
+              type: 'group',
+              label: false,
+              fields: [
+                bloc('Bannière de contact', [
+                  texte('titre', 'Titre principal', textes.contact.titre),
+                  paragraphe('chapo', 'Introduction', textes.contact.chapo),
+                  bouton(textes.contact.libelleCta, 'Fait défiler la page jusqu’au formulaire.'),
+                  photo('photo', 'Photo de la bannière'),
+                ]),
+                bloc('Formulaire et coordonnées', [
+                  texte('formulaireTitre', 'Titre au-dessus du formulaire', textes.contact.formulaireTitre),
+                  texte('liensTitre', 'Titre au-dessus des coordonnées', textes.contact.liensTitre,
+                    'L’adresse e-mail et le WhatsApp se règlent dans Coordonnées.'),
+                ], true),
+              ],
+            },
+          ],
         },
         {
-          name: 'surMesureTexte',
-          label: 'Texte sur mesure',
-          type: 'textarea',
-          defaultValue: textes.stages.surMesureTexte,
-        },
-        {
-          name: 'surMesureCta',
-          label: 'Bouton sur mesure',
-          type: 'text',
-          defaultValue: textes.stages.surMesureCta,
-        },
-      ],
-    },
-    {
-      name: 'contact',
-      label: 'Contact',
-      type: 'group',
-      fields: [
-        {
-          name: 'titre',
-          label: 'Titre',
-          type: 'text',
-          defaultValue: textes.contact.titre,
-        },
-        {
-          name: 'chapo',
-          label: 'Chapô',
-          type: 'textarea',
-          defaultValue: textes.contact.chapo,
-        },
-      ],
-    },
-    {
-      name: 'pied',
-      label: 'Pied de page',
-      type: 'group',
-      fields: [
-        {
-          name: 'mention',
-          label: 'Mention',
-          type: 'text',
-          defaultValue: textes.pied.mention,
+          label: 'Pied de page',
+          fields: [
+            {
+              name: 'pied',
+              type: 'group',
+              label: false,
+              fields: [
+                texte('mention', 'Texte sous le logo', textes.pied.mention,
+                  'Laissez vide pour ne rien afficher. Cette mention apparaît sur toutes les pages.'),
+              ],
+            },
+          ],
         },
       ],
     },

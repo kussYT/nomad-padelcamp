@@ -34,22 +34,28 @@ export default async function ProgrammePage({
   const matchingStages = destination ? stages.filter((stage) => countryKey(stage.country) === destination) : []
   const filteredCountry = matchingStages[0]?.country
   const stagesAffiches = filteredCountry ? matchingStages : stages
-  const heading = isDemo ? 'Exemples de stages' : 'Prochains départs'
+  const heading = isDemo ? 'Exemples de stages' : textes.departsTitre
+  const aDesDeparts = stagesAffiches.length > 0
+  const paysAvecStages = new Set(stages.map((stage) => countryKey(stage.country)))
+  const proposeAlertes = isDemo || destinations.some(({ pays }) => !paysAvecStages.has(countryKey(pays)))
 
   return (
     <div className="nomad-inner-page nomad-stages">
       <Hero
         titre={textes.titre}
         chapo={textes.chapo}
-        photo="/nomad/stages-marbella.webp"
+        photo={textes.photo ?? '/nomad/stages-marbella.webp'}
         taillesPhoto="(max-width: 640px) 900px, 100vw"
-        libelleCta={destinations.length > 0 ? 'Découvrir nos destinations' : 'Voir les départs'}
+        libelleCta={destinations.length > 0 ? textes.libelleCta : 'Voir les départs'}
         lienCta={destinations.length > 0 ? '#destinations' : '#prochains-departs'}
       />
       {destinations.length > 0 ? (
         <section className="inner-page-wrap stages-destinations" aria-labelledby="destinations">
-          <h2 id="destinations">Nos destinations</h2>
-          <DestinationList destinations={destinations} stages={stages} />
+          <div className="stages-destinations-heading">
+            <h2 id="destinations">{textes.destinationsTitre}</h2>
+            {proposeAlertes ? <p>Une destination vous tente ? Inscrivez-vous pour être prévenu dès l’annonce des dates.</p> : null}
+          </div>
+          <DestinationList destinations={destinations} stages={stages} isDemo={isDemo} />
         </section>
       ) : null}
       <section className="stages-departs" aria-labelledby="prochains-departs">
@@ -58,9 +64,16 @@ export default async function ProgrammePage({
             <h2 id="prochains-departs">{filteredCountry ? `Stages · ${filteredCountry}` : heading}</h2>
             {filteredCountry ? (
               <Link className="text-link" href="/programme#prochains-departs">Tous les stages</Link>
-            ) : textes.noteDepart ? <p>{textes.noteDepart}</p> : null}
+            ) : aDesDeparts && textes.noteDepart ? <p>{textes.noteDepart}</p> : null}
           </div>
-          {stagesAffiches.length > 0 || !textes.noteDepart ? <StageList stages={stagesAffiches} /> : null}
+          {aDesDeparts ? <StageList stages={stagesAffiches} /> : (
+            <div className="stages-annonce">
+              <p>{textes.noteDepart || 'Les dates seront annoncées prochainement.'}</p>
+              {destinations.length > 0 ? (
+                <a className="text-link" href="#destinations">Choisir une destination</a>
+              ) : <a className="text-link" href="#sur-mesure">Préparer un séjour sur mesure</a>}
+            </div>
+          )}
         </div>
       </section>
       <SurMesure

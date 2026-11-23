@@ -1,31 +1,22 @@
-# Prise en main du back-office
+# Gérer Nomad Padel Camp
 
-Loïc Demarbaix,
+Connectez-vous sur **/admin** avec votre compte. Sur le tableau de bord, **Voir le site** ouvre la vitrine dans un autre onglet.
 
-cette note décrit l’usage prévu du back-office une fois les chantiers réunis. La mise en ligne
-n’est pas faite.
+## Modifier une page
 
-Connectez-vous sur `/admin` avec le compte qui vous aura été remis à part. Le mot de passe ne
-figure ni dans ce dépôt ni dans cette note.
+1. Ouvrez **Pages du site**, puis choisissez l’onglet **Accueil**, **Le concept**, **Nos stages**, **Contact** ou **Pied de page**.
+2. Ouvrez la section à modifier. Vous pouvez remplacer le titre, le texte, les libellés proposés et les photos des bannières. L’accueil permet aussi de changer les photos de L’expérience Nomad et du Sur-mesure.
+3. Pour changer une photo, choisissez-en une dans la bibliothèque ou ajoutez-en une depuis votre ordinateur. Une image horizontale convient aux bannières. En retirant votre sélection, vous retrouvez la photo d’origine.
+4. Cliquez sur **Enregistrer le brouillon** pour reprendre votre travail plus tard ou sur **Publier les modifications** pour mettre à jour le site. La version publiée est commune aux onglets de **Pages du site**. Vérifiez vos autres modifications en cours avant de publier.
 
-Pour modifier un texte de page, ouvrez le global « Textes du site », changez le texte,
-enregistrez, puis publiez. Le site public prend le texte publié sans nouvelle compilation.
-Le bouton sur mesure s’intitule « Parler de mon projet ».
+## Gérer les séjours et l’équipe
 
-Pour un stage, le statut à choisir est « publié » lorsque la fiche peut être vue par les
-visiteurs. Tant que les dates ne sont pas validées, laissez la fiche en brouillon : ne la
-publiez pas comme un départ confirmé. « À venir » est l’accroche des destinations, pas un
-statut de stage.
+- **Stages** permet de préparer une fiche par départ. Remplissez les dates, le programme, le tarif et les photos dans leurs onglets. Gardez la fiche en brouillon tant que les dates restent à confirmer.
+- **Destinations** détermine les cartes de l’accueil et de Nos stages. Les quatre cartes d’origine s’affichent tant qu’aucune carte personnalisée n’est publiée. Pour les remplacer, préparez vos quatre cartes et publiez-les. La carte renvoie vers les stages publiés qui ont le même pays. Avant cela, elle affiche son texte d’annonce, par exemple « À venir ».
+- **Équipe** permet de publier les portraits et les biographies sur la page Le concept. Les plus petits numéros d’ordre apparaissent en premier.
 
-Les demandes arrivent dans Messages. Ouvrez l’entrée pour lire le message.
+## Répondre aux demandes
 
-La case actualités est un choix distinct de l’envoi du message. L’export CSV est réservé au
-compte admin. Aucun envoi de campagne n’est branché.
-
-Ne publiez pas le téléphone : la case « Afficher le téléphone » reste décochée, et le numéro
-n’apparaît pas tant qu’elle n’est pas voulue. Le numéro de signature n’est pas validé pour le site.
-
-Les textes juridiques de `/confidentialite` portent l’encart « à faire valider » et restent à
-valider avant toute publication.
-
-VersaTech
+- **Coordonnées** permet de publier l’adresse e-mail, le lien WhatsApp et, si vous cochez l’option, le numéro de téléphone. Pour WhatsApp, saisissez l’indicatif du pays suivi du numéro, sans espaces ni signe +.
+- **Messages** contient les demandes reçues depuis le formulaire. Pour prévenir les personnes intéressées par un prochain départ, filtrez par motif **Alerte destination**, puis par **Destination à suivre**. L’adresse de chaque personne figure dans sa demande.
+- **Inscriptions aux actualités** contient les personnes qui ont coché la case d’inscription séparée et le statut de leur inscription. Le compte admin peut exporter la liste via la fonction CSV existante.

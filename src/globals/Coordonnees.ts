@@ -6,8 +6,9 @@ export const Coordonnees: GlobalConfig = {
   slug: 'coordonnees',
   label: 'Coordonnées',
   admin: {
-    group: 'Site',
-    description: 'Aucun numéro n’est prérempli. La vitrine lit la version publiée.',
+    group: 'Le site',
+    hideAPIURL: true,
+    description: 'Ces coordonnées s’affichent sur la page Contact et dans le pied de page après publication.',
   },
   access: {
     read: publieOuAuthentifie,
@@ -26,7 +27,7 @@ export const Coordonnees: GlobalConfig = {
       label: 'WhatsApp',
       type: 'text',
       admin: {
-        description: 'Format international, chiffres seuls.',
+        description: 'Indicatif du pays suivi du numéro, sans +, espaces ni 0 initial pour un numéro français.',
       },
     },
     {
