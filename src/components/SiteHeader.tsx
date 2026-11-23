@@ -17,12 +17,9 @@ export function SiteHeader() {
   const [openPath, setOpenPath] = useState<string | null>(null)
   const open = openPath !== null && openPath === pathname
   const toggleRef = useRef<HTMLButtonElement>(null)
-  const firstLinkRef = useRef<HTMLAnchorElement>(null)
 
   useEffect(() => {
     if (!open) return
-
-    firstLinkRef.current?.focus()
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
@@ -55,7 +52,12 @@ export function SiteHeader() {
           aria-controls="navigation-principale"
           onClick={() => setOpenPath(open ? null : pathname)}
         >
-          {open ? 'Fermer' : 'Menu'}
+          <span className="sr-only">{open ? 'Fermer le menu' : 'Ouvrir le menu'}</span>
+          <span className="nav-toggle-mark" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
         </button>
         <nav
           id="navigation-principale"
@@ -63,12 +65,11 @@ export function SiteHeader() {
           aria-label="Navigation principale"
         >
           <ul>
-            {navigation.map((item, index) => {
+            {navigation.map((item) => {
               const current = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
               return (
                 <li key={item.href}>
                   <Link
-                    ref={index === 0 ? firstLinkRef : undefined}
                     href={item.href}
                     aria-current={current ? 'page' : undefined}
                     onClick={() => setOpenPath(null)}

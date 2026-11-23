@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
 import { getSiteContent } from '@/lib/site'
@@ -17,6 +18,8 @@ function whatsappHref(value: string): string | null {
 
 export async function SiteFooter() {
   const { pied, coordonnees } = await getSiteContent()
+  const mention = pied.mention.trim()
+  const showMention = mention && mention !== 'Site en préparation — informations à valider avec le client.'
   const email = coordonnees.emailPublic.trim()
   const whatsapp = whatsappHref(coordonnees.whatsapp.trim())
   const telephone = coordonnees.telephone.trim()
@@ -28,7 +31,10 @@ export async function SiteFooter() {
       <div className="footer-inner">
         <div>
           <p className="footer-name">Nomad Padel Camp</p>
-          {pied.mention ? <p className="footer-mention">{pied.mention}</p> : null}
+          <Link href="/" className="home-footer-logo" aria-label="Nomad Padel Camp, accueil">
+            <Image src="/nomad/logo.webp" width={1126} height={420} sizes="180px" alt="" />
+          </Link>
+          {showMention ? <p className="footer-mention">{mention}</p> : null}
         </div>
         <nav aria-label="Navigation du pied de page">
           <ul>

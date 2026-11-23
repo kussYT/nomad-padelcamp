@@ -39,7 +39,7 @@ export type SiteContent = {
   }
 }
 
-export type DestinationPublique = { nom: string; pays: string; accroche: string }
+export type DestinationPublique = { nom: string; pays: string; accroche: string; photoUrl?: string | null }
 
 export type MembreEquipe = {
   nom: string
@@ -203,6 +203,7 @@ export async function getPublishedDestinations(): Promise<DestinationPublique[]>
       nom: destination.nom,
       pays: destination.pays,
       accroche: destination.accroche,
+      photoUrl: photoPublique(destination.image).photoUrl,
     }))
 
     return publiees.length > 0 ? publiees : destinationsDeSecours.map((destination) => ({ ...destination }))
