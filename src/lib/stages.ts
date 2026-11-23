@@ -107,8 +107,8 @@ export async function getPublishedStages(): Promise<StagePublic[]> {
 export const getVisibleStages = cache(async () => {
   const published = await getPublishedStages()
   if (
-    process.env.NODE_ENV === 'development' &&
     process.env.NOMAD_PREVIEW_DEMO_STAGES === 'true' &&
+    (process.env.NODE_ENV === 'development' || process.env.NOMAD_NOINDEX === 'true') &&
     published.length === 0
   ) {
     const { stagesDemo } = await import('./stages-demo')
