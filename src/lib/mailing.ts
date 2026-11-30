@@ -21,6 +21,10 @@ export function newsletterDisponible(): boolean {
   return process.env.NOMAD_NEWSLETTER_ENABLED === 'true' && smtpConfigure() && Boolean(origineSite())
 }
 
+export function newsletterVisible(): boolean {
+  return process.env.NOMAD_NOINDEX === 'true' || newsletterDisponible()
+}
+
 // Les liens déjà émis restent utilisables après le passage aux jetons opaques.
 function lireAncienJeton(token: string): string | null {
   const key = process.env.PAYLOAD_SECRET?.trim()
