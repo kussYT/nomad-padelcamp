@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { getSiteContent } from '@/lib/site'
-import { newsletterDisponible } from '@/lib/mailing'
+import { newsletterVisible } from '@/lib/mailing'
 
 const navigation = [
   { href: '/', label: 'Accueil' },
@@ -42,7 +42,7 @@ export async function SiteFooter() {
                 <Link href={item.href}>{item.label}</Link>
               </li>
             ))}
-            {newsletterDisponible() ? <li><Link href="/#newsletter">Newsletter</Link></li> : null}
+            {newsletterVisible() ? <li><Link href="/#newsletter">Newsletter</Link></li> : null}
           </ul>
         </nav>
         {hasCoords ? (
