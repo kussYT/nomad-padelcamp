@@ -29,22 +29,28 @@ export function TeamList({ membres }: { membres: MembreEquipe[] }) {
         return (
           <li className="team-card" key={`${membre.nom}-${index}`}>
             {src ? (
-              // Photo CMS : le domaine n’est pas connu ici, next.config reste inchangé.
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                className="team-photo"
-                src={src}
-                alt={membre.photoAlt || ''}
-                width={640}
-                height={640}
-                loading="lazy"
-                decoding="async"
-              />
+              <div className="team-portrait">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  className="team-photo"
+                  src={src}
+                  alt={membre.photoAlt || ''}
+                  width={640}
+                  height={640}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
             ) : null}
             <div className="team-card-copy">
               {membre.nom ? <h3>{membre.nom}</h3> : null}
               {membre.role ? <p className="team-role">{membre.role}</p> : null}
-              {membre.biographie ? <p>{membre.biographie}</p> : null}
+              {membre.biographie.trim() ? (
+                <details className="concept-lire team-biographie">
+                  <summary>Découvrir son parcours</summary>
+                  {membre.biographie.trim().split(/\n[ \t]*\n+/).map((texte, i) => <p key={i}>{texte}</p>)}
+                </details>
+              ) : null}
             </div>
           </li>
         )

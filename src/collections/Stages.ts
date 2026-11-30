@@ -1,4 +1,4 @@
-import type { CollectionConfig } from 'payload'
+import { ValidationError, type CollectionConfig } from 'payload'
 
 import { authentifie, publieOuAuthentifie } from '../access/editorial'
 
@@ -28,6 +28,21 @@ export const Stages: CollectionConfig = {
       schedulePublish: true,
     },
     maxPerDoc: 25,
+  },
+  hooks: {
+    beforeValidate: [({ data, originalDoc }) => {
+      if (!data) return data
+      const capacity = Object.hasOwn(data, 'capacity') ? data.capacity : originalDoc?.capacity
+      const confirmed = Object.hasOwn(data, 'confirmedPlaces') ? data.confirmedPlaces : originalDoc?.confirmedPlaces
+      if (typeof confirmed === 'number' && confirmed > 0 &&
+          (typeof capacity !== 'number' || confirmed > capacity)) {
+        throw new ValidationError({
+          collection: 'stages',
+          errors: [{ path: 'confirmedPlaces', message: 'Indiquez une capacité suffisante pour les places confirmées.' }],
+        })
+      }
+      return data
+    }],
   },
   fields: [
     {
@@ -111,6 +126,21 @@ export const Stages: CollectionConfig = {
               label: 'Prestations non incluses',
               type: 'array',
               fields: [{ name: 'item', label: 'Prestation', type: 'text', required: true }],
+            },
+          ],
+        },
+        {
+          label: 'Places',
+          fields: [
+            {
+              name: 'capacity', label: 'Nombre total de places', type: 'number', min: 1,
+              validate: (value: number | null | undefined) => value == null || (Number.isSafeInteger(value) && value > 0) || 'Indiquez un nombre entier de places supérieur à zéro.',
+              admin: { description: 'Laissez vide pour masquer le décompte de ce stage.' },
+            },
+            {
+              name: 'confirmedPlaces', label: 'Places confirmées', type: 'number', min: 0,
+              validate: (value: number | null | undefined) => value == null || (Number.isSafeInteger(value) && value >= 0) || 'Indiquez un nombre entier positif ou nul.',
+              admin: { description: 'Comptez ici uniquement les places que vous avez confirmées aux participants.' },
             },
           ],
         },

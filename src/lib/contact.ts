@@ -12,6 +12,7 @@ import {
   normaliserEmail,
 } from '@/lib/mailing'
 import { getPublishedDestinations } from '@/lib/site'
+import { getVisibleStages } from '@/lib/stages'
 
 export type ContactResult =
   | { ok: true; notification: 'envoyee' | 'echec' }
@@ -108,6 +109,7 @@ async function valider(formData: FormData): Promise<
   const motif = lireTexte(formData.get('motif'))
   const message = lireTexte(formData.get('message'))
   const valeurDestination = lireTexte(formData.get('destination'))
+  const stageSlug = lireTexte(formData.get('stage'))
   const fieldErrors: ContactFieldErrors = {}
 
   if (!nomValide(nom)) fieldErrors.nom = 'Indiquez un nom entre 2 et 80 caractères.'
@@ -122,6 +124,21 @@ async function valider(formData: FormData): Promise<
     const options = valeurDestination ? optionsDestinations(await getPublishedDestinations()) : []
     destination = options.find((option) => option.value === valeurDestination)?.label ?? null
     if (!destination) fieldErrors.destination = 'Choisissez une destination dans la liste.'
+  }
+
+  let messageStage: string | undefined
+  if (stageSlug && motif === 'stage') {
+    const stage = (await getVisibleStages()).stages.find((item) => item.slug === stageSlug)
+    const nombre = Number(lireTexte(formData.get('participants')))
+    if (!stage || stage.remainingPlaces === 0) {
+      fieldErrors.participants = 'Ce stage ne prend plus de demandes.'
+    } else if (!Number.isSafeInteger(nombre) || nombre < 1) {
+      fieldErrors.participants = 'Indiquez un nombre entier de participants.'
+    } else if (stage.remainingPlaces != null && nombre > stage.remainingPlaces) {
+      fieldErrors.participants = 'Le nombre de participants dépasse les places disponibles.'
+    } else {
+      messageStage = 'Stage : ' + stage.title + ' (' + stage.slug + ')\nParticipants : ' + nombre + '\n\n' + message
+    }
   }
 
   if (!isMotif(motif) || Object.keys(fieldErrors).length > 0) {
@@ -139,7 +156,7 @@ async function valider(formData: FormData): Promise<
       email,
       motif,
       destination,
-      message: destination ? TEXTE_ALERTE : message,
+      message: destination ? TEXTE_ALERTE : messageStage ?? message,
       optInMailing: motif !== 'destination' && lireOptIn(formData.get('optInMailing')),
     },
   }

@@ -49,11 +49,17 @@ export function ContactForm({
   defaultMotif,
   defaultMessage,
   defaultDestination,
+  stageSlug,
+  stageTitle,
+  maximumPlaces,
   destinations = [],
 }: {
   defaultMotif?: Motif
   defaultMessage?: string
   defaultDestination?: string
+  stageSlug?: string
+  stageTitle?: string
+  maximumPlaces?: number
   destinations?: DestinationOption[]
 }) {
   const [state, formAction, pending] = useActionState(submitContactAction, null)
@@ -61,12 +67,14 @@ export function ContactForm({
   const fieldErrors = state && !state.ok ? state.fieldErrors : undefined
   const formError = state && !state.ok ? state.error : undefined
 
-  if (suivreDestination && state?.ok) {
+  if (state?.ok && (suivreDestination || stageSlug)) {
     return (
       <div className="contact-form contact-confirmation" role="status">
         <strong>Votre demande est enregistrée.</strong>
-        <p>Nous vous préviendrons par e-mail quand des dates seront annoncées pour cette destination.</p>
-        <Link className="text-link" href="/programme#destinations">Voir les autres destinations</Link>
+        <p>{suivreDestination
+          ? 'Nous vous préviendrons par e-mail quand des dates seront annoncées pour cette destination.'
+          : 'L’équipe Nomad vous répondra pour confirmer la disponibilité de vos places.'}</p>
+        <Link className="text-link" href={suivreDestination ? "/programme#destinations" : "/programme#prochains-departs"}>{suivreDestination ? 'Voir les autres destinations' : 'Revenir aux stages'}</Link>
       </div>
     )
   }
@@ -81,6 +89,7 @@ export function ContactForm({
     >
       <PotDeMiel />
       {suivreDestination ? <input type="hidden" name="motif" value="destination" /> : null}
+      {stageSlug ? <input type="hidden" name="stage" value={stageSlug} /> : null}
       {state?.ok ? (
         <p
           role="status"
@@ -171,29 +180,44 @@ export function ContactForm({
           </div>
         ) : (
           <>
-            <div className="grid gap-2">
-              <label className="font-semibold text-brand-green" htmlFor="motif">
-                Motif
-              </label>
-              <select
-                id="motif"
-                name="motif"
-                required
-                aria-required="true"
-                defaultValue={defaultMotif ?? ''}
-                aria-invalid={fieldErrors?.motif ? true : undefined}
-                aria-describedby={fieldErrors?.motif ? 'motif-erreur' : undefined}
-                className={inputClass}
-              >
-                <option value="">Choisir un motif</option>
-                {MOTIFS.filter((motif) => motif !== 'destination').map((motif) => (
-                  <option key={motif} value={motif}>
-                    {MOTIF_LABELS[motif]}
-                  </option>
-                ))}
-              </select>
-              <ErreurChamp id="motif-erreur" message={fieldErrors?.motif} />
-            </div>
+            {stageSlug ? (
+              <div className="grid gap-2">
+                <input type="hidden" name="motif" value="stage" />
+                <p className="font-semibold">{stageTitle}</p>
+                <label className="font-semibold" htmlFor="participants">Nombre de participants</label>
+                <input
+                  id="participants" name="participants" type="number" min={1} step={1}
+                  max={maximumPlaces} defaultValue={1} required className={inputClass}
+                  aria-invalid={fieldErrors?.participants ? true : undefined}
+                  aria-describedby={fieldErrors?.participants ? "participants-erreur" : undefined}
+                />
+                <ErreurChamp id="participants-erreur" message={fieldErrors?.participants} />
+              </div>
+            ) : (
+              <div className="grid gap-2">
+                <label className="font-semibold text-brand-green" htmlFor="motif">
+                  Motif
+                </label>
+                <select
+                  id="motif"
+                  name="motif"
+                  required
+                  aria-required="true"
+                  defaultValue={defaultMotif ?? ''}
+                  aria-invalid={fieldErrors?.motif ? true : undefined}
+                  aria-describedby={fieldErrors?.motif ? 'motif-erreur' : undefined}
+                  className={inputClass}
+                >
+                  <option value="">Choisir un motif</option>
+                  {MOTIFS.filter((motif) => motif !== 'destination').map((motif) => (
+                    <option key={motif} value={motif}>
+                      {MOTIF_LABELS[motif]}
+                    </option>
+                  ))}
+                </select>
+                <ErreurChamp id="motif-erreur" message={fieldErrors?.motif} />
+              </div>
+            )}
 
             <div className="grid gap-2">
               <label className="font-semibold text-brand-green" htmlFor="message">
@@ -247,7 +271,7 @@ export function ContactForm({
           type="submit"
           disabled={pending}
         >
-          {pending ? 'Envoi en cours' : suivreDestination ? 'Tenez-moi au courant' : 'Envoyer mon message'}
+          {pending ? 'Envoi en cours' : suivreDestination ? 'Tenez-moi au courant' : stageSlug ? 'Envoyer ma demande' : 'Envoyer mon message'}
         </button>
       </div>
     </form>

@@ -8,7 +8,7 @@ const navigation = [
   { href: '/concept', label: 'Le concept' },
   { href: '/programme', label: 'Nos stages' },
   { href: '/contact', label: 'Nous contacter' },
-  { href: '/confidentialite', label: 'Confidentialité' },
+  { href: '/confidentialite', label: 'Mentions légales et confidentialité' },
 ]
 
 function whatsappHref(value: string): string | null {

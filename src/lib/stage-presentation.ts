@@ -20,6 +20,12 @@ export function stagePhoto(stage: StagePublic) {
   return stage.photo ?? { src: countryCourt(stage.country)?.src ?? '/nomad/stages-marbella.webp', alt: '' }
 }
 
+export function stageAvailability(remaining: number | undefined): string | null {
+  if (remaining == null || remaining > 5) return null
+  if (remaining === 0) return 'Complet'
+  return remaining === 1 ? 'Il reste 1 place' : 'Il reste ' + remaining + ' places'
+}
+
 export function stageLink(slug: string) {
   return `/programme/${encodeURIComponent(slug)}#fiche-stage`
 }

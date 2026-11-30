@@ -23,6 +23,7 @@ export type StagePublic = {
   notIncluded?: string[]
   photo?: StagePhoto
   gallery?: StagePhoto[]
+  remainingPlaces?: number
   price: number | null
   currency: string
   priceNote: string | null
@@ -92,6 +93,7 @@ export async function getPublishedStages(): Promise<StagePublic[]> {
         const photo = photoPublique(media)
         return photo ? [photo] : []
       }),
+      remainingPlaces: stage.capacity == null ? undefined : Math.max(0, stage.capacity - (stage.confirmedPlaces ?? 0)),
       price: typeof stage.price === 'number' ? stage.price : null,
       currency: stage.currency || 'EUR',
       priceNote:
