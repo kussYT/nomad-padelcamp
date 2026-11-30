@@ -1,9 +1,10 @@
 import type { StagePublic } from '@/lib/stages'
 
-const courts: Record<string, { src: string; region: string }> = {
+const courts: Record<string, { src: string; region?: string }> = {
   france: { src: '/nomad/france-court-cassis.webp', region: 'Provence' },
   maroc: { src: '/nomad/maroc-court.webp', region: 'Région de Marrakech' },
   espagne: { src: '/nomad/espagne-court.webp', region: 'Costa del Sol' },
+  portugal: { src: '/nomad/portugal-court.webp' },
   senegal: { src: '/nomad/senegal-court-saly.webp', region: 'Petite Côte' },
 }
 

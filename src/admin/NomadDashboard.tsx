@@ -86,6 +86,13 @@ export function NomadDashboard() {
           </section>
         ))}
       </div>
+      <section className="nomad-admin-section" aria-labelledby="nomad-admin-newsletter">
+        <h2 id="nomad-admin-newsletter">Préparer une newsletter</h2>
+        <p>Utilisez un export récent des abonnements actifs et conservez un lien de désinscription dans chaque envoi.</p>
+        <Link className="nomad-admin-action" href="/api/inscriptions-export?campagne=1" prefetch={false} download>
+          Télécharger les abonnements actifs
+        </Link>
+      </section>
     </main>
   )
 }

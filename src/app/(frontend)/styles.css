@@ -849,42 +849,42 @@ h4 {
   font-display: swap;
 }
 
-#contenu:has(> :is(.nomad-home, .nomad-concept, .nomad-inner-page)) + .nomad-footer {
+.nomad-footer {
   background: #f5eee1;
   color: #17382a;
   padding: clamp(1.6rem, 4vw, 3rem) clamp(1.15rem, 5vw, 5rem);
 }
-#contenu:has(> :is(.nomad-home, .nomad-concept, .nomad-inner-page)) + .nomad-footer .footer-inner {
+.nomad-footer .footer-inner {
   width: min(82rem, 100%);
   grid-template-columns: minmax(0, 1fr);
   gap: 1.1rem 3rem;
 }
-#contenu:has(> :is(.nomad-home, .nomad-concept, .nomad-inner-page)) + .nomad-footer .footer-name { display: none; }
-#contenu:has(> :is(.nomad-home, .nomad-concept, .nomad-inner-page)) + .nomad-footer .home-footer-logo { display: inline-flex; }
+
+.nomad-footer .home-footer-logo { display: inline-flex; }
 .home-footer-logo img { width: 10rem; height: auto; }
-#contenu:has(> :is(.nomad-home, .nomad-concept, .nomad-inner-page)) + .nomad-footer nav ul {
+.nomad-footer nav ul {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 0.9rem;
   border-top: 1px solid #cfc5ad;
   padding-top: 0.45rem;
 }
-#contenu:has(> :is(.nomad-home, .nomad-concept, .nomad-inner-page)) + .nomad-footer nav a {
+.nomad-footer nav a {
   font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
 }
-#contenu:has(> :is(.nomad-home, .nomad-concept, .nomad-inner-page)) + .nomad-footer nav a:hover { text-decoration: underline; }
+.nomad-footer nav a:hover { text-decoration: underline; }
 
 @media (min-width: 850px) {
-  #contenu:has(> :is(.nomad-home, .nomad-concept, .nomad-inner-page)) + .nomad-footer .footer-inner {
+  .nomad-footer .footer-inner {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     align-items: center;
   }
-  #contenu:has(> :is(.nomad-home, .nomad-concept, .nomad-inner-page)) + .nomad-footer .footer-inner:has(.footer-coords) {
+  .nomad-footer .footer-inner:has(.footer-coords) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
   }
-  #contenu:has(> :is(.nomad-home, .nomad-concept, .nomad-inner-page)) + .nomad-footer nav ul {
+  .nomad-footer nav ul {
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 1.3rem;
@@ -892,3 +892,20 @@ h4 {
     padding: 0;
   }
 }
+
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1.2rem;
+  width: min(82rem, 100%);
+  margin: 1.2rem auto 0;
+  padding-top: 0.4rem;
+  border-top: 1px solid #cfc5ad;
+}
+
+.footer-legal a { font-size: 0.85rem; font-weight: 600; text-underline-offset: 0.18em; }
+.footer-credit { margin: 0; padding-block: 0.45rem; font-size: 0.85rem; color: #40574c; }
+.footer-credit strong { color: #17382a; font-weight: 750; }
+.footer-coords a { overflow-wrap: anywhere; }

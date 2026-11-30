@@ -34,6 +34,9 @@ export const Coordonnees: GlobalConfig = {
       name: 'telephone',
       label: 'Téléphone',
       type: 'text',
+      access: {
+        read: ({ req, siblingData }) => Boolean(req.user) || siblingData?.telephonePublie === true,
+      },
     },
     {
       name: 'telephonePublie',

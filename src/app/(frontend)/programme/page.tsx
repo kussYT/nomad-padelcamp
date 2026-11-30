@@ -3,6 +3,7 @@ import Link from 'next/link'
 
 import { DestinationList } from '@/components/DestinationList'
 import { Hero } from '@/components/Hero'
+import { Newsletter } from '@/components/Newsletter'
 import { StageList } from '@/components/StageList'
 import { SurMesure } from '@/components/SurMesure'
 import { getPublishedDestinations, getSiteContent } from '@/lib/site'
@@ -80,6 +81,7 @@ export default async function ProgrammePage({
         texte={textes.surMesureTexte}
         libelle={textes.surMesureCta}
       />
+      <Newsletter />
     </div>
   )
 }

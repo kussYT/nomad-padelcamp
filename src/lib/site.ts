@@ -1,5 +1,6 @@
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
+import { cache } from 'react'
 
 import { destinationsDeSecours, siteContentParDefaut } from './contenu-defaut'
 
@@ -209,7 +210,7 @@ async function payloadPublic() {
  * et coordonnées publiées (vides restent vides, hors repli e-mail / WhatsApp).
  * Ne jette pas : en cas d’échec, textes par défaut et coordonnées d’environnement.
  */
-export async function getSiteContent(): Promise<SiteContent> {
+export const getSiteContent = cache(async (): Promise<SiteContent> => {
   try {
     const payload = await payloadPublic()
     const [site, coordonnees] = await Promise.all([
@@ -231,7 +232,7 @@ export async function getSiteContent(): Promise<SiteContent> {
   } catch {
     return siteContentParDefaut()
   }
-}
+})
 
 export async function getPublishedDestinations(): Promise<DestinationPublique[]> {
   try {

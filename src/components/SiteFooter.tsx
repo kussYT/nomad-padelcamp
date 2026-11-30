@@ -2,13 +2,13 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { getSiteContent } from '@/lib/site'
+import { newsletterDisponible } from '@/lib/mailing'
 
 const navigation = [
   { href: '/', label: 'Accueil' },
   { href: '/concept', label: 'Le concept' },
   { href: '/programme', label: 'Nos stages' },
   { href: '/contact', label: 'Nous contacter' },
-  { href: '/confidentialite', label: 'Mentions légales et confidentialité' },
 ]
 
 function whatsappHref(value: string): string | null {
@@ -30,7 +30,6 @@ export async function SiteFooter() {
     <footer className="nomad-footer">
       <div className="footer-inner">
         <div>
-          <p className="footer-name">Nomad Padel Camp</p>
           <Link href="/" className="home-footer-logo" aria-label="Nomad Padel Camp, accueil">
             <Image src="/nomad/logo.webp" width={1126} height={420} sizes="180px" alt="" />
           </Link>
@@ -43,6 +42,7 @@ export async function SiteFooter() {
                 <Link href={item.href}>{item.label}</Link>
               </li>
             ))}
+            {newsletterDisponible() ? <li><Link href="/#newsletter">Newsletter</Link></li> : null}
           </ul>
         </nav>
         {hasCoords ? (
@@ -65,6 +65,10 @@ export async function SiteFooter() {
             ) : null}
           </div>
         ) : null}
+      </div>
+      <div className="footer-legal">
+        <Link href="/confidentialite">Mentions légales et confidentialité</Link>
+        <p className="footer-credit">Réalisé par <strong>VersaTech</strong></p>
       </div>
     </footer>
   )

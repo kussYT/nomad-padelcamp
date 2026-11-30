@@ -6,6 +6,7 @@ import { ContactForm } from '@/components/ContactForm'
 import { Hero } from '@/components/Hero'
 import { isMotif } from '@/lib/contact-fields'
 import { destinationOption, optionsDestinations } from '@/lib/destination-interest'
+import { newsletterDisponible } from '@/lib/mailing'
 import { getPublishedDestinations, getSiteContent } from '@/lib/site'
 import { countryCourt } from '@/lib/stage-presentation'
 import { getVisibleStages } from '@/lib/stages'
@@ -116,6 +117,7 @@ export default async function ContactPage({
               stageSlug={stage?.slug}
               stageTitle={stage?.title}
               maximumPlaces={stage?.remainingPlaces}
+              newsletter={newsletterDisponible()}
               defaultMessage={stage ? `Bonjour, je souhaite participer au stage « ${stage.title} ».` : undefined}
             />
           )}

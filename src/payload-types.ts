@@ -324,7 +324,7 @@ export interface Message {
   createdAt: string;
 }
 /**
- * Personnes ayant demandé à recevoir les actualités de Nomad Padel Camp.
+ * Abonnements aux actualités. Pour préparer un envoi, utilisez le fichier des abonnements actifs sur le tableau de bord.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "inscriptions".

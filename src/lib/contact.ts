@@ -6,16 +6,16 @@ import { getPayload, type Payload } from 'payload'
 
 import { emailValide, isMotif, MOTIF_LABELS, type ContactFieldErrors, type Motif } from '@/lib/contact-fields'
 import { optionsDestinations } from '@/lib/destination-interest'
+import { clientDerriereProxy, limiteFormulaire } from '@/lib/form-rate-limit'
 import {
-  creerJetonDesinscription,
-  enregistrerInscriptionMailing,
-  normaliserEmail,
+  demanderConfirmationMailing,
+  newsletterDisponible,
 } from '@/lib/mailing'
 import { getPublishedDestinations } from '@/lib/site'
 import { getVisibleStages } from '@/lib/stages'
 
 export type ContactResult =
-  | { ok: true; notification: 'envoyee' | 'echec' }
+  | { ok: true; notification: 'envoyee' | 'echec'; newsletter?: 'a-confirmer' | 'echec' }
   | {
       ok: false
       error: string
@@ -33,15 +33,7 @@ type ContactInput = {
   optInMailing: boolean
 }
 
-const RATE_WINDOW_MS = 10 * 60 * 1000
-const RATE_MAX = 5
-
-/**
- * Compteur anti-spam local au processus Node.
- * Il n’est pas partagé entre instances et repart à zéro au redémarrage.
- * Clé : première adresse de x-forwarded-for, sinon « inconnu » (tous les appels sans en-tête partagent le même quota).
- */
-const soumissionsParIp = new Map<string, number[]>()
+const autoriserSoumission = limiteFormulaire(5, 10 * 60 * 1000)
 
 function lireTexte(value: FormDataEntryValue | null): string {
   return typeof value === 'string' ? value.trim() : ''
@@ -64,30 +56,6 @@ function lireOptIn(value: FormDataEntryValue | null): boolean {
 function potDeMielRempli(value: FormDataEntryValue | null): boolean {
   if (value === null) return false
   if (typeof value === 'string') return value.trim().length > 0
-  return true
-}
-
-function adresseClient(forwardedFor: string | null): string {
-  const first = forwardedFor?.split(',')[0]?.trim()
-  return first || 'inconnu'
-}
-
-function autoriserSoumission(ip: string): boolean {
-  const now = Date.now()
-  const recent = (soumissionsParIp.get(ip) ?? []).filter((ts) => now - ts < RATE_WINDOW_MS)
-  if (soumissionsParIp.size > 500) {
-    for (const [key, stamps] of soumissionsParIp) {
-      const encore = stamps.filter((ts) => now - ts < RATE_WINDOW_MS)
-      if (encore.length === 0) soumissionsParIp.delete(key)
-      else soumissionsParIp.set(key, encore)
-    }
-  }
-  if (recent.length >= RATE_MAX) {
-    soumissionsParIp.set(ip, recent)
-    return false
-  }
-  recent.push(now)
-  soumissionsParIp.set(ip, recent)
   return true
 }
 
@@ -157,19 +125,9 @@ async function valider(formData: FormData): Promise<
       motif,
       destination,
       message: destination ? TEXTE_ALERTE : messageStage ?? message,
-      optInMailing: motif !== 'destination' && lireOptIn(formData.get('optInMailing')),
+      optInMailing: motif !== 'destination' && newsletterDisponible() && lireOptIn(formData.get('optInMailing')),
     },
   }
-}
-
-function tronquerErreur(error: unknown): string {
-  const raw = error instanceof Error ? error.message : 'Erreur inattendue'
-  const cleaned = raw
-    .replace(/\s+/g, ' ')
-    .replace(/postgres:\/\/\S+/gi, '[connexion masquée]')
-    .replace(/(pass(?:word)?|secret|token)=([^\s]+)/gi, '$1=[masqué]')
-    .trim()
-  return (cleaned || 'Erreur inattendue').slice(0, 500)
 }
 
 function combinerNotes(parts: Array<string | null>): string | null {
@@ -185,29 +143,6 @@ function destinataireNotification(): string | null {
   return contact || null
 }
 
-function origineSite(): string | null {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim()
-  if (!raw) return null
-  try {
-    const url = new URL(raw)
-    if (url.protocol !== 'http:' && url.protocol !== 'https:') return null
-    return url.origin
-  } catch {
-    return null
-  }
-}
-
-function lienDesinscriptionInterne(email: string): string | null {
-  const origin = origineSite()
-  if (!origin) return null
-  try {
-    const token = creerJetonDesinscription(email)
-    return `${origin}/desinscription?token=${encodeURIComponent(token)}`
-  } catch {
-    return null
-  }
-}
-
 function adaptateurEmailPret(payload: Payload): boolean {
   const email = payload.email
   if (!email?.sendEmail) return false
@@ -216,7 +151,7 @@ function adaptateurEmailPret(payload: Payload): boolean {
   return true
 }
 
-function corpsNotification(input: ContactInput, lien: string | null): string {
+function corpsNotification(input: ContactInput): string {
   const lines = [
     input.destination
       ? 'Nouvelle demande d’alerte destination Nomad Padel Camp.'
@@ -225,16 +160,12 @@ function corpsNotification(input: ContactInput, lien: string | null): string {
     `Nom : ${input.nom}`,
     `E-mail : ${input.email}`,
     `Motif : ${MOTIF_LABELS[input.motif]} (${input.motif})`,
-    `Actualités des stages : ${input.optInMailing ? 'oui' : 'non'}`,
+    `Confirmation newsletter demandée : ${input.optInMailing ? 'oui' : 'non'}`,
     '',
     ...(input.destination ? ['Destination : ' + input.destination, ''] : []),
     'Message :',
     input.message,
   ]
-
-  if (input.optInMailing && lien) {
-    lines.push('', 'Lien de désinscription, pour usage interne uniquement :', lien)
-  }
 
   return lines.join('\n')
 }
@@ -258,18 +189,18 @@ async function notifier(
     }
   }
 
-  const lien = input.optInMailing ? lienDesinscriptionInterne(normaliserEmail(input.email)) : null
   const subject = `Contact Nomad — ${MOTIF_LABELS[input.motif]} — ${input.nom.replace(/[\r\n]+/g, ' ')}`
 
   try {
     await payload.sendEmail({
       to,
+      replyTo: input.email,
       subject,
-      text: corpsNotification(input, lien),
+      text: corpsNotification(input),
     })
     return { statut: 'envoye', erreur: null }
-  } catch (error) {
-    return { statut: 'echec', erreur: `Notification : ${tronquerErreur(error)}` }
+  } catch {
+    return { statut: 'echec', erreur: 'Le serveur de messagerie a refusé la notification.' }
   }
 }
 
@@ -279,8 +210,7 @@ export async function submitContact(formData: FormData): Promise<ContactResult> 
     return { ok: true, notification: 'envoyee' }
   }
 
-  const headerList = await headers()
-  const ip = adresseClient(headerList.get('x-forwarded-for'))
+  const ip = clientDerriereProxy(await headers())
   // Hors pot de miel, chaque soumission compte, y compris une saisie ensuite refusée.
   if (!autoriserSoumission(ip)) {
     return {
@@ -315,8 +245,8 @@ export async function submitContact(formData: FormData): Promise<ContactResult> 
       },
     })
     messageId = created.id
-  } catch (error) {
-    console.error(`Enregistrement du message de contact impossible : ${tronquerErreur(error)}`)
+  } catch {
+    console.error('Enregistrement du message de contact impossible')
     return {
       ok: false,
       error: 'Votre message n’a pas pu être enregistré. Réessayez dans un instant.',
@@ -326,9 +256,9 @@ export async function submitContact(formData: FormData): Promise<ContactResult> 
   let noteInscription: string | null = null
   if (input.optInMailing) {
     try {
-      await enregistrerInscriptionMailing(payload, input.email)
-    } catch (error) {
-      noteInscription = `Inscription mailing : ${tronquerErreur(error)}`
+      await demanderConfirmationMailing(payload, input.email, 'formulaire-contact-v1')
+    } catch {
+      noteInscription = 'Le lien de confirmation de la newsletter n’a pas été envoyé.'
       payload.logger.error('Inscription mailing non enregistrée après un message de contact')
     }
   }
@@ -348,13 +278,14 @@ export async function submitContact(formData: FormData): Promise<ContactResult> 
         notificationErreur: combinerNotes([noteInscription, notification.erreur]),
       },
     })
-  } catch (error) {
-    payload.logger.error(`Statut de notification non mis à jour : ${tronquerErreur(error)}`)
+  } catch {
+    payload.logger.error('Statut de notification non mis à jour')
   }
 
   return {
     ok: true,
     notification: notification.statut === 'envoye' ? 'envoyee' : 'echec',
+    newsletter: input.optInMailing ? noteInscription ? 'echec' : 'a-confirmer' : undefined,
   }
 }
 

@@ -15,3 +15,19 @@ Le relevé authentifié du 30 novembre ne contient aucune destination ni aucun s
 3. Intégrer les informations juridiques confirmées de l’éditeur et de l’hébergeur, la notice de données personnelles et les coordonnées Nomad validées. Vérifier le formulaire, ses notifications et le parcours d’alerte séparé de l’inscription aux actualités.
 4. Déployer une recette isolée avec le contenu actuel sauvegardé, puis vérifier les quatre pages, les images et les liens sur mobile et ordinateur. Vérifier le compte de Loïc et sa capacité à modifier une fiche sans altérer le reste.
 5. Après validation de Loïc, migrer le contenu et les médias vers l’environnement de production, vérifier HTTPS, et préparer le retour vers la page d’attente en cas d’incident. Basculer le domaine principal et son www vers la V1. Conserver les entrées de messagerie et l’aperçu privé.
+
+## Newsletter et données personnelles
+
+- Renseigner les variables `NOMAD_LEGAL_*` et `NOMAD_PRIVACY_*` avec Loïc. Confirmer l’identité de l’éditeur, ses mentions d’immatriculation, l’hébergeur et le contact pour les droits. Documenter aussi la localisation, les éventuels transferts et les conditions de traitement du VPS, de la messagerie, des sauvegardes et de l’outil de campagne. Compléter la notice en fonction des prestataires retenus.
+- Fixer et appliquer les durées pour les demandes sans suite et les alertes, puis renseigner les durées en mois. Réviser régulièrement les données dans Messages, Inscriptions, la boîte de notification et les copies d’export. Traiter les demandes de retrait, d’accès ou d’effacement également dans les outils tiers et définir la durée de rotation des sauvegardes.
+- Après validation des mentions, configurer le SMTP, l’origine publique HTTPS et `NOMAD_NEWSLETTER_ENABLED=true`. Tester la confirmation, la désinscription, le SPF, le DKIM et le DMARC. Toute inscription publique récente demande une confirmation par e-mail. Vérifier les sources des anciens inscrits avant de les inclure dans une campagne.
+- Depuis le tableau de bord Payload, télécharger les abonnements actifs juste avant chaque campagne. Le CSV contient l’adresse et son lien de désinscription individuel, et écarte les désinscriptions et les consentements de plus de trois ans. Inclure un lien fonctionnel dans chaque envoi et répercuter les désinscriptions de l’outil d’envoi dans Payload. Supprimer les copies de travail après utilisation. Payload ne réalise pas les envois groupés.
+- Configurer des comptes nominatifs et limiter les accès aux personnes autorisées. Payload donne actuellement les mêmes droits à tous les comptes, y compris la gestion des utilisateurs et l’export. Vérifier l’absence de traceurs non essentiels sur l’hébergement final avant ouverture.
+- Maintenir le serveur Next derrière un proxy qui contrôle `X-Forwarded-For`. Limiter la journalisation des paramètres d’URL des parcours de confirmation et de désinscription. Le limiteur des formulaires est local au processus Node.
+
+Références CNIL
+
+- [Information des personnes](https://www.cnil.fr/fr/informer-les-personnes)
+- [Prospection par voie électronique](https://www.cnil.fr/fr/communication-electronique-quelles-regles)
+- [Référentiel de gestion des activités commerciales](https://www.cnil.fr/sites/cnil/files/atoms/files/referentiel_traitements-donnees-caractere-personnel_gestion-activites-commerciales.pdf)
+- [Cookies et traceurs](https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi)
