@@ -69,9 +69,10 @@ export function DestinationList({
                   <Link
                     className="dest-follow"
                     href={'/contact?motif=destination&destination=' + encodeURIComponent(follow.value) + '#formulaire'}
-                    aria-label={followLabel + ' · ' + follow.label}
                   >
-                    {followLabel}
+                    <span className="dest-follow-label">{followLabel}</span>
+                    {feature ? <span className="dest-follow-compact">M’alerter</span> : null}
+                    <span className="sr-only"> · {follow.label}</span>
                   </Link>
                 ) : null}
               </div>

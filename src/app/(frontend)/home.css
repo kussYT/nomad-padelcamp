@@ -167,6 +167,7 @@
 }
 .home-destination-grid .dest-follow::after { content: ''; position: absolute; inset: 0; }
 .home-destination-grid .dest-follow:focus-visible { outline-color: #ffcf00; }
+.home-destination-grid .dest-follow-compact { display: none; }
 
 .home-experience {
   position: relative;
@@ -280,6 +281,20 @@
 
 @media (max-width: 360px) {
   .home-destination-grid { grid-template-columns: 1fr; }
+}
+
+@media (361px <= width <= 560px) {
+  .home-destination-grid .dest-card:not(:first-child, :last-child:nth-child(even)) {
+    padding: 0.65rem 0.75rem 0.5rem;
+
+    h3 { font-size: 1.16rem; line-height: 1.05; }
+    .dest-region { margin-top: 0.16rem; font-size: 0.78rem; }
+    .dest-actions { gap: 0.1rem 0.5rem; margin-top: 0.15rem; }
+    .dest-status { padding: 0.2rem 0.45rem; font-size: 0.75rem; }
+    .dest-follow { font-size: 0.78rem; }
+    .dest-follow-label { display: none; }
+    .dest-follow-compact { display: inline; }
+  }
 }
 
 @media (min-width: 850px) {
