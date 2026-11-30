@@ -109,7 +109,7 @@ export const destinationsDeSecours = [
   { nom: 'France', pays: 'France', accroche: 'À venir' },
   { nom: 'Maroc', pays: 'Maroc', accroche: 'À venir' },
   { nom: 'Espagne', pays: 'Espagne', accroche: 'À venir' },
-  { nom: 'Sénégal', pays: 'Sénégal', accroche: 'À venir' },
+  { nom: 'Portugal', pays: 'Portugal', accroche: 'À venir' },
 ] as const
 
 function variableEnvironnement(nom: 'NOMAD_CONTACT_EMAIL' | 'NOMAD_WHATSAPP_NUMBER'): string {

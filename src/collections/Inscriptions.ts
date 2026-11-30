@@ -13,7 +13,7 @@ export const Inscriptions: CollectionConfig = {
     defaultColumns: ['email', 'statut', 'dateConsentement', 'source'],
     group: 'Les contacts',
     hideAPIURL: true,
-    description: 'Personnes ayant demandé à recevoir les actualités de Nomad Padel Camp.',
+    description: 'Abonnements aux actualités. Pour préparer un envoi, utilisez le fichier des abonnements actifs sur le tableau de bord.',
   },
   defaultSort: 'email',
   access: {

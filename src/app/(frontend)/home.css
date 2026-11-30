@@ -153,6 +153,20 @@
 
 .home-destination-grid .dest-card .dest-region { font-size: 0.9rem; }
 .home-destination-grid .dest-card .dest-status { border-radius: 0.2rem; }
+.home-destination-grid .dest-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.65rem; margin-top: 0.45rem; }
+.home-destination-grid .dest-actions .dest-status { margin: 0; }
+.home-destination-grid .dest-follow {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: #fff9eb;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.home-destination-grid .dest-follow::after { content: ''; position: absolute; inset: 0; }
+.home-destination-grid .dest-follow:focus-visible { outline-color: #ffcf00; }
 
 .home-experience {
   position: relative;

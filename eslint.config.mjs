@@ -24,5 +24,5 @@ export default defineConfig([
       ],
     },
   },
-  globalIgnores(['.next/**', 'src/payload-types.ts', 'src/payload-generated-schema.ts']),
+  globalIgnores(['.next/**', 'test-results/**', 'playwright-report/**', 'src/payload-types.ts', 'src/payload-generated-schema.ts']),
 ])

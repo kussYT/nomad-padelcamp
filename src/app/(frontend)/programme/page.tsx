@@ -3,6 +3,7 @@ import Link from 'next/link'
 
 import { DestinationList } from '@/components/DestinationList'
 import { Hero } from '@/components/Hero'
+import { Newsletter } from '@/components/Newsletter'
 import { StageList } from '@/components/StageList'
 import { SurMesure } from '@/components/SurMesure'
 import { getPublishedDestinations, getSiteContent } from '@/lib/site'
@@ -34,7 +35,6 @@ export default async function ProgrammePage({
   const matchingStages = destination ? stages.filter((stage) => countryKey(stage.country) === destination) : []
   const filteredCountry = matchingStages[0]?.country
   const stagesAffiches = filteredCountry ? matchingStages : stages
-  const heading = isDemo ? 'Exemples de stages' : textes.departsTitre
   const aDesDeparts = stagesAffiches.length > 0
   const paysAvecStages = new Set(stages.map((stage) => countryKey(stage.country)))
   const proposeAlertes = isDemo || destinations.some(({ pays }) => !paysAvecStages.has(countryKey(pays)))
@@ -61,7 +61,7 @@ export default async function ProgrammePage({
       <section className="stages-departs" aria-labelledby="prochains-departs">
         <div className="inner-page-wrap">
           <div className="stages-departs-heading">
-            <h2 id="prochains-departs">{filteredCountry ? `Stages · ${filteredCountry}` : heading}</h2>
+            <h2 id="prochains-departs">{filteredCountry ? `Stages · ${filteredCountry}` : textes.departsTitre}</h2>
             {filteredCountry ? (
               <Link className="text-link" href="/programme#prochains-departs">Tous les stages</Link>
             ) : aDesDeparts && textes.noteDepart ? <p>{textes.noteDepart}</p> : null}
@@ -81,6 +81,7 @@ export default async function ProgrammePage({
         texte={textes.surMesureTexte}
         libelle={textes.surMesureCta}
       />
+      <Newsletter />
     </div>
   )
 }

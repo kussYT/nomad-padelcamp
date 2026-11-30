@@ -41,6 +41,7 @@ export function SiteHeader() {
             width={1126}
             height={420}
             className="nomad-logo"
+            sizes="(max-width: 760px) 155px, 180px"
             loading="eager"
           />
         </Link>

@@ -10,7 +10,7 @@ export const MOTIF_LABELS: Record<Motif, string> = {
   destination: 'Alerte destination',
 }
 
-export type ContactFieldErrors = Partial<Record<'nom' | 'email' | 'motif' | 'message' | 'destination', string>>
+export type ContactFieldErrors = Partial<Record<'nom' | 'email' | 'motif' | 'message' | 'destination' | 'participants', string>>
 
 export function isMotif(value: string): value is Motif {
   return (MOTIFS as readonly string[]).includes(value)

@@ -234,6 +234,14 @@ export interface Stage {
       }[]
     | null;
   /**
+   * Laissez vide pour masquer le décompte de ce stage.
+   */
+  capacity?: number | null;
+  /**
+   * Comptez ici uniquement les places que vous avez confirmées aux participants.
+   */
+  confirmedPlaces?: number | null;
+  /**
    * Laisser vide tant que le tarif n’est pas validé.
    */
   price?: number | null;
@@ -316,7 +324,7 @@ export interface Message {
   createdAt: string;
 }
 /**
- * Personnes ayant demandé à recevoir les actualités de Nomad Padel Camp.
+ * Abonnements aux actualités. Pour préparer un envoi, utilisez le fichier des abonnements actifs sur le tableau de bord.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "inscriptions".
@@ -591,6 +599,8 @@ export interface StagesSelect<T extends boolean = true> {
         item?: T;
         id?: T;
       };
+  capacity?: T;
+  confirmedPlaces?: T;
   price?: T;
   currency?: T;
   priceNote?: T;

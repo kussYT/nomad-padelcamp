@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useActionState } from 'react'
+import { useActionState, useState } from 'react'
 
 import { MOTIF_LABELS, MOTIFS, type Motif } from '@/lib/contact-fields'
 import { submitContactAction } from '@/lib/contact'
@@ -49,24 +49,47 @@ export function ContactForm({
   defaultMotif,
   defaultMessage,
   defaultDestination,
+  stageSlug,
+  stageTitle,
+  maximumPlaces,
+  newsletter = false,
   destinations = [],
 }: {
   defaultMotif?: Motif
   defaultMessage?: string
   defaultDestination?: string
+  stageSlug?: string
+  stageTitle?: string
+  maximumPlaces?: number
+  newsletter?: boolean
   destinations?: DestinationOption[]
 }) {
   const [state, formAction, pending] = useActionState(submitContactAction, null)
+  const [nom, setNom] = useState('')
+  const [email, setEmail] = useState('')
+  const [destination, setDestination] = useState(defaultDestination ?? '')
+  const [motif, setMotif] = useState<string>(defaultMotif ?? '')
+  const [participants, setParticipants] = useState('1')
+  const [message, setMessage] = useState(defaultMessage ?? '')
+  const [consentement, setConsentement] = useState(false)
   const suivreDestination = defaultMotif === 'destination'
   const fieldErrors = state && !state.ok ? state.fieldErrors : undefined
   const formError = state && !state.ok ? state.error : undefined
 
-  if (suivreDestination && state?.ok) {
+  if (state?.ok) {
     return (
       <div className="contact-form contact-confirmation" role="status">
         <strong>Votre demande est enregistrée.</strong>
-        <p>Nous vous préviendrons par e-mail quand des dates seront annoncées pour cette destination.</p>
-        <Link className="text-link" href="/programme#destinations">Voir les autres destinations</Link>
+        <p>{suivreDestination
+          ? 'Nous vous préviendrons par e-mail quand des dates seront annoncées pour cette destination.'
+          : stageSlug
+            ? 'L’équipe Nomad vous répondra pour confirmer la disponibilité de vos places.'
+            : 'L’équipe Nomad vous répondra dès que possible.'}</p>
+        {state.newsletter === 'a-confirmer' ? <p>Consultez aussi votre boîte mail pour confirmer votre inscription aux actualités.</p> : null}
+        {state.newsletter === 'echec' ? <p>Le lien d’inscription n’a pas pu être envoyé. <Link href="/#newsletter">Réessayez depuis la newsletter</Link>.</p> : null}
+        <Link className="text-link" href={suivreDestination ? '/programme#destinations' : '/programme#prochains-departs'}>
+          {suivreDestination ? 'Voir les autres destinations' : 'Voir les stages'}
+        </Link>
       </div>
     )
   }
@@ -76,19 +99,11 @@ export function ContactForm({
       action={formAction}
       className="contact-form relative"
       aria-label={suivreDestination ? 'Formulaire d’alerte destination' : 'Formulaire de contact'}
-      noValidate={!suivreDestination}
       aria-busy={pending}
     >
       <PotDeMiel />
       {suivreDestination ? <input type="hidden" name="motif" value="destination" /> : null}
-      {state?.ok ? (
-        <p
-          role="status"
-          className="mb-5 rounded-xl border border-brand-green/20 bg-white px-4 py-3 font-semibold text-brand-green"
-        >
-          Votre message est bien pris en compte. Nous vous répondrons dès que possible.
-        </p>
-      ) : null}
+      {stageSlug ? <input type="hidden" name="stage" value={stageSlug} /> : null}
       {formError ? (
         <p
           role="alert"
@@ -107,13 +122,15 @@ export function ContactForm({
         <div className="contact-identite">
           <div className="grid gap-2">
             <label className="font-semibold text-brand-green" htmlFor="nom">
-              Nom
+              Nom *
             </label>
             <input
               id="nom"
               name="nom"
               type="text"
               autoComplete="name"
+              value={nom}
+              onChange={(event) => setNom(event.target.value)}
               required
               aria-required="true"
               minLength={2}
@@ -127,13 +144,15 @@ export function ContactForm({
 
           <div className="grid gap-2">
             <label className="font-semibold text-brand-green" htmlFor="email">
-              E-mail
+              E-mail *
             </label>
             <input
               id="email"
               name="email"
               type="email"
               autoComplete="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
               required
               aria-required="true"
               maxLength={254}
@@ -148,13 +167,14 @@ export function ContactForm({
         {suivreDestination ? (
           <div className="grid gap-2">
             <label className="font-semibold text-brand-green" htmlFor="destination">
-              Destination
+              Destination *
             </label>
             <select
               id="destination"
               name="destination"
               required
-              defaultValue={defaultDestination ?? ''}
+              value={destination}
+              onChange={(event) => setDestination(event.target.value)}
               aria-invalid={fieldErrors?.destination ? true : undefined}
               aria-describedby={fieldErrors?.destination ? 'destination-aide destination-erreur' : 'destination-aide'}
               className={inputClass}
@@ -171,38 +191,56 @@ export function ContactForm({
           </div>
         ) : (
           <>
-            <div className="grid gap-2">
-              <label className="font-semibold text-brand-green" htmlFor="motif">
-                Motif
-              </label>
-              <select
-                id="motif"
-                name="motif"
-                required
-                aria-required="true"
-                defaultValue={defaultMotif ?? ''}
-                aria-invalid={fieldErrors?.motif ? true : undefined}
-                aria-describedby={fieldErrors?.motif ? 'motif-erreur' : undefined}
-                className={inputClass}
-              >
-                <option value="">Choisir un motif</option>
-                {MOTIFS.filter((motif) => motif !== 'destination').map((motif) => (
-                  <option key={motif} value={motif}>
-                    {MOTIF_LABELS[motif]}
-                  </option>
-                ))}
-              </select>
-              <ErreurChamp id="motif-erreur" message={fieldErrors?.motif} />
-            </div>
+            {stageSlug ? (
+              <div className="grid gap-2">
+                <input type="hidden" name="motif" value="stage" />
+                <p className="font-semibold">{stageTitle}</p>
+                <label className="font-semibold" htmlFor="participants">Nombre de participants *</label>
+                <input
+                  id="participants" name="participants" type="number" min={1} step={1}
+                  max={maximumPlaces} value={participants} onChange={(event) => setParticipants(event.target.value)}
+                  required className={inputClass}
+                  aria-invalid={fieldErrors?.participants ? true : undefined}
+                  aria-describedby={fieldErrors?.participants ? "participants-erreur" : undefined}
+                />
+                <ErreurChamp id="participants-erreur" message={fieldErrors?.participants} />
+              </div>
+            ) : (
+              <div className="grid gap-2">
+                <label className="font-semibold text-brand-green" htmlFor="motif">
+                  Motif *
+                </label>
+                <select
+                  id="motif"
+                  name="motif"
+                  required
+                  aria-required="true"
+                  value={motif}
+                  onChange={(event) => setMotif(event.target.value)}
+                  aria-invalid={fieldErrors?.motif ? true : undefined}
+                  aria-describedby={fieldErrors?.motif ? 'motif-erreur' : undefined}
+                  className={inputClass}
+                >
+                  <option value="">Choisir un motif</option>
+                  {MOTIFS.filter((motif) => motif !== 'destination').map((motif) => (
+                    <option key={motif} value={motif}>
+                      {MOTIF_LABELS[motif]}
+                    </option>
+                  ))}
+                </select>
+                <ErreurChamp id="motif-erreur" message={fieldErrors?.motif} />
+              </div>
+            )}
 
             <div className="grid gap-2">
               <label className="font-semibold text-brand-green" htmlFor="message">
-                Message
+                Message *
               </label>
               <textarea
                 id="message"
                 name="message"
-                defaultValue={defaultMessage}
+                value={message}
+                onChange={(event) => setMessage(event.target.value)}
                 required
                 aria-required="true"
                 minLength={10}
@@ -214,7 +252,7 @@ export function ContactForm({
               <ErreurChamp id="message-erreur" message={fieldErrors?.message} />
             </div>
 
-            <div className="grid gap-2">
+            {newsletter ? <div className="grid gap-2">
               <label
                 className="flex min-h-12 items-start gap-3 py-1 font-semibold text-brand-green"
                 htmlFor="optInMailing"
@@ -224,19 +262,25 @@ export function ContactForm({
                   name="optInMailing"
                   type="checkbox"
                   value="oui"
+                  checked={consentement}
+                  onChange={(event) => setConsentement(event.target.checked)}
                   className="mt-1 size-6 shrink-0"
                   aria-describedby="optin-aide"
                 />
                 <span>Je souhaite recevoir les actualités des stages.</span>
               </label>
               <p id="optin-aide" className="text-sm leading-6 text-brand-green/80">
-                Facultatif. Cette case est indépendante de l’envoi de votre message.
+                Facultatif. Confirmez ensuite par e-mail, indépendamment de votre demande.
               </p>
-            </div>
+            </div> : null}
           </>
         )}
 
         <p className="text-sm leading-6 text-brand-green">
+          Les champs marqués d’un astérisque sont obligatoires.{' '}
+          {suivreDestination
+            ? 'Votre nom et votre e-mail servent à traiter votre alerte. '
+            : 'Votre nom, votre e-mail et votre message servent à traiter votre demande. '}
           <Link className="font-semibold underline" href="/confidentialite">
             Notice de confidentialité
           </Link>
@@ -247,7 +291,7 @@ export function ContactForm({
           type="submit"
           disabled={pending}
         >
-          {pending ? 'Envoi en cours' : suivreDestination ? 'Tenez-moi au courant' : 'Envoyer mon message'}
+          {pending ? 'Envoi en cours' : suivreDestination ? 'Tenez-moi au courant' : stageSlug ? 'Envoyer ma demande' : 'Envoyer mon message'}
         </button>
       </div>
     </form>

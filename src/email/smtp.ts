@@ -13,7 +13,7 @@ import type { EmailAdapter } from 'payload'
  * `skipVerify` évite une connexion SMTP au démarrage. Rien n’est envoyé
  * tant qu’un autre chantier n’appelle pas `sendEmail`.
  */
-export function adaptateurEmail(): Promise<EmailAdapter> | undefined {
+function configurationSmtp() {
   const host = process.env.SMTP_HOST?.trim()
   const portBrut = process.env.SMTP_PORT?.trim()
   const user = process.env.SMTP_USER?.trim()
@@ -25,9 +25,21 @@ export function adaptateurEmail(): Promise<EmailAdapter> | undefined {
   }
 
   const port = Number(portBrut)
-  if (!Number.isInteger(port) || port <= 0) {
+  if (!Number.isInteger(port) || port <= 0 || port > 65535) {
     return undefined
   }
+
+  return { host, port, user, pass, from }
+}
+
+export function smtpConfigure(): boolean {
+  return Boolean(configurationSmtp())
+}
+
+export function adaptateurEmail(): Promise<EmailAdapter> | undefined {
+  const settings = configurationSmtp()
+  if (!settings) return undefined
+  const { host, port, user, pass, from } = settings
 
   return nodemailerAdapter({
     defaultFromAddress: from,
@@ -40,6 +52,8 @@ export function adaptateurEmail(): Promise<EmailAdapter> | undefined {
       },
       host,
       port,
+      secure: port === 465,
+      requireTLS: port !== 465 && !['localhost', '127.0.0.1', '::1'].includes(host),
     },
   })
 }

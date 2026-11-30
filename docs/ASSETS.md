@@ -102,6 +102,8 @@ Autorisation de réutilisation publique à confirmer auprès des ayants droit av
 - `espagne-court.webp` : [Nueva Alcántara Club, Marbella](https://nuevaalcantaraclub.com/padel-club/).
 - `senegal-court-saly.webp` : [La Palmeraie Sporting Club, Saly, Racket Trip](https://racket-trip.com/fr/clubs/la-palmeraie-sporting-club-135).
 
+`portugal-court.webp` : [terrain de padel à Lisbonne, Shojol Islam](https://www.pexels.com/pt-br/foto/homem-jogando-padel-em-quadra-azul-35525977/), recadré et converti en WebP. La [licence Pexels](https://www.pexels.com/license/) permet cet usage. La photo illustre le Portugal sans annoncer de ville de stage.
+
 Les maquettes HD du dossier client sont des applications de marque. Ce ne sont pas des maquettes
 de pages web et elles ne décrivent pas le découpage des quatre pages.
 

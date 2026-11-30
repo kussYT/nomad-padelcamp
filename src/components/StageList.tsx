@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { formatStageRange, formatTarif, stageLink, stageLocation, stagePhoto } from '@/lib/stage-presentation'
+import { formatStageRange, formatTarif, stageAvailability, stageLink, stageLocation, stagePhoto } from '@/lib/stage-presentation'
 import type { StagePublic } from '@/lib/stages'
 
 export function StageList({ stages }: { stages: StagePublic[] }) {
@@ -19,6 +19,7 @@ export function StageList({ stages }: { stages: StagePublic[] }) {
       {stages.map((stage) => {
         const dates = formatStageRange(stage.startDate, stage.endDate)
         const lieu = stageLocation(stage.destination, stage.country)
+        const disponibilite = stageAvailability(stage.remainingPlaces)
         return (
           <li className="stage-card" key={stage.id}>
             <Link className="stage-teaser" href={stageLink(stage.slug)}>
@@ -32,6 +33,7 @@ export function StageList({ stages }: { stages: StagePublic[] }) {
               <div className="stage-teaser-details">
                 <div className="stage-teaser-meta">
                   {dates ? <p className="stage-teaser-dates">{dates}</p> : null}
+                  {disponibilite ? <p className="stage-teaser-dispo">{disponibilite}</p> : null}
                   <p className="stage-teaser-price">
                     {stage.price == null ? 'Tarif à venir' : formatTarif(stage.price, stage.currency)}
                   </p>

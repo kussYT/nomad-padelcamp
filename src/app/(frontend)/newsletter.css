@@ -1,0 +1,138 @@
+.nomad-newsletter {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(2.75rem, 7vw, 7rem) clamp(1.25rem, 5vw, 5rem);
+  background: #f1d9bd;
+  color: #132d24;
+  scroll-margin-top: 5rem;
+}
+
+.nomad-newsletter::before {
+  position: absolute;
+  z-index: -1;
+  inset: -18% 54% auto auto;
+  width: clamp(16rem, 36vw, 39rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffd637;
+  content: '';
+}
+
+.nomad-newsletter::after {
+  position: absolute;
+  z-index: -1;
+  inset: 60% auto auto -12%;
+  width: min(70vw, 48rem);
+  aspect-ratio: 2;
+  border: 2px solid #876b534d;
+  background: linear-gradient(90deg, transparent calc(50% - 1px), #876b534d 50% calc(50% + 1px), transparent 0);
+  transform: rotate(-18deg);
+  content: '';
+}
+
+.nomad-newsletter-inner {
+  display: grid;
+  gap: clamp(1.4rem, 5vw, 5rem);
+  width: min(100%, 78rem);
+  margin-inline: auto;
+}
+
+.nomad-newsletter-intro > p:first-child {
+  width: fit-content;
+  margin-block: 0 1.15rem;
+  padding-block-end: 0.35rem;
+  border-block-end: 2px solid currentColor;
+  font-size: 0.92rem;
+  font-weight: 750;
+}
+
+.nomad-newsletter h2,
+.nomad-action-page h1 {
+  max-width: 15ch;
+  margin: 0;
+  font-size: clamp(2.35rem, 6.5vw, 5.6rem);
+  font-weight: 820;
+  line-height: 0.98;
+  letter-spacing: -0.057em;
+  text-wrap: balance;
+}
+
+.nomad-newsletter-intro > p:last-child {
+  max-width: 35ch;
+  margin-block: 1.1rem 0;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.nomad-newsletter-form,
+.nomad-newsletter-result {
+  display: grid;
+  align-content: center;
+  gap: 0.85rem;
+  padding: clamp(1.15rem, 4vw, 2.5rem);
+  border-radius: 1.1rem;
+  background: #132d24;
+  color: #fff8ea;
+  box-shadow: 0 0.65rem 1.4rem #4c3b251b;
+}
+
+.nomad-newsletter-form label { font-weight: 650; }
+.nomad-newsletter-form input[type='email'] {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #b2bca7;
+  border-radius: 0.5rem;
+  background: #fff8ea;
+  color: #132d24;
+}
+.nomad-newsletter-form input[type='email']::placeholder { color: #506557; }
+
+.nomad-newsletter-check {
+  display: flex;
+  min-height: 44px;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.nomad-newsletter-check input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-block-start: 0.14rem;
+  accent-color: #ffcf00;
+}
+
+.nomad-newsletter-form .button-primary { justify-content: center; gap: 0.65rem; }
+.nomad-newsletter-form .button-primary:disabled { opacity: 0.7; }
+.nomad-newsletter-form p { margin: 0; font-size: 0.87rem; }
+.nomad-newsletter-form a { margin-left: 0.2em; text-decoration: underline; text-underline-offset: 0.15em; }
+.nomad-newsletter-form :focus-visible { outline-color: #8fbee3; }
+.nomad-newsletter-result strong { font-size: 1.45rem; }
+.nomad-newsletter-result p { margin: 0; }
+
+.nomad-action-page {
+  width: min(60rem, 100%);
+  min-height: 52vh;
+  margin-inline: auto;
+  padding: clamp(2.5rem, 8vw, 7rem) clamp(1.25rem, 5vw, 4rem);
+  color: #132d24;
+}
+
+.nomad-action-page h1 { font-size: clamp(2.25rem, 6vw, 4.7rem); margin-block-end: 1.5rem; }
+.nomad-action-page p, .nomad-action-page dd { max-width: 65ch; margin-block: 0.7rem; line-height: 1.6; }
+.nomad-action-page .button-primary { margin-block: 0.7rem; }
+.nomad-action-page a:not(.button-primary) { overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 0.15em; }
+.nomad-legal section { margin-top: 2.25rem; scroll-margin-top: 6rem; }
+.nomad-legal h2 { margin: 0; font-size: clamp(1.5rem, 3.7vw, 2.35rem); font-weight: 800; letter-spacing: -0.035em; }
+.nomad-legal-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.15rem; padding: 0.8rem 1.15rem; background: #eee5d3; border-radius: 0.55rem; }
+.nomad-legal-nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
+.nomad-legal-purposes > div { padding-block: 0.85rem; border-bottom: 1px solid #ded1b7; scroll-margin-top: 6rem; }
+.nomad-legal-purposes dt { font-size: 1.08rem; font-weight: 750; }
+.nomad-legal-purposes dd { margin-block-end: 0; }
+
+@media (min-width: 760px) {
+  .nomad-newsletter-inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
+}

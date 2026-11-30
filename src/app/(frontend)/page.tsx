@@ -3,6 +3,7 @@ import Image from 'next/image'
 
 import { DestinationList } from '@/components/DestinationList'
 import { Hero } from '@/components/Hero'
+import { Newsletter } from '@/components/Newsletter'
 import { PillarList } from '@/components/PillarList'
 import { getPublishedDestinations, getSiteContent } from '@/lib/site'
 import { getVisibleStages } from '@/lib/stages'
@@ -67,7 +68,7 @@ export default async function HomePage() {
       {accueil.presentationTitre || accueil.presentationTexte ? (
         <section className="home-experience">
           <div className="home-experience-photo">
-            <Image src={accueil.presentationPhoto ?? '/nomad/experience-v2.webp'} fill sizes="100vw" alt="" />
+            <Image src={accueil.presentationPhoto ?? '/nomad/experience-v2.webp'} fill sizes="(min-width: 850px) 55vw, 100vw" alt="" />
           </div>
           <div className="home-experience-copy">
             {accueil.presentationTitre ? <h2>{accueil.presentationTitre}</h2> : null}
@@ -89,6 +90,7 @@ export default async function HomePage() {
           </Link>
         </div>
       </section>
+      <Newsletter />
     </div>
   )
 }

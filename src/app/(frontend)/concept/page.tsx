@@ -37,20 +37,48 @@ const equipeDemo = [
   },
 ]
 
+function repartitionIntroduction(texte: string) {
+  const [premier = '', ...suite] = texte.trim().split(/\n[ \t]*\n+/).map((bloc) => bloc.trim()).filter(Boolean)
+  if (premier.length <= 155) return { court: premier, suite }
+
+  const phrases = new Intl.Segmenter('fr', { granularity: 'sentence' }).segment(premier)
+  const accroche = phrases.containing(0)?.segment.trim() ?? ''
+  if (accroche && accroche.length <= 155) {
+    return { court: accroche, suite: [premier.slice(accroche.length).trim(), ...suite].filter(Boolean) }
+  }
+  return { court: 'Padel, voyage et convivialité.', suite: [premier, ...suite] }
+}
+
 export default async function ConceptPage() {
   const [contenu, equipe] = await Promise.all([getSiteContent(), getPublishedTeam()])
   const { concept } = contenu
-  const showDemo = process.env.NODE_ENV === 'development' && equipe.length === 0
+  const introduction = repartitionIntroduction(concept.chapo)
+  const apercuPrive = process.env.NOMAD_NOINDEX === 'true' && process.env.NOMAD_PREVIEW_DEMO_TEAM === 'true'
+  const showDemo = equipe.length === 0 && (process.env.NODE_ENV === 'development' || apercuPrive)
 
   return (
     <div className="nomad-concept">
       <Hero
         titre={concept.titre}
-        chapo={concept.chapo}
+        chapo={introduction.court}
         photo={concept.photo ?? '/nomad/padel-barceloneta.webp'}
         taillesPhoto="(max-width: 600px) 1050px, 100vw"
         libelleCta={concept.libelleCta}
       />
+      {introduction.suite.length > 0 ? (
+        <section className="concept-introduction" aria-labelledby="concept-presentation">
+          <h2 id="concept-presentation">L’expérience Nomad</h2>
+          <div>
+            <p>{introduction.suite[0]}</p>
+            {introduction.suite.length > 1 ? (
+              <details className="concept-lire">
+                <summary>Lire la suite</summary>
+                {introduction.suite.slice(1).map((texte, index) => <p key={index}>{texte}</p>)}
+              </details>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
       {concept.sections.length > 0 ? (
         <section className="concept-editorial" aria-labelledby="concept-esprit">
           <h2 id="concept-esprit">

@@ -186,6 +186,7 @@
 
 .stage-teaser-meta .stage-teaser-dates,
 .stage-teaser-meta .stage-teaser-price { margin: 0; font-weight: 700; }
+.stage-teaser-meta .stage-teaser-dispo { margin: 0.2rem 0; color: #275943; font-weight: 750; font-size: 0.9rem; }
 .stage-teaser-meta .stage-teaser-price { color: #456052; font-size: 0.92rem; }
 
 .stage-teaser-link {

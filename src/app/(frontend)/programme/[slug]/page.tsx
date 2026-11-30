@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { Hero } from '@/components/Hero'
-import { formatStageRange, formatTarif, stageLocation, stagePhoto } from '@/lib/stage-presentation'
+import { formatStageRange, formatTarif, stageAvailability, stageLocation, stagePhoto } from '@/lib/stage-presentation'
 import { getVisibleStages } from '@/lib/stages'
 import '../../inner-page.css'
 import './stage.css'
@@ -36,13 +36,14 @@ export default async function StagePage({ params }: PageProps) {
   const dates = formatStageRange(stage.startDate, stage.endDate)
   const tarif = stage.price == null ? 'Tarif à venir' : formatTarif(stage.price, stage.currency)
   const photo = stagePhoto(stage)
+  const disponibilite = stageAvailability(stage.remainingPlaces)
   const excluded = stage.notIncluded ?? []
   const gallery = stage.gallery ?? []
 
   return (
     <div className="nomad-inner-page stage-detail" id="fiche-stage" data-demo-stage={isDemo ? stage.slug : undefined}>
       <Hero
-        surtitre={isDemo ? `Exemple de stage · ${lieu}` : lieu}
+        surtitre={lieu}
         titre={stage.title}
         chapo={stage.summary}
         photo={photo.src}
@@ -67,10 +68,13 @@ export default async function StagePage({ params }: PageProps) {
               <dd className="stage-detail-price">{tarif}</dd>
               {stage.price != null && stage.priceNote ? <dd className="stage-detail-price-note">{stage.priceNote}</dd> : null}
             </div>
+            {disponibilite ? <div><dt>Disponibilité</dt><dd>{disponibilite}</dd></div> : null}
           </dl>
-          <Link className="button-primary" href={`/contact?motif=stage&stage=${encodeURIComponent(stage.slug)}#formulaire`}>
-            Me renseigner
-          </Link>
+          {stage.remainingPlaces !== 0 ? (
+            <Link className="button-primary" href={`/contact?motif=stage&stage=${encodeURIComponent(stage.slug)}#formulaire`}>
+              Demander une place
+            </Link>
+          ) : null}
         </aside>
 
         <div className="stage-detail-content">

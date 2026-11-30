@@ -32,10 +32,9 @@ export function DestinationList({
           : matches.length > 1
             ? `/programme?destination=${encodeURIComponent(country)}#prochains-departs`
             : null
-        const follow = !feature && (!href || isDemo) ? destinationOption(destination) : null
-        const label = isDemo
-          ? (matches.length > 1 ? 'Voir les exemples' : 'Voir l’exemple')
-          : (matches.length > 1 ? 'Voir les ' + matches.length + ' stages' : 'Voir le stage')
+        const follow = (!href || (!feature && isDemo)) ? destinationOption(destination) : null
+        const followLabel = feature ? 'Être prévenu' : 'Tenez-moi au courant'
+        const label = matches.length > 1 ? 'Voir les ' + matches.length + ' stages' : 'Voir le stage'
         const photo = destination.photoUrl?.startsWith('/api/media/file/')
           ? destination.photoUrl
           : null
@@ -65,14 +64,14 @@ export function DestinationList({
                   <Link className="dest-status dest-link" href={href} aria-label={`${label} · ${destination.nom || destination.pays}`}>
                     {label}
                   </Link>
-                ) : <p className={follow ? 'dest-availability' : 'dest-status'}>{destination.accroche || 'À venir'}</p>}
+                ) : <p className={follow && !feature ? 'dest-availability' : 'dest-status'}>{destination.accroche || 'À venir'}</p>}
                 {follow ? (
                   <Link
                     className="dest-follow"
                     href={'/contact?motif=destination&destination=' + encodeURIComponent(follow.value) + '#formulaire'}
-                    aria-label={'Tenez-moi au courant · ' + follow.label}
+                    aria-label={followLabel + ' · ' + follow.label}
                   >
-                    Tenez-moi au courant
+                    {followLabel}
                   </Link>
                 ) : null}
               </div>

@@ -6,6 +6,7 @@ import { ContactForm } from '@/components/ContactForm'
 import { Hero } from '@/components/Hero'
 import { isMotif } from '@/lib/contact-fields'
 import { destinationOption, optionsDestinations } from '@/lib/destination-interest'
+import { newsletterDisponible } from '@/lib/mailing'
 import { getPublishedDestinations, getSiteContent } from '@/lib/site'
 import { countryCourt } from '@/lib/stage-presentation'
 import { getVisibleStages } from '@/lib/stages'
@@ -82,6 +83,7 @@ export default async function ContactPage({
     ? (await getVisibleStages()).stages.find((item) => item.slug === stageSlug)
     : undefined
 
+  const complet = stage?.remainingPlaces === 0
   const site = await getSiteContent()
   const titre = texte(site.contact?.titre) || 'Nous contacter'
   const chapo = texte(site.contact?.chapo)
@@ -105,12 +107,20 @@ export default async function ContactPage({
       />
       <section className="inner-page-wrap contact-body" aria-labelledby="formulaire">
         <div className="contact-message">
-          <h2 id="formulaire">{site.contact.formulaireTitre}</h2>
-          <ContactForm
-            key={stage?.id ?? defaultMotif ?? 'libre'}
-            defaultMotif={defaultMotif}
-            defaultMessage={stage ? `Bonjour, je souhaite en savoir plus sur le stage « ${stage.title} ».` : undefined}
-          />
+          <h2 id="formulaire">{stage ? (complet ? 'Stage complet' : 'Demander une place') : site.contact.formulaireTitre}</h2>
+          {complet ? (
+            <p className="contact-form"><Link className="text-link" href="/programme#prochains-departs">Voir les autres stages</Link></p>
+          ) : (
+            <ContactForm
+              key={stage?.id ?? defaultMotif ?? 'libre'}
+              defaultMotif={defaultMotif}
+              stageSlug={stage?.slug}
+              stageTitle={stage?.title}
+              maximumPlaces={stage?.remainingPlaces}
+              newsletter={newsletterDisponible()}
+              defaultMessage={stage ? `Bonjour, je souhaite participer au stage « ${stage.title} ».` : undefined}
+            />
+          )}
         </div>
         {mailto || whatsappLien || afficherTelephone ? (
           <aside className="contact-direct" aria-labelledby="contact-direct">

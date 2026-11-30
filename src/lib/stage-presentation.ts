@@ -1,9 +1,10 @@
 import type { StagePublic } from '@/lib/stages'
 
-const courts: Record<string, { src: string; region: string }> = {
+const courts: Record<string, { src: string; region?: string }> = {
   france: { src: '/nomad/france-court-cassis.webp', region: 'Provence' },
   maroc: { src: '/nomad/maroc-court.webp', region: 'Région de Marrakech' },
   espagne: { src: '/nomad/espagne-court.webp', region: 'Costa del Sol' },
+  portugal: { src: '/nomad/portugal-court.webp' },
   senegal: { src: '/nomad/senegal-court-saly.webp', region: 'Petite Côte' },
 }
 
@@ -18,6 +19,12 @@ export function countryCourt(country: string) {
 
 export function stagePhoto(stage: StagePublic) {
   return stage.photo ?? { src: countryCourt(stage.country)?.src ?? '/nomad/stages-marbella.webp', alt: '' }
+}
+
+export function stageAvailability(remaining: number | undefined): string | null {
+  if (remaining == null || remaining > 5) return null
+  if (remaining === 0) return 'Complet'
+  return remaining === 1 ? 'Il reste 1 place' : 'Il reste ' + remaining + ' places'
 }
 
 export function stageLink(slug: string) {
