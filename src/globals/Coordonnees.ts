@@ -1,6 +1,8 @@
 import type { GlobalConfig } from 'payload'
 
 import { authentifie, publieOuAuthentifie, versionsGlobalEditoriale } from '../access/editorial'
+import { lienApercu } from '../lib/liens-apercu'
+import { lienReseau, lienWhatsApp } from '../lib/liens-sociaux'
 
 export const Coordonnees: GlobalConfig = {
   slug: 'coordonnees',
@@ -8,6 +10,7 @@ export const Coordonnees: GlobalConfig = {
   admin: {
     group: 'Le site',
     hideAPIURL: true,
+    preview: () => lienApercu('/contact'),
     description: 'Ces coordonnées s’affichent sur la page Contact et dans le pied de page après publication.',
   },
   access: {
@@ -26,9 +29,24 @@ export const Coordonnees: GlobalConfig = {
       name: 'whatsapp',
       label: 'WhatsApp',
       type: 'text',
+      validate: (value?: string | null) => !value?.trim() || Boolean(lienWhatsApp(value)) || 'Indiquez un numéro de téléphone valide.',
       admin: {
-        description: 'Indicatif du pays suivi du numéro, sans +, espaces ni 0 initial pour un numéro français.',
+        description: 'Saisissez le numéro Nomad au format français ou international. Il ouvre une conversation WhatsApp.',
       },
+    },
+    {
+      name: 'instagram',
+      label: 'Profil Instagram',
+      type: 'text',
+      validate: (value?: string | null) => !value?.trim() || Boolean(lienReseau(value, 'Instagram')) || 'Collez le lien HTTPS du profil Instagram.',
+      admin: { description: 'Laissez vide pour masquer ce lien.' },
+    },
+    {
+      name: 'facebook',
+      label: 'Page Facebook',
+      type: 'text',
+      validate: (value?: string | null) => !value?.trim() || Boolean(lienReseau(value, 'Facebook')) || 'Collez le lien HTTPS de la page Facebook.',
+      admin: { description: 'Laissez vide pour masquer ce lien.' },
     },
     {
       name: 'telephone',

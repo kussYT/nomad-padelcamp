@@ -122,6 +122,8 @@ export function coordonneesParDefaut(): SiteContent['coordonnees'] {
   return {
     emailPublic: variableEnvironnement('NOMAD_CONTACT_EMAIL'),
     whatsapp: variableEnvironnement('NOMAD_WHATSAPP_NUMBER'),
+    instagram: '',
+    facebook: '',
     telephone: '',
     telephonePublie: false,
   }

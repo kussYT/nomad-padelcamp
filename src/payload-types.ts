@@ -891,9 +891,17 @@ export interface Coordonnee {
   id: number;
   emailPublic?: string | null;
   /**
-   * Indicatif du pays suivi du numéro, sans +, espaces ni 0 initial pour un numéro français.
+   * Saisissez le numéro Nomad au format français ou international. Il ouvre une conversation WhatsApp.
    */
   whatsapp?: string | null;
+  /**
+   * Laissez vide pour masquer ce lien.
+   */
+  instagram?: string | null;
+  /**
+   * Laissez vide pour masquer ce lien.
+   */
+  facebook?: string | null;
   telephone?: string | null;
   /**
    * Laisser décoché tant que le numéro ne doit pas apparaître sur le site.
@@ -996,6 +1004,8 @@ export interface SiteSelect<T extends boolean = true> {
 export interface CoordonneesSelect<T extends boolean = true> {
   emailPublic?: T;
   whatsapp?: T;
+  instagram?: T;
+  facebook?: T;
   telephone?: T;
   telephonePublie?: T;
   _status?: T;

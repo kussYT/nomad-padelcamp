@@ -15,7 +15,7 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  const { stages, isDemo } = await getVisibleStages()
+  const { stages, isDemo } = await getVisibleStages(true)
   const stage = stages.find((item) => item.slug === slug)
   if (!stage) notFound()
 
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function StagePage({ params }: PageProps) {
   const { slug } = await params
-  const { stages, isDemo } = await getVisibleStages()
+  const { stages, isDemo } = await getVisibleStages(true)
   const stage = stages.find((item) => item.slug === slug)
   if (!stage) notFound()
 

@@ -15,8 +15,8 @@ export const dynamic = 'force-dynamic'
 export default async function HomePage() {
   const [contenu, destinations, catalogue] = await Promise.all([
     getSiteContent(),
-    getPublishedDestinations(),
-    getVisibleStages(),
+    getPublishedDestinations(true),
+    getVisibleStages(true),
   ])
   const { accueil, stages } = contenu
   const defaults = contenuEditorialParDefaut.stages

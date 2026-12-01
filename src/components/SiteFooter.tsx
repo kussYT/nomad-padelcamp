@@ -3,6 +3,7 @@ import Link from 'next/link'
 
 import { getSiteContent } from '@/lib/site'
 import { newsletterVisible } from '@/lib/mailing'
+import { liensReseaux, lienWhatsApp } from '@/lib/liens-sociaux'
 
 const navigation = [
   { href: '/', label: 'Accueil' },
@@ -11,20 +12,16 @@ const navigation = [
   { href: '/contact', label: 'Nous contacter' },
 ]
 
-function whatsappHref(value: string): string | null {
-  if (!/^\d+$/.test(value)) return null
-  return `https://wa.me/${value}`
-}
-
 export async function SiteFooter() {
   const { pied, coordonnees } = await getSiteContent()
   const mention = pied.mention.trim()
   const showMention = mention && mention !== 'Site en préparation — informations à valider avec le client.'
   const email = coordonnees.emailPublic.trim()
-  const whatsapp = whatsappHref(coordonnees.whatsapp.trim())
+  const whatsapp = lienWhatsApp(coordonnees.whatsapp)
+  const reseaux = liensReseaux(coordonnees)
   const telephone = coordonnees.telephone.trim()
   const showPhone = coordonnees.telephonePublie && telephone.length > 0
-  const hasCoords = email.length > 0 || whatsapp !== null || showPhone
+  const hasCoords = email.length > 0 || whatsapp !== null || showPhone || reseaux.length > 0
 
   return (
     <footer className="nomad-footer">
@@ -62,6 +59,11 @@ export async function SiteFooter() {
               <p>
                 <a href={`tel:${telephone}`}>{telephone}</a>
               </p>
+            ) : null}
+            {reseaux.length ? (
+              <ul className="footer-reseaux" aria-label="Réseaux sociaux">
+                {reseaux.map(({ nom, href }) => <li key={nom}><a href={href}>{nom} <span aria-hidden="true">↗</span></a></li>)}
+              </ul>
             ) : null}
           </div>
         ) : null}

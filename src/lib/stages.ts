@@ -3,6 +3,7 @@ import { getPayload } from 'payload'
 import { cache } from 'react'
 
 import type { Stage } from '@/payload-types'
+import { utilisateurApercu } from '@/lib/apercu'
 
 type StagePhoto = { src: string; alt: string }
 
@@ -55,18 +56,20 @@ function dateOuNull(valeur: string | null | undefined): string | null {
  * Stages publiés, du plus proche au plus lointain.
  * Tableau vide s’il n’y a rien de publié ou si la base est injoignable.
  */
-export async function getPublishedStages(): Promise<StagePublic[]> {
+export async function getPublishedStages(apercu = false): Promise<StagePublic[]> {
   try {
     const payload = await getPayload({ config: configPromise })
+    const user = apercu ? await utilisateurApercu() : null
     const resultat = await payload.find({
       collection: 'stages',
       depth: 1,
-      draft: false,
+      draft: Boolean(user),
+      user,
       limit: 0,
       overrideAccess: false,
       pagination: false,
       sort: 'startDate',
-      where: {
+      where: user ? undefined : {
         _status: {
           equals: 'published',
         },
@@ -106,8 +109,8 @@ export async function getPublishedStages(): Promise<StagePublic[]> {
   }
 }
 
-export const getVisibleStages = cache(async () => {
-  const published = await getPublishedStages()
+export const getVisibleStages = cache(async (apercu = false) => {
+  const published = await getPublishedStages(apercu)
   if (
     process.env.NOMAD_PREVIEW_DEMO_STAGES === 'true' &&
     (process.env.NODE_ENV === 'development' || process.env.NOMAD_NOINDEX === 'true') &&

@@ -7,6 +7,7 @@ import { Hero } from '@/components/Hero'
 import { isMotif } from '@/lib/contact-fields'
 import { destinationOption, optionsDestinations } from '@/lib/destination-interest'
 import { newsletterDisponible } from '@/lib/mailing'
+import { liensReseaux, lienWhatsApp } from '@/lib/liens-sociaux'
 import { getPublishedDestinations, getSiteContent } from '@/lib/site'
 import { countryCourt } from '@/lib/stage-presentation'
 import { getVisibleStages } from '@/lib/stages'
@@ -45,7 +46,7 @@ export default async function ContactPage({
   const rawMotif = Array.isArray(query.motif) ? query.motif[0] : query.motif
   const defaultMotif = rawMotif && isMotif(rawMotif) ? rawMotif : undefined
   if (defaultMotif === 'destination') {
-    const cartes = await getPublishedDestinations()
+    const cartes = await getPublishedDestinations(true)
     const destinations = optionsDestinations(cartes)
     const destination = destinations.find((option) => option.value === query.destination)
     const carte = destination && cartes.find((item) => destinationOption(item).value === destination.value)
@@ -80,7 +81,7 @@ export default async function ContactPage({
 
   const stageSlug = typeof query.stage === 'string' ? query.stage : ''
   const stage = defaultMotif === 'stage' && stageSlug
-    ? (await getVisibleStages()).stages.find((item) => item.slug === stageSlug)
+    ? (await getVisibleStages(true)).stages.find((item) => item.slug === stageSlug)
     : undefined
 
   const complet = stage?.remainingPlaces === 0
@@ -88,11 +89,11 @@ export default async function ContactPage({
   const titre = texte(site.contact?.titre) || 'Nous contacter'
   const chapo = texte(site.contact?.chapo)
   const emailPublic = texte(site.coordonnees?.emailPublic)
-  const whatsapp = texte(site.coordonnees?.whatsapp)
+  const whatsappLien = lienWhatsApp(site.coordonnees.whatsapp)
+  const reseaux = liensReseaux(site.coordonnees)
   const telephone = texte(site.coordonnees?.telephone)
   const telephonePublie = site.coordonnees?.telephonePublie === true
   const mailto = lienMailto(emailPublic)
-  const whatsappLien = /^\d+$/.test(whatsapp) ? `https://wa.me/${whatsapp}` : null
   const afficherTelephone = telephonePublie && telephone.length > 0
   const telephoneLien = afficherTelephone ? lienTelephone(telephone) : null
 
@@ -122,7 +123,7 @@ export default async function ContactPage({
             />
           )}
         </div>
-        {mailto || whatsappLien || afficherTelephone ? (
+        {mailto || whatsappLien || afficherTelephone || reseaux.length > 0 ? (
           <aside className="contact-direct" aria-labelledby="contact-direct">
             <h2 id="contact-direct">{site.contact.liensTitre}</h2>
             <ul>
@@ -152,6 +153,14 @@ export default async function ContactPage({
                   ) : <p>{telephone}</p>}
                 </li>
               ) : null}
+              {reseaux.map(({ nom, href }) => (
+                <li key={nom}>
+                  <a href={href}>
+                    <strong>{nom}</strong>
+                    <span>Suivre Nomad Padel Camp <span aria-hidden="true">↗</span></span>
+                  </a>
+                </li>
+              ))}
             </ul>
           </aside>
         ) : null}

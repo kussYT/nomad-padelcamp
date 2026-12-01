@@ -908,4 +908,18 @@ h4 {
 .footer-legal a { font-size: 0.85rem; font-weight: 600; text-underline-offset: 0.18em; }
 .footer-credit { margin: 0; padding-block: 0.45rem; font-size: 0.85rem; color: #40574c; }
 .footer-credit strong { color: #17382a; font-weight: 750; }
+.nomad-apercu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  padding: 0.45rem max(1rem, calc((100% - 80rem) / 2));
+  background: #ffecab;
+  color: #102d23;
+  font-size: 0.9rem;
+}
+.nomad-apercu a, .nomad-apercu button { display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; }
+.nomad-apercu form { margin-inline-start: auto; }
 .footer-coords a { overflow-wrap: anywhere; }
+.footer-coords .footer-reseaux { display: flex; flex-wrap: wrap; column-gap: 0.9rem; }
+.footer-reseaux a { gap: 0.22rem; }
