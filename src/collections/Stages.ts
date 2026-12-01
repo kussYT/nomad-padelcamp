@@ -1,6 +1,7 @@
 import { ValidationError, type CollectionConfig } from 'payload'
 
 import { authentifie, publieOuAuthentifie } from '../access/editorial'
+import { cheminApercu, lienApercu } from '../lib/liens-apercu'
 
 export const Stages: CollectionConfig = {
   slug: 'stages',
@@ -13,6 +14,7 @@ export const Stages: CollectionConfig = {
     defaultColumns: ['title', 'destination', 'startDate', '_status'],
     group: 'Les séjours',
     hideAPIURL: true,
+    preview: ({ slug }) => lienApercu(typeof slug === 'string' && slug ? cheminApercu('/programme/' + slug) : '/programme'),
     description: 'Préparez les dates, le programme et les photos de chaque séjour. Publiez quand la fiche peut être visible sur le site.',
   },
   access: {

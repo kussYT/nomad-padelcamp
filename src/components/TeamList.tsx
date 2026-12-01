@@ -1,3 +1,5 @@
+import { TeamBiography } from '@/components/TeamBiography'
+
 type MembreEquipe = {
   nom: string
   role: string
@@ -46,10 +48,9 @@ export function TeamList({ membres }: { membres: MembreEquipe[] }) {
               {membre.nom ? <h3>{membre.nom}</h3> : null}
               {membre.role ? <p className="team-role">{membre.role}</p> : null}
               {membre.biographie.trim() ? (
-                <details className="concept-lire team-biographie">
-                  <summary>Découvrir son parcours</summary>
+                <TeamBiography nom={membre.nom} role={membre.role}>
                   {membre.biographie.trim().split(/\n[ \t]*\n+/).map((texte, i) => <p key={i}>{texte}</p>)}
-                </details>
+                </TeamBiography>
               ) : null}
             </div>
           </li>

@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { authentifie, publieOuAuthentifie, versionsCollectionEditoriale } from '../access/editorial'
+import { lienApercu } from '../lib/liens-apercu'
 
 export const Equipe: CollectionConfig = {
   slug: 'equipe',
@@ -13,6 +14,7 @@ export const Equipe: CollectionConfig = {
     defaultColumns: ['nom', 'role', 'ordre', '_status'],
     group: 'Le site',
     hideAPIURL: true,
+    preview: () => lienApercu('/concept'),
     description: 'Les profils publiés s’affichent sur la page Le concept, dans l’ordre choisi.',
   },
   defaultSort: 'ordre',

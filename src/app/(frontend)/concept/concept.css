@@ -208,9 +208,60 @@
   overflow-wrap: anywhere;
 }
 .concept-team .team-role { margin: 0.5rem 0 0; font-weight: 700; color: #315a47; }
-.team-biographie { margin-top: 1rem; }
-.team-biographie p { margin: 0 0 0.75rem; }
-.team-biographie p:last-child { margin-bottom: 0; }
+.team-bio-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  margin-top: 1rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid #06533b60;
+  border-radius: 2rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.team-bio-trigger:hover { background: #e9e8d4; }
+.team-biographie {
+  position: fixed;
+  inset: 0;
+  width: min(36rem, calc(100% - 2rem));
+  max-height: min(82dvh, 38rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #d5c7ac;
+  border-radius: 1rem;
+  background: #fff9eb;
+  color: #102d23;
+  box-shadow: 0 1.4rem 5rem #0915114d;
+}
+.team-biographie::backdrop { background: #071d17b3; }
+html:has(.team-biographie[open]) { overflow: hidden; }
+.team-bio-heading {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1rem, 4vw, 1.85rem);
+  border-bottom: 1px solid #dbcfb5;
+  background: #fff9eb;
+}
+.concept-team .team-bio-heading h2 { font-size: clamp(1.7rem, 6vw, 2.45rem); overflow-wrap: anywhere; }
+.team-bio-heading p { margin: 0.35rem 0 0; font-weight: 650; color: #315a47; }
+.team-bio-close {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #eee3cd;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.team-bio-close:hover { background: #ffe17c; }
+.team-bio-text { padding: clamp(1rem, 4vw, 1.85rem); }
+.team-bio-text p { margin: 0 0 0.95rem; }
+.team-bio-text p:last-child { margin-bottom: 0; }
 
 .concept-next {
   position: relative;
@@ -258,7 +309,7 @@
     grid-column: 1 / -1;
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
     align-items: start;
-    width: min(100%, 57rem);
+    width: min(100%, 48rem);
   }
   .concept-team .team-card:only-child .team-portrait {
     border-radius: 1rem 0 0 1rem;

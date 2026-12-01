@@ -2,6 +2,7 @@ import type { Field, GlobalConfig } from 'payload'
 
 import { authentifie, publieOuAuthentifie, versionsGlobalEditoriale } from '../access/editorial'
 import { contenuEditorialParDefaut, piliersParDefaut } from '../lib/contenu-defaut'
+import { lienApercu } from '../lib/liens-apercu'
 
 const textes = contenuEditorialParDefaut
 
@@ -49,6 +50,7 @@ export const Site: GlobalConfig = {
   admin: {
     group: 'Le site',
     hideAPIURL: true,
+    preview: () => lienApercu(),
     description: 'Choisissez une page ci-dessous. Enregistrez en brouillon pour reprendre plus tard, ou publiez pour mettre les changements en ligne.',
   },
   access: {

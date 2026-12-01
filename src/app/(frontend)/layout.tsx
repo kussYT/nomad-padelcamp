@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 import React from 'react'
+import Link from 'next/link'
 
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import { origineSite } from '@/lib/origine-site'
+import { utilisateurApercu } from '@/lib/apercu'
 import './styles.css'
 import './newsletter.css'
 
@@ -36,6 +38,7 @@ export const metadata: Metadata = {
 
 export default async function RootLayout(props: { children: React.ReactNode }) {
   const { children } = props
+  const apercu = await utilisateurApercu()
 
   return (
     <html lang="fr">
@@ -44,6 +47,18 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
           Aller au contenu
         </a>
         <SiteHeader />
+        {apercu ? (
+          <nav className="nomad-apercu" aria-label="Navigation de l’aperçu">
+            <strong>Aperçu des brouillons</strong>
+            <Link href="/">Accueil</Link>
+            <Link href="/concept">Concept</Link>
+            <Link href="/programme">Stages</Link>
+            <Link href="/contact">Contact</Link>
+            <form action="/api/apercu">
+              <button name="quitter" value="1">Quitter l’aperçu</button>
+            </form>
+          </nav>
+        ) : null}
         <main id="contenu" tabIndex={-1}>
           {children}
         </main>

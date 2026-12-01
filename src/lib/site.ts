@@ -1,6 +1,7 @@
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import { cache } from 'react'
+import { utilisateurApercu } from './apercu'
 
 import { destinationsDeSecours, siteContentParDefaut } from './contenu-defaut'
 
@@ -60,6 +61,8 @@ export type SiteContent = {
   coordonnees: {
     emailPublic: string
     whatsapp: string
+    instagram: string
+    facebook: string
     telephone: string
     telephonePublie: boolean
   }
@@ -111,6 +114,8 @@ function fusionCoordonnees(doc: unknown): SiteContent['coordonnees'] {
   return {
     emailPublic: emailPublic || chaine(process.env.NOMAD_CONTACT_EMAIL),
     whatsapp: whatsapp || chaine(process.env.NOMAD_WHATSAPP_NUMBER),
+    instagram: chaine(source.instagram),
+    facebook: chaine(source.facebook),
     telephone: chaine(source.telephone),
     telephonePublie: source.telephonePublie === true,
   }
@@ -213,17 +218,20 @@ async function payloadPublic() {
 export const getSiteContent = cache(async (): Promise<SiteContent> => {
   try {
     const payload = await payloadPublic()
+    const user = await utilisateurApercu()
     const [site, coordonnees] = await Promise.all([
       payload.findGlobal({
         slug: 'site',
         depth: 1,
-        draft: false,
+        draft: Boolean(user),
+        user,
         overrideAccess: false,
       }),
       payload.findGlobal({
         slug: 'coordonnees',
         depth: 0,
-        draft: false,
+        draft: Boolean(user),
+        user,
         overrideAccess: false,
       }),
     ])
@@ -234,18 +242,20 @@ export const getSiteContent = cache(async (): Promise<SiteContent> => {
   }
 })
 
-export async function getPublishedDestinations(): Promise<DestinationPublique[]> {
+export async function getPublishedDestinations(apercu = false): Promise<DestinationPublique[]> {
   try {
     const payload = await payloadPublic()
+    const user = apercu ? await utilisateurApercu() : null
     const resultat = await payload.find({
       collection: 'destinations',
       depth: 1,
-      draft: false,
+      draft: Boolean(user),
+      user,
       limit: 0,
       overrideAccess: false,
       pagination: false,
       sort: 'ordre',
-      where: {
+      where: user ? undefined : {
         _status: {
           equals: 'published',
         },
@@ -269,15 +279,17 @@ export async function getPublishedDestinations(): Promise<DestinationPublique[]>
 export async function getPublishedTeam(): Promise<MembreEquipe[]> {
   try {
     const payload = await payloadPublic()
+    const user = await utilisateurApercu()
     const resultat = await payload.find({
       collection: 'equipe',
       depth: 1,
-      draft: false,
+      draft: Boolean(user),
+      user,
       limit: 0,
       overrideAccess: false,
       pagination: false,
       sort: 'ordre',
-      where: {
+      where: user ? undefined : {
         _status: {
           equals: 'published',
         },

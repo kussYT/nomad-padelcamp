@@ -6,7 +6,7 @@ const raccourcis = [
     titre: 'Le site',
     liens: [
       { nom: 'Pages du site', aide: 'Titres, textes et photos des quatre pages.', href: '/admin/globals/site' },
-      { nom: 'Coordonnées', aide: 'E-mail, WhatsApp et téléphone public.', href: '/admin/globals/coordonnees' },
+      { nom: 'Coordonnées', aide: 'E-mail, WhatsApp, Instagram, Facebook et téléphone public.', href: '/admin/globals/coordonnees' },
       { nom: 'Équipe', aide: 'Portraits, rôles et biographies.', href: '/admin/collections/equipe' },
       { nom: 'Médias', aide: 'Bibliothèque de photos.', href: '/admin/collections/media' },
     ],

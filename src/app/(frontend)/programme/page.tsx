@@ -26,8 +26,8 @@ export default async function ProgrammePage({
 }) {
   const [contenu, destinations, { stages, isDemo }, query] = await Promise.all([
     getSiteContent(),
-    getPublishedDestinations(),
-    getVisibleStages(),
+    getPublishedDestinations(true),
+    getVisibleStages(true),
     searchParams,
   ])
   const textes = contenu.stages

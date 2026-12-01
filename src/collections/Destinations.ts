@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { authentifie, publieOuAuthentifie, versionsCollectionEditoriale } from '../access/editorial'
+import { lienApercu } from '../lib/liens-apercu'
 
 export const Destinations: CollectionConfig = {
   slug: 'destinations',
@@ -13,6 +14,7 @@ export const Destinations: CollectionConfig = {
     defaultColumns: ['nom', 'pays', 'ordre', '_status'],
     group: 'Les séjours',
     hideAPIURL: true,
+    preview: () => lienApercu('/programme'),
     description: 'Cartes affichées sur l’accueil et sur Nos stages. Un stage publié dans le même pays crée automatiquement un lien depuis la carte.',
   },
   defaultSort: 'ordre',
